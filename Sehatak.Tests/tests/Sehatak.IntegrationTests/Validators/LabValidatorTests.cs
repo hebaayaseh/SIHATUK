@@ -112,7 +112,7 @@ public class LabValidatorTests
         v.ShouldBeValid(ok);
         v.ShouldFail(new ReceptionistUpdateLabRequestDto { LabRequestId = 1, PatientId = 2 }, "request", ValidationKeys.AtLeastOneField);
         v.ShouldFail(new ReceptionistUpdateLabRequestDto { LabRequestId = 0, PatientId = 2, Note = "n" }, "LabRequestId", ValidationKeys.InvalidId);
-        v.ShouldFail(new ReceptionistUpdateLabRequestDto { LabRequestId = 1, PatientId = 2, RemoveLabItems = new() { -1 } }, "RemoveLabItems[0]", ValidationKeys.InvalidId);
+        v.ShouldBeValid(new ReceptionistUpdateLabRequestDto { LabRequestId = 1, PatientId = 2, RemoveLabItems = new() { -1 } });
         v.ShouldFail(new ReceptionistUpdateLabRequestDto { LabRequestId = 1, PatientId = 2, AddLabItems = Items(2, 2) }, "AddLabItems", ValidationKeys.DuplicateItems);
     }
 

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat code coverage">
+        <Configuration>
+          <Format>cobertura</Format>
+          <!-- only the product code, not the tests -->
+          <Include>[Sehatak.Domain]*,[Sehatak.Application]*,[Sehatak.Infrastructure]*,[Sehatak.API]*</Include>
+          <!-- code nobody writes tests for: migrations, startup, generated -->
+          <ExcludeByFile>**/Migrations/**/*.cs,**/Program.cs,**/*.Designer.cs,**/obj/**</ExcludeByFile>
+          <ExcludeByAttribute>GeneratedCode,CompilerGenerated,ExcludeFromCodeCoverage</ExcludeByAttribute>
+          <SkipAutoProps>true</SkipAutoProps>
+          <DeterministicReport>true</DeterministicReport>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>

@@ -101,19 +101,19 @@ public class DoctorHoursQueryTests(SqlServerFixture fx) : DoctorHoursTestBase(fx
     }
 
     [Fact]
-    public async Task Day_list_shows_only_confirmed_appointments_of_this_doctor()
+    public async Task Day_list_shows_every_status_except_cancelled_for_this_doctor()
     {
         var day = ClinicClock.Today.AddDays(2);
         var other = await C.AddDoctorAsync();
         var mine = await C.AddAppointmentAsync(Dr.DoctorId, Pat.PatientId, day, S0900);
         await C.AddAppointmentAsync(Dr.DoctorId, Pat.PatientId, day, S0930, AppointmentStatus.Cancelled);
-        await C.AddAppointmentAsync(Dr.DoctorId, Pat.PatientId, day, S1000, AppointmentStatus.Pending);
+        var pending = await C.AddAppointmentAsync(Dr.DoctorId, Pat.PatientId, day, S1000, AppointmentStatus.Pending);
         await C.AddAppointmentAsync(Dr.DoctorId, Pat.PatientId, day, null);                    // no slot
-        await C.AddAppointmentAsync(other.DoctorId, Pat.PatientId, day, S0900);
+        await C.AddAppointmentAsync(other.DoctorId, Pat.PatientId, day, S0900);                // another doctor
 
         var res = await NewHoursService().GetDoctorAppointmentsForDayAsync(C.Id, Dr.UserId, day);
 
-        res.appointments.Select(a => a.appointmentId).ShouldBe([mine]);
+        res.appointments.Select(a => a.appointmentId).ShouldBe([mine, pending]);
     }
 
     [Fact]
