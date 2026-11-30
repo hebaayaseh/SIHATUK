@@ -164,6 +164,9 @@ namespace Sehatak.Infrastructure.Data.Migrations.SharedMigrations
                     b.Property<int>("PlanId")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("RenewalReminderSentAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<DateOnly>("StartDate")
                         .HasColumnType("date");
 
@@ -479,9 +482,13 @@ namespace Sehatak.Infrastructure.Data.Migrations.SharedMigrations
 
                     b.HasIndex("RecordedBySuperAdminId");
 
-                    b.HasIndex("RequestId");
+                    b.HasIndex("RequestId")
+                        .IsUnique()
+                        .HasFilter("[RequestId] IS NOT NULL");
 
-                    b.HasIndex("SubscriptionId");
+                    b.HasIndex("SubscriptionId")
+                        .IsUnique()
+                        .HasFilter("[SubscriptionId] IS NOT NULL");
 
                     b.ToTable("subscription_payments", (string)null);
                 });

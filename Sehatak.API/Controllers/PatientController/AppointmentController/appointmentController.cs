@@ -16,7 +16,7 @@ namespace Sehatak.API.Controllers.PatientController.AppointmentController
         {
             this.slotService = slotService;
         }
-
+        [AllowAnonymous]
         [HttpGet("patient-get-available-doctor-slot/{centerId}/{doctorId}")]
         public async Task<IActionResult> AvailableDoctorSlot(int centerId, int doctorId, [FromQuery] DateOnly date)
         {
@@ -80,14 +80,14 @@ namespace Sehatak.API.Controllers.PatientController.AppointmentController
             var result = await slotService.GetPatientWaitListsAsync(centerId, doctorId, userId, date, subPatientId);
             return Ok(result);
         }
-
+        [AllowAnonymous]
         [HttpGet("patient-get-doctor/{centerId}/{doctorId}")]
         public async Task<IActionResult> GetDoctor(int centerId, int doctorId)
         {
             var result = await slotService.GetDoctorAsync(centerId, doctorId);
             return Ok(result);
         }
-
+        [AllowAnonymous]
         [HttpGet("patient-get-doctors/{centerId}")]
         public async Task<IActionResult> GetDoctors(int centerId, [FromQuery] PagedRequest request)
         {
@@ -121,6 +121,21 @@ namespace Sehatak.API.Controllers.PatientController.AppointmentController
             var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
             var result = await slotService.ReceptionistRescheduleAppointmentAsync(centerId, doctorId, userId, request);
             return Ok(result);
+        }
+        [Authorize(Policy = "ReceptionistOnly")]
+        [HttpPost("receptionist-enter-from-waitlist/{centerId}/{doctorId}")]
+        public async Task<IActionResult> ReceptionistEnterFromWaitlist(int centerId, int doctorId, [FromBody] ReceptionistEnterFromWaitlistRequest request)
+        {
+            var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+            return Ok(await slotService.ReceptionistEnterFromWaitlistAsync(centerId, doctorId, userId, request));
+        }
+
+        [Authorize(Policy = "ReceptionistOnly")]
+        [HttpDelete("receptionist-remove-from-waitlist/{centerId}/{doctorId}/{waitListId}")]
+        public async Task<IActionResult> ReceptionistRemoveFromWaitlist(int centerId, int doctorId, int waitListId)
+        {
+            var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+            return Ok(await slotService.ReceptionistRemoveFromWaitlistAsync(centerId, doctorId, userId, waitListId));
         }
     }
 }

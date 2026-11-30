@@ -31,7 +31,7 @@ namespace Sehatak.Infrastructure.Services.StaffLogin
         {
             var center = await sharedDbContext.MedicalCenters
                 .FirstOrDefaultAsync(c => c.Id == centerId
-                                     && c.CenterStatus == CenterStatus.Active);
+                         && c.CenterStatus != CenterStatus.Pending);
 
             if (center == null)
                 throw new BusinessException("Center.NotFound");
@@ -47,24 +47,25 @@ namespace Sehatak.Infrastructure.Services.StaffLogin
                 throw new BusinessException("Auth.Unauthorized");
             }
 
-            if (center.CenterStatus == CenterStatus.Suspended && user.role != userRole.Admin)
-            {
-                await auditLog.RecordLoginAttemptAsync(centerId, request.Email, ipAddress, success: false, LoginUserType.Staff);
-                throw new BusinessException("Center.Suspended");
-            }
 
             var valid = BCrypt.Net.BCrypt.Verify(request.Password, user.passwordHash);
 
             if (!valid)
             {
                 await auditLog.RecordLoginAttemptAsync(centerId, request.Email, ipAddress, success: false, LoginUserType.Staff);
-                throw new BusinessException("Validation.PasswordMismatch");
+                throw new BusinessException("Auth.Unauthorized");
             }
 
             if (user.role == userRole.Patient)
             {
                 await auditLog.RecordLoginAttemptAsync(centerId, request.Email, ipAddress, success: false, LoginUserType.Staff);
                 throw new BusinessException("Auth.Forbidden");
+            }
+
+            if (center.CenterStatus == CenterStatus.Suspended && user.role != userRole.Admin)
+            {
+                await auditLog.RecordLoginAttemptAsync(centerId, request.Email, ipAddress, success: false, LoginUserType.Staff);
+                throw new BusinessException("Center.Suspended");
             }
 
             await auditLog.RecordLoginAttemptAsync(centerId, request.Email, ipAddress, success: true, LoginUserType.Staff);
@@ -80,7 +81,8 @@ namespace Sehatak.Infrastructure.Services.StaffLogin
             return new StaffLoginResponseDto
             {
                 AccessToken = tokens.AccessToken,
-                RefreshToken = tokens.RefreshToken
+                RefreshToken = tokens.RefreshToken,
+                CenterStatus = center.CenterStatus.ToString()
             };
 
         }

@@ -50,6 +50,10 @@ namespace Sehatak.Infrastructure.Data.Migrations.TenantMigrations
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");
 
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
                     b.Property<int>("PatientId")
                         .HasColumnType("int");
 
@@ -154,6 +158,9 @@ namespace Sehatak.Infrastructure.Data.Migrations.TenantMigrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("Attempts")
+                        .HasColumnType("int");
+
                     b.Property<string>("Code")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -242,10 +249,10 @@ namespace Sehatak.Infrastructure.Data.Migrations.TenantMigrations
                     b.Property<decimal>("ConsultationCost")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<bool>("DelayProcessed")
+                    b.Property<bool>("IsFollowUp")
                         .HasColumnType("bit");
 
-                    b.Property<bool>("IsFollowUp")
+                    b.Property<bool>("IsTimeCompensation")
                         .HasColumnType("bit");
 
                     b.Property<decimal>("ItemsTotal")
@@ -253,6 +260,9 @@ namespace Sehatak.Infrastructure.Data.Migrations.TenantMigrations
 
                     b.Property<int?>("ReceptionistId")
                         .HasColumnType("int");
+
+                    b.Property<bool>("ReminderSent")
+                        .HasColumnType("bit");
 
                     b.Property<int>("RescheduleCount")
                         .HasColumnType("int");
@@ -474,7 +484,9 @@ namespace Sehatak.Infrastructure.Data.Migrations.TenantMigrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("doctorId");
+                    b.HasIndex("doctorId", "date")
+                        .IsUnique()
+                        .HasFilter("[timeSlot] IS NULL AND [isBlocked] = 1");
 
                     b.ToTable("DoctorBlockedDays");
                 });
@@ -712,7 +724,9 @@ namespace Sehatak.Infrastructure.Data.Migrations.TenantMigrations
 
                     b.HasIndex("DoctorId");
 
-                    b.HasIndex("OriginalAppointmentId");
+                    b.HasIndex("OriginalAppointmentId")
+                        .IsUnique()
+                        .HasFilter("[Status] = 'Pending'");
 
                     b.HasIndex("PatientId");
 

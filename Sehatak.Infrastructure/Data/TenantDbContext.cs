@@ -437,6 +437,9 @@ namespace Sehatak.Infrastructure.Data
             {
                 entity.ToTable("follow_ups");
                 entity.HasKey(e => e.Id);
+                entity.HasIndex(e => e.OriginalAppointmentId)
+                     .IsUnique()
+                     .HasFilter("[Status] = 'Pending'");
 
                 entity.Property(e => e.Status).HasConversion<string>();
 
@@ -510,6 +513,13 @@ namespace Sehatak.Infrastructure.Data
                       .WithMany()
                       .HasForeignKey(e => e.ConsultationId)
                       .OnDelete(DeleteBehavior.SetNull);
+            });
+
+            modelBuilder.Entity<DoctorBlockedDay>(entity =>
+            {
+                entity.HasIndex(e => new { e.doctorId, e.date })
+                      .IsUnique()
+                      .HasFilter("[timeSlot] IS NULL AND [isBlocked] = 1");
             });
 
             // CONSULTATION 
@@ -715,6 +725,8 @@ namespace Sehatak.Infrastructure.Data
 
                 e.HasIndex(x => x.PatientId);
                 e.HasIndex(e => new { e.IsActive, e.ReminderTime });
+
+                e.Property(e => e.Notes).HasMaxLength(500);
             });
 
             // Expense 

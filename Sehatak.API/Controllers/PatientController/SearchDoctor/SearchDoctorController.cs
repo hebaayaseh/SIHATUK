@@ -7,14 +7,15 @@ namespace Sehatak.API.Controllers.PatientController.SearchDoctor
 {
     [ApiController]
     [Route("[Controller]")]
-    public class SearchDoctorControlle : ControllerBase
+    public class SearchDoctorController : ControllerBase
     {
         private readonly ISearchDoctor searchDoctor;
-        public SearchDoctorControlle(ISearchDoctor searchDoctor)
+        public SearchDoctorController(ISearchDoctor searchDoctor)
         {
             this.searchDoctor = searchDoctor;
         }
-        [HttpGet("search-doctor-name/{centerId}")]
+        [HttpGet("search-doctor/{centerId}")]
+        [AllowAnonymous]
         public async Task<IActionResult> SearchDoctor(int centerId , [FromQuery] SearchDoctorRequest request)
         {
             var result = await searchDoctor.SearchDoctorAsync(centerId, request);

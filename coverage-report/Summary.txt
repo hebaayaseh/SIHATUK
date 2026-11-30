@@ -1,0 +1,253 @@
+Summary
+  Generated on: 11/29/2026 - 9:38:19 AM
+  Coverage date: 11/29/2026 - 9:38:06 AM
+  Parser: Cobertura
+  Assemblies: 4
+  Classes: 225
+  Files: 156
+  Line coverage: 94.6%
+  Covered lines: 2878
+  Uncovered lines: 164
+  Coverable lines: 3042
+  Total lines: 22516
+  Branch coverage: 78.8% (238 of 302)
+  Covered branches: 238
+  Total branches: 302
+  Method coverage: 89.6% (338 of 377)
+  Full method coverage: 87.7% (331 of 377)
+  Covered methods: 338
+  Fully covered methods: 331
+  Total methods: 377
+
+Sehatak.API                                                                                                 68.4%
+  ExpenseController                                                                                            0%
+  SalaryController                                                                                             0%
+  Sehatak.API.Controllers.AdminController.AddStaffController.StaffController                                 100%
+  Sehatak.API.Controllers.AdminController.GetStaffcontroller.GetSttafController                                0%
+  Sehatak.API.Controllers.AdminController.ShiftController.ShiftController                                      0%
+  Sehatak.API.Controllers.AuditLogController.AuditLogController                                                0%
+  Sehatak.API.Controllers.BillPaymentController.BillPaymentController                                        100%
+  Sehatak.API.Controllers.CenterRegistration.CenterRegistrationController                                    100%
+  Sehatak.API.Controllers.Chat.ChatController                                                                100%
+  Sehatak.API.Controllers.CheckTimeController.CheckTimeController                                            100%
+  Sehatak.API.Controllers.ConfirmPaymentController.ConfirmPaymentController                                  100%
+  Sehatak.API.Controllers.Consultationcontroller.ConsultationController                                      100%
+  Sehatak.API.Controllers.DashBoard.AppointmentDashboard.AppointmentDashboardController                      100%
+  Sehatak.API.Controllers.EmergencyController.EmergencyController                                              0%
+  Sehatak.API.Controllers.FeedbackController.FeedbackController                                                0%
+  Sehatak.API.Controllers.FollowUpController.FollowUpController                                                0%
+  Sehatak.API.Controllers.LabController.LabController                                                        100%
+  Sehatak.API.Controllers.MedicalRecordController.MedicalRecordController                                    100%
+  Sehatak.API.Controllers.MedicationReminderController.MedicationReminderController                            0%
+  Sehatak.API.Controllers.NotificationController.NotificationController                                      100%
+  Sehatak.API.Controllers.PatientController.AppointmentController.Appointmentcontroller                      100%
+  Sehatak.API.Controllers.PatientController.DoctorRaitingController.DoctorRatingController                   100%
+  Sehatak.API.Controllers.PatientController.EditProfile.EditPatientProfileController                           0%
+  Sehatak.API.Controllers.PatientController.Patient.AuthController                                           100%
+  Sehatak.API.Controllers.PatientController.SearchDoctor.SearchDoctorControlle                                 0%
+  Sehatak.API.Controllers.PatientController.SubPatientController.SubPatientController                        100%
+  Sehatak.API.Controllers.StaffAttendanse.StaffAttendanceController                                            0%
+  Sehatak.API.Controllers.StaffLogin.AuthController                                                          100%
+  Sehatak.API.Controllers.SuperAdminAndAdmin.AddDoctorDaiktcontroller.DoctorDailyHoursController             100%
+  Sehatak.API.Controllers.SuperAdminAndAdmin.DepartmentServiceController.DepartmentController                100%
+  Sehatak.API.Controllers.SuperAdminAndAdmin.EditProfilecontroller.EditStaffProfileController                  0%
+  Sehatak.API.Controllers.SuperAdminAndAdmin.PtientCentercontroller.GetPatientCenterController                 0%
+  Sehatak.API.Controllers.SuperAdminAndAdmin.ServicePricecontroller.ServicePriceController                   100%
+  Sehatak.API.Controllers.SuperAdminAndAdmin.SubscriptionPayment.SubscriptionPaymentController               100%
+  Sehatak.API.Controllers.SuperAdminAndAdmin.SupscriptionPlans.PlanController                                  0%
+  Sehatak.API.Controllers.SuperAdminAndAdmin.SupscriptionPlans.RenewSubscriptionController                   100%
+  Sehatak.API.Controllers.SuperAdminController.AuthSuperAdmin.AuthController                                 100%
+  Sehatak.API.Controllers.SuperAdminController.Centers.CenterController                                      100%
+  Sehatak.API.Controllers.SuperAdminController.Emails.SendEmailsController                                     0%
+  Sehatak.API.Controllers.SuperAdminController.FeatureOperation.FeactureController                             0%
+  Sehatak.API.Controllers.SuperAdminController.FinancialReport.FinancialReportController                       0%
+  Sehatak.API.Controllers.SuperAdminController.Migrate.MigrateTenantController                                 0%
+  Sehatak.API.Controllers.SuperAdminController.SuperAdminProfile.EditSuperAdminProfileController               0%
+  Sehatak.API.Controllers.SuperAdminController1.FinancialReportAdmin.FinancialReportController               100%
+  Sehatak.API.Controllers.tokenController.TokenController                                                    100%
+  Sehatak.API.Controllers.ViewProfileController.ViewProfileController                                          0%
+  Sehatak.API.Hubs.CenterUserIdProvider                                                                     12.5%
+  Sehatak.API.Hubs.ChatHubs                                                                                 88.8%
+  Sehatak.API.Hubs.OnlineUserTracker                                                                        95.8%
+  Sehatak.API.Middleware.ExceptionMiddleware                                                                 100%
+  Sehatak.API.Security.CenterAccessFilter                                                                    100%
+  Sehatak.API.Validation.ValidationResponseExtensions                                                        100%
+
+Sehatak.Application                                                                                         99.7%
+  Sehatak.Application.Common.ClinicClock                                                                    83.3%
+  Sehatak.Application.Common.PagedRequest                                                                    100%
+  Sehatak.Application.Common.PagedResult<T>                                                                  100%
+  Sehatak.Application.Common.ShiftWindow                                                                    83.3%
+  Sehatak.Application.DTOs.CreateCenterRequestDto.CenterRegistrationRequestDto                               100%
+  Sehatak.Application.DTOs.CreateCenterRequestDto.createCenterRequestDto                                     100%
+  Sehatak.Application.DTOs.EditProfile.EditProfileActors.EditCenterInformationResponse                       100%
+  Sehatak.Application.DTOs.Exceptions.BusinessException                                                      100%
+  Sehatak.Application.DTOs.FinancialReportDto.DailySummaryDto                                                100%
+  Sehatak.Application.DTOs.FinancialReportDto.SectionAmountsDto                                              100%
+  Sehatak.Application.DTOs.SubPatientDto.UpdateSubPatientRequestDto                                          100%
+  Sehatak.Application.Validators.Appointment.BookAppointmentRequestValidator                                 100%
+  Sehatak.Application.Validators.Appointment.CancelAppointmentRequestValidator                               100%
+  Sehatak.Application.Validators.Appointment.DeleteDoctorSlotRequestValidator                                100%
+  Sehatak.Application.Validators.Appointment.ReceptionistBookRequestDtoValidator                             100%
+  Sehatak.Application.Validators.Appointment.ReceptionistCancelAppointmentRequestValidator                   100%
+  Sehatak.Application.Validators.Appointment.ReceptionistRescheduleAppointmentRequestValidator               100%
+  Sehatak.Application.Validators.Appointment.RescheduleAppointmentRequestValidator                           100%
+  Sehatak.Application.Validators.Auth.LogoutRequestDtoValidator                                              100%
+  Sehatak.Application.Validators.Auth.PatientRequestDtoValidator                                             100%
+  Sehatak.Application.Validators.Auth.RefreshTokenRequestDtoValidator                                        100%
+  Sehatak.Application.Validators.Auth.RegisterRequestDtoValidator                                            100%
+  Sehatak.Application.Validators.Auth.StaffLoginRequestDtoValidator                                          100%
+  Sehatak.Application.Validators.Auth.VerifyOtpRequestDtoValidator                                           100%
+  Sehatak.Application.Validators.Center.CenterRegistrationRequestDtoValidator                                100%
+  Sehatak.Application.Validators.Center.CreateAdminRequestDtoValidator                                       100%
+  Sehatak.Application.Validators.Center.CreateCenterRequestDtoValidator                                      100%
+  Sehatak.Application.Validators.Center.RejectCenterRequestDtoValidator                                      100%
+  Sehatak.Application.Validators.Common.PagedRequestValidator                                                100%
+  Sehatak.Application.Validators.Common.ValidationRules                                                      100%
+  Sehatak.Application.Validators.Consultation.ConfirmPaymentRequestValidator                                 100%
+  Sehatak.Application.Validators.Consultation.DoctorScheduleConsultationRequestValidator                     100%
+  Sehatak.Application.Validators.Consultation.RejectReasonRequestValidator                                   100%
+  Sehatak.Application.Validators.Department.DepartmentRemoveRequestDtoValidator                              100%
+  Sehatak.Application.Validators.Department.DepartmentRequestDtoValidator                                    100%
+  Sehatak.Application.Validators.Department.DepartmentUpdateRequestDtoValidator                              100%
+  Sehatak.Application.Validators.Department.RemoveStaffRequestDtoValidator                                   100%
+  Sehatak.Application.Validators.DependencyInjection                                                         100%
+  Sehatak.Application.Validators.DoctorRating.AddDoctorRatingRequestValidator                                100%
+  Sehatak.Application.Validators.DoctorRating.UpdateDoctorRatingRequestValidator                             100%
+  Sehatak.Application.Validators.DoctorSchedule.AddDoctorDailyHoursRequestValidator                          100%
+  Sehatak.Application.Validators.DoctorSchedule.UpdateDoctorDailyHousrRequestValidator                       100%
+  Sehatak.Application.Validators.EditProfile.ConfirmEditEmailRequestValidator                                100%
+  Sehatak.Application.Validators.EditProfile.ConfirmEditPasswordRequestValidator                             100%
+  Sehatak.Application.Validators.EditProfile.ConfirmForgetPasswordRequestValidator                           100%
+  Sehatak.Application.Validators.EditProfile.EditCenterInformationRequestValidator                           100%
+  Sehatak.Application.Validators.EditProfile.EditEmailRequestValidator                                       100%
+  Sehatak.Application.Validators.EditProfile.EditNameRequestValidator                                        100%
+  Sehatak.Application.Validators.EditProfile.EditPasswordRequestValidator                                    100%
+  Sehatak.Application.Validators.EditProfile.EditPatientInformationRequestValidator                          100%
+  Sehatak.Application.Validators.EditProfile.EditProfileImageRequestValidator                                100%
+  Sehatak.Application.Validators.EditProfile.EditSttafInformationRequestValidator                            100%
+  Sehatak.Application.Validators.EditProfile.ForgetPasswordRequestValidator                                  100%
+  Sehatak.Application.Validators.Emergency.EmergencyRequestDtoValidator                                      100%
+  Sehatak.Application.Validators.Emergency.UpdateEmergencyRequestDtoValidator                                100%
+  Sehatak.Application.Validators.Feature.ActiveFetureRequestValidator                                        100%
+  Sehatak.Application.Validators.Feature.AddFeatureToCenterRequestValidator                                  100%
+  Sehatak.Application.Validators.Feature.AssignFeatureToPlanRequestDtoValidator                              100%
+  Sehatak.Application.Validators.Feature.CreateFeatureRequestDtoValidator                                    100%
+  Sehatak.Application.Validators.Feature.RemoveFeatureFromCenterRequestValidator                             100%
+  Sehatak.Application.Validators.Feedback.ReplyFeedbackRequestValidator                                      100%
+  Sehatak.Application.Validators.Feedback.SubmitFeedbackRequestValidator                                     100%
+  Sehatak.Application.Validators.Feedback.SubmitGuestFeedbackRequestValidator                                100%
+  Sehatak.Application.Validators.Feedback.UpdateFeedbackStatusRequestValidator                               100%
+  Sehatak.Application.Validators.FollowUp.DoctorAddFollowUpRequestDtoValidator                               100%
+  Sehatak.Application.Validators.FollowUp.ReceptionistAddFollowUpRequestDtoValidator                         100%
+  Sehatak.Application.Validators.FollowUp.UpdateFollowUpRequestDtoValidator                                  100%
+  Sehatak.Application.Validators.Lab.CreateLabRequestDtoValidator                                            100%
+  Sehatak.Application.Validators.Lab.LabRequestItemsSummaryDtoValidator                                      100%
+  Sehatak.Application.Validators.Lab.LabResultItemDtoValidator                                               100%
+  Sehatak.Application.Validators.Lab.ReceptionistCreateLabRequestDtoValidator                                100%
+  Sehatak.Application.Validators.Lab.ReceptionistUpdateLabRequestDtoValidator                                100%
+  Sehatak.Application.Validators.Lab.UpdateLabRequestDtoValidator                                            100%
+  Sehatak.Application.Validators.Lab.UploadLabResultRequestDtoValidator                                      100%
+  Sehatak.Application.Validators.MedicalRecord.MedicalRecordDetailRequestDtoValidator                        100%
+  Sehatak.Application.Validators.MedicalRecord.MedicalRecordItemDtoValidator                                 100%
+  Sehatak.Application.Validators.MedicalRecord.UpdateMedicalRecordRequestDtoValidator                        100%
+  Sehatak.Application.Validators.MedicationReminder.MedicationReminderRequestDtoValidator                    100%
+  Sehatak.Application.Validators.MedicationReminder.UpdateMedicationReminderRequestDtoValidator              100%
+  Sehatak.Application.Validators.Misc.FinancialReportRequestDtoValidator                                     100%
+  Sehatak.Application.Validators.Misc.GetPatientRequestDtoValidator                                          100%
+  Sehatak.Application.Validators.Misc.ReceptionistEnterFromWaitlistRequestValidator                          100%
+  Sehatak.Application.Validators.Misc.SearchCentersRequestValidator                                          100%
+  Sehatak.Application.Validators.Misc.SearchDoctorRequestValidator                                           100%
+  Sehatak.Application.Validators.Misc.SendEmailDtoValidator                                                  100%
+  Sehatak.Application.Validators.Payment.CollectPaymentRequestDtoValidator                                   100%
+  Sehatak.Application.Validators.Payment.PaymentRequestDtoValidator                                          100%
+  Sehatak.Application.Validators.Payment.PaymentRequestExistValidator                                       94.4%
+  Sehatak.Application.Validators.Payment.RecordPaymentRequestDtoValidator                                    100%
+  Sehatak.Application.Validators.Plans.CancleSubcsriptionRequestValidator                                    100%
+  Sehatak.Application.Validators.Plans.EditPalnRequestDtoValidator                                           100%
+  Sehatak.Application.Validators.Plans.RenewSubscriptionRequestValidator                                     100%
+  Sehatak.Application.Validators.Plans.SubscriptionPlanRequestDtoValidator                                   100%
+  Sehatak.Application.Validators.ServicePrice.ServicePriceItemDtoValidator                                   100%
+  Sehatak.Application.Validators.ServicePrice.ServicePriceRequestValidator                                   100%
+  Sehatak.Application.Validators.ServicePrice.UpdateServicePriceValidator                                    100%
+  Sehatak.Application.Validators.Shift.AssignShiftToStaffRequestDtoValidator                                 100%
+  Sehatak.Application.Validators.Shift.ShiftScheduleRequestValidator                                         100%
+  Sehatak.Application.Validators.Shift.StaffAbsentRequestDtoValidator                                        100%
+  Sehatak.Application.Validators.Shift.StaffAttendanceCheckInRequestDtoValidator                             100%
+  Sehatak.Application.Validators.Shift.StaffOnLeaveRequestDtoValidator                                       100%
+  Sehatak.Application.Validators.Shift.UpdateShiftSchedualRequestDtoValidator                                100%
+  Sehatak.Application.Validators.Staff.AddStaffRequestDtoValidator                                           100%
+  Sehatak.Application.Validators.Staff.DoctorRequestDtoValidator                                             100%
+  Sehatak.Application.Validators.SubPatient.AddSubPatientRequestDtoValidator                                 100%
+  Sehatak.Application.Validators.SubPatient.SummarySubPatientRequestDtoValidator                             100%
+  Sehatak.Application.Validators.SubPatient.UpdateSubPatientRequestDtoValidator                              100%
+  Sehatak.Application.Validators.SuperAdmin.RegisterSuperAdminRequestDtoValidator                            100%
+  Sehatak.Application.Validators.SuperAdmin.SuperAdminLoginRequestDtoValidator                               100%
+
+Sehatak.Domain                                                                                               100%
+  Sehatak.Domain.Entities.SharedEntities.MedicalCenter                                                       100%
+  Sehatak.Domain.Entities.TenantEntities.Appointment                                                         100%
+
+Sehatak.Infrastructure                                                                                      96.2%
+  FinancialReportAdminService                                                                                 99%
+  Sehatak.Infrastructure.CalculateSlot.GenerateTheoreticalSlots                                              100%
+  Sehatak.Infrastructure.Data.NotificationPushInterceptor                                                    100%
+  Sehatak.Infrastructure.Data.SharedDbContext                                                                100%
+  Sehatak.Infrastructure.Data.TenantDbContext                                                                100%
+  Sehatak.Infrastructure.Data.TenantDbContextAccessor                                                       17.2%
+  Sehatak.Infrastructure.Data.TenantDbContextDesignTimeFactory                                                 0%
+  Sehatak.Infrastructure.Data.TenantDbContextFactory                                                        95.2%
+  Sehatak.Infrastructure.Security.JwtTokenGenerator                                                          100%
+  Sehatak.Infrastructure.Security.OtpGuard                                                                   100%
+  Sehatak.Infrastructure.Services.AddStaff.DoctorDailyHoursService                                           100%
+  Sehatak.Infrastructure.Services.AddStaff.StaffService                                                      100%
+  Sehatak.Infrastructure.Services.AdminBulkEmailService                                                      100%
+  Sehatak.Infrastructure.Services.AppointmentService.appointmentService                                      100%
+  Sehatak.Infrastructure.Services.AuditLogService.AuditLogService                                            100%
+  Sehatak.Infrastructure.Services.BillPaymentService.BillPaymentService                                      100%
+  Sehatak.Infrastructure.Services.ChatHistoryService                                                         100%
+  Sehatak.Infrastructure.Services.CheckTimeService.CheckTimeService                                          100%
+  Sehatak.Infrastructure.Services.ConfirmPaymentService.ConfirmPaymentService                                100%
+  Sehatak.Infrastructure.Services.Consultationservice.ConsultationService                                    100%
+  Sehatak.Infrastructure.Services.DashBoardService.AppointmentDashBoard                                      100%
+  Sehatak.Infrastructure.Services.DepartmentService.DepartmentsService                                        80%
+  Sehatak.Infrastructure.Services.DoctorRatingService.DoctorRatingService                                    100%
+  Sehatak.Infrastructure.Services.EditProfileService.EditStaffService                                       31.2%
+  Sehatak.Infrastructure.Services.EmailService                                                               100%
+  Sehatak.Infrastructure.Services.EmergencyService.EmergencyService                                          100%
+  Sehatak.Infrastructure.Services.ExpenseService.ExpenseService                                             93.3%
+  Sehatak.Infrastructure.Services.FeedbackService.FeedbackService                                           95.5%
+  Sehatak.Infrastructure.Services.FinancialReportServices.FinancialReportService                               0%
+  Sehatak.Infrastructure.Services.FinancialSummaryService.FinancialSummaryService                            100%
+  Sehatak.Infrastructure.Services.FollowUpService.FollowUpService                                            100%
+  Sehatak.Infrastructure.Services.GetStaff.GetDoctorService                                                  100%
+  Sehatak.Infrastructure.Services.LabService.LabService                                                      100%
+  Sehatak.Infrastructure.Services.MedicalRecordService.MedicalRecordService                                  100%
+  Sehatak.Infrastructure.Services.MedicationReminderService.MedicationReminderService                        100%
+  Sehatak.Infrastructure.Services.NotificationService.NotificationService                                    100%
+  Sehatak.Infrastructure.Services.PatientService.PatientProfile.PatientProfileService                       81.2%
+  Sehatak.Infrastructure.Services.PatientService.PatientRegisterAuth.AuthService                             100%
+  Sehatak.Infrastructure.Services.PtientCenterService.GetPatientCenterService                                100%
+  Sehatak.Infrastructure.Services.PushNotificationService.FcmPushService                                     100%
+  Sehatak.Infrastructure.Services.SalaryServices.SalaryService                                              83.3%
+  Sehatak.Infrastructure.Services.SearchDoctorService.searchDoctorService                                    100%
+  Sehatak.Infrastructure.Services.ServicePriceService.ServicePriceService                                   93.3%
+  Sehatak.Infrastructure.Services.ShiftService.ShiftScheduleService                                          100%
+  Sehatak.Infrastructure.Services.StaffAttendanceService.StaffAttendanceService                             83.3%
+  Sehatak.Infrastructure.Services.StaffLogin.StaffAuthService                                                100%
+  Sehatak.Infrastructure.Services.SuperAdminService.Background.AppointmentReminderJob                        100%
+  Sehatak.Infrastructure.Services.SuperAdminService.Background.DelayMonitorJobs                              100%
+  Sehatak.Infrastructure.Services.SuperAdminService.Background.MedicationReminderJob                         100%
+  Sehatak.Infrastructure.Services.SuperAdminService.Background.SubscriptionActivationService                 100%
+  Sehatak.Infrastructure.Services.SuperAdminService.CenterService.CenterRegistirationRequestService          100%
+  Sehatak.Infrastructure.Services.SuperAdminService.CenterService.centerService                              100%
+  Sehatak.Infrastructure.Services.SuperAdminService.Features.FeatureService.featureService                   100%
+  Sehatak.Infrastructure.Services.SuperAdminService.Plans.ListOfPlanService                                  100%
+  Sehatak.Infrastructure.Services.SuperAdminService.Plans.RenewSubscriptionService                           100%
+  Sehatak.Infrastructure.Services.SuperAdminService.SubscriptionPaymentService.SubscriptionPaymentService    100%
+  Sehatak.Infrastructure.Services.SuperAdminService.SuperAdminAuth.SuperAdminAuthService                     100%
+  Sehatak.Infrastructure.Services.SuperAdminService.SuperAdminAuth.SuperAdminProfileService                  100%
+  Sehatak.Infrastructure.Services.SupPatientService.SubPatientService                                        100%
+  Sehatak.Infrastructure.Services.TenantMigrationRunner                                                      100%
+  Sehatak.Infrastructure.Services.tokenService.TokenService                                                  100%
+  Sehatak.Infrastructure.Services.ViewProfileService.ViewProfileService                                      100%

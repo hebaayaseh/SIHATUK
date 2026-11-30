@@ -53,6 +53,7 @@ ENTRIES = {
     "Appointment.AlreadyFinished": ("The appointment has already finished.", "تم إنهاء الموعد مسبقًا."),
     "Appointment.AlreadyStarted": ("The appointment has already started.", "بدأ الموعد مسبقًا."),
     "Appointment.NoFound": ("Appointment not found.", "الموعد غير موجود."),
+    "Appoitment.NotToday": ("Appoinrtment is not scheduled for today.", "الموعد ليس محددًا لليوم."),
     "Appointment.NotCheckedInYet": ("The patient has not checked in yet.", "لم يتم تسجيل دخول المريض بعد."),
     "Appointment.NotStartedYet": ("The appointment has not started yet.", "لم يبدأ الموعد بعد."),
     "Attendance.AlreadyExsist": ("Attendance has already been recorded for this day.", "تم تسجيل الحضور لهذا اليوم مسبقًا."),
@@ -74,6 +75,7 @@ ENTRIES = {
     "Doctor.DayAlreadyBlocked": ("This day is already blocked for the doctor.", "تم حجب هذا اليوم للطبيب مسبقًا."),
     "Doctor.DayBlocked": ("The doctor is not available on this day.", "الطبيب غير متاح في هذا اليوم."),
     "Doctor.NoFound": ("Doctor not found.", "الطبيب غير موجود."),
+    "Doctor.Busy": ("The doctor is busy at the selected time.", "الطبيب مشغول في الوقت المحدد."),
     "DoctorRating.AlreadyRated": ("This appointment has already been rated.", "تم تقييم هذا الموعد مسبقًا."),
     "DoctorRating.AppointmentNotCompleted": ("The appointment must be completed before rating.", "يجب إتمام الموعد قبل التقييم."),
     "DoctorShift.NotFound": ("Doctor shift not found.", "وردية الطبيب غير موجودة."),
@@ -89,6 +91,7 @@ ENTRIES = {
     "LabRequest.DuplicateItem": ("This test is already in the lab request.", "هذا الفحص موجود بالفعل في الطلب."),
     "LabRequest.NotCollected": ("The samples have not been collected yet.", "لم يتم سحب العينات بعد."),
     "LabRequest.NotFound": ("Lab request not found.", "طلب المختبر غير موجود."),
+    "LabRequest.NoItems" : ("No item in the lab request. ","لا يوجد عناصر في الطلب"),
     "LabRequestItemNotFound": ("Lab request item not found.", "عنصر طلب المختبر غير موجود."),
     "LabResult.NotFound": ("Lab result not found.", "نتيجة المختبر غير موجودة."),
     "Medical.NotFound": ("Medical record not found.", "السجل الطبي غير موجود."),
@@ -120,10 +123,37 @@ ENTRIES = {
     "Validation.InvalidTarget": ("The selected target is not valid.", "الفئة المستهدفة غير صالحة."),
     "Verify.Code": ("The verification code is invalid or expired.", "رمز التحقق غير صالح أو منتهي الصلاحية."),
     "WaitList.NotFound": ("Waitlist entry not found.", "طلب قائمة الانتظار غير موجود."),
-    "Feedback.NotFound": ("Feedback not found.", "التعليق غير موجود.")
+    "Feedback.NotFound": ("Feedback not found.", "التعليق غير موجود."),
+    "Waitlist.SlotsAvailable": ("There are available slots for this doctor.", "هناك مواعيد متاحة لهذا الطبيب."),
+    "MedicalRecord.AlreadyExists": ("A medical record already exists for this appointment.","يوجد سجل طبي مسبق لهذا الموعد."),
+    "Schedule.NoChanges": ("No changes were made to the schedule.","لم يتم إجراء أي تغييرات على الجدول."),
+    "Appointment.NotToday": ("The appointment is not scheduled for today.", "الموعد ليس محددًا لليوم."),
+    "Department.HasDoctors": ("Cannot delete a department that has doctors.", "لا يمكن حذف قسم يحتوي على أطباء."),
+    "Department.NotFound": ("Department not found.", "القسم غير موجود."),
+    "Department.Exist": ("A department with this name already exists.", "يوجد قسم بهذا الاسم مسبقًا."),
+    "User.NotFound": ("User not found.", "المستخدم غير موجود."),
+    "Plan.FeatureAlreadyAssigned":("This feature is already assigned to the plan.","هذه الميزة مضافة مسبقاً للخطة."),
+    "Feature.NotFound": ("Feature not found.", "هذه الميزة غير موجودة."),
+    "Auth.AccountDeactivated": ("This account has been deactivated.", "تم تعطيل هذا الحساب."),
+    "Auth.TooManyAttempts": ("Too many failed attempts. Please try again later.", "محاولات فاشلة كثيرة. الرجاء المحاولة لاحقاً."),
+    "CenterRegistration.TenantDatabaseCreationFailed": ("We could not set up the center database. Please try again or contact support.", "تعذر إنشاء قاعدة بيانات المركز. الرجاء المحاولة مرة أخرى أو التواصل مع الدعم."),
+    "Consultation.AlreadyScheduled": ("This consultation is already scheduled.", "تمت جدولة هذه الاستشارة مسبقاً."),
+    "Consultation.NotScheduledYet": ("This consultation has not been scheduled yet.", "لم تتم جدولة هذه الاستشارة بعد."),
+    "Expense.NotFound": ("Expense not found.", "المصروف غير موجود."),
+    "FollowUp.NotFound": ("Follow-up not found.", "المتابعة غير موجودة."),
+    "LabRequest.NoAvailableItems": ("This lab request has no available tests.", "طلب المختبر لا يحتوي على فحوصات متاحة."),
+    "LabRequest.NotProcessing": ("This lab request is not in progress.", "طلب المختبر ليس قيد المعالجة."),
+    "LabRequestItem.NotAvailable": ("This lab test is not available.", "هذا الفحص غير متاح."),
+    "MedicationReminder.NotFound": ("Medication reminder not found.", "تذكير الدواء غير موجود."),
+    "Validation.InvalidAmount": ("The amount is not valid.", "المبلغ غير صالح."),
+    "Validation.InvalidCategory": ("The category is not valid.", "الفئة غير صالحة."),
+    "Validation.InvalidSection": ("The section is not valid.", "القسم غير صالح."),
+    "Validation.NameTooLong": ("The name is too long.", "الاسم طويل جداً."),
+    "Auth.PhoneExists" : ("This phone number is already registered.", "رقم الهاتف مسجل مسبقاً."),
 }
 
 TEMPLATE = '  <data name="{key}" xml:space="preserve">\n    <value>{value}</value>\n  </data>\n'
+
   
 
 def xml_escape(text: str) -> str:

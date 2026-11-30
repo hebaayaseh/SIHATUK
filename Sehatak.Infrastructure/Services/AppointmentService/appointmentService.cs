@@ -14,7 +14,7 @@ using Sehatak.Infrastructure.Data;
 
 namespace Sehatak.Infrastructure.Services.AppointmentService
 {
-    public class appointmentService : IAppointment
+    public partial class appointmentService : IAppointment
     {
         private readonly SharedDbContext sharedDbContext;
         private readonly TenantDbContextFactory contextFactory;
@@ -78,7 +78,11 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
 
             var bookedSlots = await db.Appointments
                 .Where(a => a.doctorId == doctorId
-                       && a.appointmentStatus == AppointmentStatus.Confirmed
+                       && (a.appointmentStatus == AppointmentStatus.Pending
+                            || a.appointmentStatus == AppointmentStatus.Confirmed
+                            || a.appointmentStatus == AppointmentStatus.CheckedIn
+                            || a.appointmentStatus == AppointmentStatus.InProgress
+                            || a.appointmentStatus == AppointmentStatus.Completed)
                        && a.appointmentDate == date)
                        .Select(a => a.timeSlot)
                        .ToListAsync();
@@ -97,7 +101,7 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
 
             if (date == today)
             {
-                var nowTime = TimeOnly.FromDateTime(DateTime.UtcNow);
+                var nowTime = TimeOnly.FromDateTime(ClinicClock.Now);
                 availableSlots = availableSlots.Where(slot => slot > nowTime).ToList();
             }
 
@@ -116,7 +120,7 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
         public async Task<BookAppointmentRespesponse> BookAppointmentAsync(int centerId, int doctorId, int userId, BookAppointmentRequest request)
         {
 
-            var today = DateOnly.FromDateTime(DateTime.UtcNow);
+            var today = ClinicClock.Today;
             if (request.dateOnly < today)
                 throw new BusinessException("Date.Invalid");
 
@@ -202,7 +206,11 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
 
             var bookedSlots = await db.Appointments
                 .Where(a => a.doctorId == doctorId
-                       && a.appointmentStatus == AppointmentStatus.Confirmed
+                       && (a.appointmentStatus == AppointmentStatus.Pending
+                            || a.appointmentStatus == AppointmentStatus.Confirmed
+                            || a.appointmentStatus == AppointmentStatus.CheckedIn
+                            || a.appointmentStatus == AppointmentStatus.InProgress
+                            || a.appointmentStatus == AppointmentStatus.Completed)
                        && a.appointmentDate == request.dateOnly)
                       .Select(a => a.timeSlot)
                       .ToListAsync();
@@ -228,7 +236,7 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
 
             if (request.dateOnly == today)
             {
-                var nowTime = TimeOnly.FromDateTime(DateTime.UtcNow);
+                var nowTime = TimeOnly.FromDateTime(ClinicClock.Now);
                 availableSlots = availableSlots.Where(slot => slot > nowTime).ToList();
             }
 
@@ -321,7 +329,7 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
         }
         public async Task<string> DeleteDoctorSlotAsync(int centerId, int userId, DeleteDoctorSlotRequest request)
         {
-            var today = DateOnly.FromDateTime(DateTime.UtcNow);
+            var today = ClinicClock.Today;
             if (request.date < today)
                 throw new BusinessException("Date.Invalid");
 
@@ -507,52 +515,42 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
                 Message = "الغاء موعد."
             });
 
-            var nextWaiting = await db.Waitlists
-                    .Include(p => p.Patient)
-                    .Where(w => w.DoctorId == doctorId
-                           && w.PreferredDate == request.date
-                           && w.Status == WaitlistStatus.Waiting)
-                    .OrderBy(w => w.CreatedAt)
-                    .FirstOrDefaultAsync();
+            using var promotionTx = await db.Database.BeginTransactionAsync();
 
-            if (nextWaiting != null)
-            {
-                await db.Appointments.AddAsync(new Appointment
-                {
-                    patientId = nextWaiting.PatientId,
-                    appointmentDate = request.date,
-                    timeSlot = request.timeSlot,
-                    appointmentStatus = AppointmentStatus.Confirmed,
-                    doctorId = doctorId,
-                    createdAt = DateTime.UtcNow,
-                    updateAt = DateTime.UtcNow
-                });
-                nextWaiting.Status = WaitlistStatus.Entered;
-
-
-                await db.Notifications.AddAsync(new Notification
-                {
-                    UserId = nextWaiting.Patient.NotifiableUserId,
-                    Type = NotificationType.Appointment,
-                    IsRead = false,
-                    CreatedAt = DateTime.UtcNow,
-                    Message = $"توفر لك موعد في تاريخ {request.date} في الوقت {request.timeSlot}"
-                });
-            }
+            var promoted = await PromoteNextWaitingAsync(db, doctorId, request.date, request.timeSlot,
+                receptionistId: null);
 
             var auditEntry = auditLog.Build("CancelAppointment", "Appointment", appointment.Id,
-                newValue: new { request.Resone });
+               newValue: new { request.Resone });
 
             if (auditEntry != null)
                 db.AuditLogs.Add(auditEntry);
-            await db.SaveChangesAsync();
+
+            try
+            {
+                await db.SaveChangesAsync();
+            }
+            catch (DbUpdateException) when (promoted != null)
+            {
+
+                throw new BusinessException("Appointment.NotFound");
+            }
+
+            if (promoted != null)
+            {
+                await db.Waitlists
+                    .Where(w => w.Id == promoted.Value.WaitListId)
+                    .ExecuteUpdateAsync(s => s.SetProperty(w => w.PromotedAppointmentId, (int?)promoted.Value.Appointment.Id));
+            }
+
+            await promotionTx.CommitAsync();
 
             return "تم الغاء موعدك بنجاح";
         }
 
         public async Task<BookAppointmentRespesponse> RescheduleAppointmentAsync(int centerId, int doctorId, int userId, RescheduleAppointmentRequest request)
         {
-            var today = DateOnly.FromDateTime(DateTime.UtcNow);
+            var today = ClinicClock.Today;
             if (request.date < today)
                 throw new BusinessException("Date.Invalid");
 
@@ -622,7 +620,8 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
                .FirstOrDefaultAsync();
 
             if (schedule == null)
-                throw new BusinessException("Doctor.NotFound");
+                if (schedule == null)
+                    throw new BusinessException("Schedule.NotFound");
 
             var theoreticalSlots = generateTheoreticalSlots.GenerateTheoreticalSlot(
                 schedule.StartTime, schedule.EndTime,
@@ -630,7 +629,11 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
 
             var bookedSlots = await db.Appointments
                  .Where(a => a.doctorId == doctorId
-                 && a.appointmentStatus == AppointmentStatus.Confirmed
+                 && (a.appointmentStatus == AppointmentStatus.Pending
+                      || a.appointmentStatus == AppointmentStatus.Confirmed
+                      || a.appointmentStatus == AppointmentStatus.CheckedIn
+                      || a.appointmentStatus == AppointmentStatus.InProgress
+                      || a.appointmentStatus == AppointmentStatus.Completed)
                  && a.appointmentDate == request.date)
                 .Select(a => a.timeSlot)
                 .ToListAsync();
@@ -652,7 +655,7 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
 
             if (request.date == today)
             {
-                var nowTime = TimeOnly.FromDateTime(DateTime.UtcNow);
+                var nowTime = TimeOnly.FromDateTime(ClinicClock.Now);
                 availableSlots = availableSlots.Where(slot => slot > nowTime).ToList();
             }
 
@@ -687,6 +690,7 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
             appintment.appointmentDate = request.date;
             appintment.timeSlot = request.timeSlot;
             appintment.RescheduleCount++;
+            appintment.ReminderSent = false;
             appintment.updateAt = DateTime.UtcNow;
 
             await db.Notifications.AddAsync(new Notification
@@ -716,7 +720,7 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
         }
         public async Task<string> JoinWaitListAsync(int centerId, int doctorId, int userId, DateOnly date, int? subPatientId)
         {
-            var today = DateOnly.FromDateTime(DateTime.UtcNow);
+            var today = ClinicClock.Today;
             if (date < today)
                 throw new BusinessException("Date.Invalid");
 
@@ -758,6 +762,9 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
 
                 actingPatient = subPatient;
             }
+            var available = await GetAvailableDoctorSlot(centerId, doctorId, date);
+            if (available.dateAvailable.Any())
+                throw new BusinessException("Waitlist.SlotsAvailable");
 
             var alreadyInWaitlist = await db.Waitlists
                 .AnyAsync(w => w.DoctorId == doctorId
@@ -817,7 +824,8 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
                 .Include(p => p.Patient)
                 .Where(d => d.DoctorId == doctor.Id
                        && d.PreferredDate == date)
-                .OrderByDescending(d => d.PreferredDate)
+                .OrderBy(w => w.Status == WaitlistStatus.Waiting ? 0 : 1)
+                .ThenBy(w => w.CreatedAt)
                 .Select(w => new GetPatientWaitList
                 {
                     WaitLisId = w.Id,
@@ -891,7 +899,8 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
                     : n.Patient.FirstName + " " + n.Patient.LastName,
                     PhoneNumber = n.Patient.userId != null ? n.Patient.user.phoneNumber : n.Patient.ParentPatient.user.phoneNumber,
                     Email = n.Patient.userId != null ? n.Patient.user.email : n.Patient.ParentPatient.user.email,
-                    status = n.Status
+                    status = n.Status,
+                    date = n.PreferredDate
                 }).FirstOrDefaultAsync();
 
             if (waitList == null)
@@ -965,7 +974,7 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
 
         public async Task<BookAppointmentRespesponse> ReceptionistBookAppointmentAsync(int centerId, int userId, int doctorId, ReceptionistBookRequestDto request)
         {
-            var today = DateOnly.FromDateTime(DateTime.UtcNow);
+            var today = ClinicClock.Today;
             if (request.dateOnly < today)
                 throw new BusinessException("Date.Invalid");
 
@@ -1062,7 +1071,11 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
 
             var bookedSlots = await db.Appointments
                 .Where(a => a.doctorId == doctorId
-                       && a.appointmentStatus == AppointmentStatus.Confirmed
+                       && (a.appointmentStatus == AppointmentStatus.Pending
+                            || a.appointmentStatus == AppointmentStatus.Confirmed
+                            || a.appointmentStatus == AppointmentStatus.CheckedIn
+                            || a.appointmentStatus == AppointmentStatus.InProgress
+                            || a.appointmentStatus == AppointmentStatus.Completed)
                        && a.appointmentDate == request.dateOnly)
                       .Select(a => a.timeSlot)
                       .ToListAsync();
@@ -1088,7 +1101,7 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
 
             if (request.dateOnly == ClinicClock.Today)
             {
-                var nowTime = TimeOnly.FromDateTime(DateTime.UtcNow);
+                var nowTime = TimeOnly.FromDateTime(ClinicClock.Now);
                 availableSlots = availableSlots.Where(slot => slot > nowTime).ToList();
             }
 
@@ -1116,7 +1129,7 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
                         DoctorId = doctorId,
                         PreferredDate = request.dateOnly,
                         Status = WaitlistStatus.Waiting,
-                        CreatedAt = ClinicClock.Now
+                        CreatedAt = DateTime.UtcNow
                     });
                     await db.SaveChangesAsync();
                     return new BookAppointmentRespesponse
@@ -1189,6 +1202,14 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
 
             using var db = contextFactory.CreateForCenter(centerId);
 
+            var receptionist = await db.Users
+                .FirstOrDefaultAsync(u => u.Id == userId
+                                     && u.isActive
+                                     && u.role == userRole.Receptionist);
+
+            if (receptionist == null)
+                throw new BusinessException("Receptionist.NotFound");
+
             var doctor = await db.Doctors
                 .Include(u => u.user)
                 .FirstOrDefaultAsync(d => d.Id == doctorId
@@ -1204,6 +1225,7 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
                                      && u.user.isActive);
             if (patient == null)
                 throw new BusinessException("Patient.NotFound");
+
 
             Patient actingPatient = patient;
 
@@ -1255,53 +1277,41 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
                 Message = "الغاء موعد."
             });
 
-            var nextWaiting = await db.Waitlists
-                    .Include(p => p.Patient)
-                    .Where(w => w.DoctorId == doctorId
-                           && w.PreferredDate == request.date
-                           && w.Status == WaitlistStatus.Waiting)
-                    .OrderBy(w => w.CreatedAt)
-                    .FirstOrDefaultAsync();
+            using var promotionTx = await db.Database.BeginTransactionAsync();
 
-            if (nextWaiting != null)
-            {
-                await db.Appointments.AddAsync(new Appointment
-                {
-                    patientId = nextWaiting.PatientId,
-                    appointmentDate = request.date,
-                    timeSlot = request.timeSlot,
-                    appointmentStatus = AppointmentStatus.Confirmed,
-                    doctorId = doctorId,
-                    createdAt = DateTime.UtcNow,
-                    updateAt = DateTime.UtcNow,
-                    ReceptionistId = userId
-                });
-                nextWaiting.Status = WaitlistStatus.Entered;
-
-
-                await db.Notifications.AddAsync(new Notification
-                {
-                    UserId = nextWaiting.Patient.NotifiableUserId,
-                    Type = NotificationType.Appointment,
-                    IsRead = false,
-                    CreatedAt = DateTime.UtcNow,
-                    Message = $"توفر لك موعد في تاريخ {request.date} في الوقت {request.timeSlot}"
-                });
-            }
+            var promoted = await PromoteNextWaitingAsync(db, doctorId, request.date, request.timeSlot,
+                receptionistId: userId);
 
             var auditEntry = auditLog.Build("CancelAppointment", "Appointment", appointment.Id,
-                newValue: new { request.Resone });
+               newValue: new { request.Resone });
 
             if (auditEntry != null)
                 db.AuditLogs.Add(auditEntry);
-            await db.SaveChangesAsync();
+
+            try
+            {
+                await db.SaveChangesAsync();
+            }
+            catch (DbUpdateException) when (promoted != null)
+            {
+                throw new BusinessException("Appointment.NotFound");
+            }
+
+            if (promoted != null)
+            {
+                await db.Waitlists
+                    .Where(w => w.Id == promoted.Value.WaitListId)
+                    .ExecuteUpdateAsync(s => s.SetProperty(w => w.PromotedAppointmentId, (int?)promoted.Value.Appointment.Id));
+            }
+
+            await promotionTx.CommitAsync();
 
             return "تم الغاء الموعد بنجاح";
         }
 
         public async Task<BookAppointmentRespesponse> ReceptionistRescheduleAppointmentAsync(int centerId, int doctorId, int userId, ReceptionistRescheduleAppointmentRequest request)
         {
-            var today = DateOnly.FromDateTime(DateTime.UtcNow);
+            var today = ClinicClock.Today;
             if (request.date < today)
                 throw new BusinessException("Date.Invalid");
 
@@ -1387,7 +1397,11 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
 
             var bookedSlots = await db.Appointments
                  .Where(a => a.doctorId == doctorId
-                 && a.appointmentStatus == AppointmentStatus.Confirmed
+                 && (a.appointmentStatus == AppointmentStatus.Pending
+                    || a.appointmentStatus == AppointmentStatus.Confirmed
+                    || a.appointmentStatus == AppointmentStatus.CheckedIn
+                    || a.appointmentStatus == AppointmentStatus.InProgress
+                    || a.appointmentStatus == AppointmentStatus.Completed)
                  && a.appointmentDate == request.date)
                 .Select(a => a.timeSlot)
                 .ToListAsync();
@@ -1409,7 +1423,7 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
 
             if (request.date == today)
             {
-                var nowTime = TimeOnly.FromDateTime(DateTime.UtcNow);
+                var nowTime = TimeOnly.FromDateTime(ClinicClock.Now);
                 availableSlots = availableSlots.Where(slot => slot > nowTime).ToList();
             }
 
@@ -1444,6 +1458,7 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
             appintment.appointmentDate = request.date;
             appintment.timeSlot = request.timeSlot;
             appintment.RescheduleCount++;
+            appintment.ReminderSent = false;
             appintment.updateAt = DateTime.UtcNow;
 
             await db.Notifications.AddAsync(new Notification
