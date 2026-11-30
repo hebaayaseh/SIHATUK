@@ -7,10 +7,10 @@ namespace Sehatak.API.Controllers.PatientController.SearchDoctor
 {
     [ApiController]
     [Route("[Controller]")]
-    public class SearchDoctorControlle : ControllerBase
+    public class SearchDoctorController : ControllerBase
     {
         private readonly ISearchDoctor searchDoctor;
-        public SearchDoctorControlle(ISearchDoctor searchDoctor)
+        public SearchDoctorController(ISearchDoctor searchDoctor)
         {
             this.searchDoctor = searchDoctor;
         }
