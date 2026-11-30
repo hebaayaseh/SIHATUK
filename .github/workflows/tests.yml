@@ -1,0 +1,66 @@
+name: tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  schedule:
+    - cron: "0 2 * * *"   # nightly: also runs the slow tests
+  workflow_dispatch:
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  LINE_COVERAGE_MIN: "90"
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest        # Docker is preinstalled: Testcontainers starts SQL Server
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore Sehatak_TenantClinic.sln
+
+      - name: Build
+        run: dotnet build Sehatak_TenantClinic.sln --no-restore -c Release
+
+      - name: Tests with coverage (fast set)
+        if: github.event_name != 'schedule'
+        run: >
+          dotnet test Sehatak.Tests/Sehatak.Tests.csproj --no-build -c Release
+          --filter "Category!=KnownBug&Category!=Slow"
+          --collect:"XPlat Code Coverage" --settings coverage.runsettings
+          --results-directory TestResults --logger "trx;LogFileName=tests.trx"
+
+      - name: Tests (nightly, includes the slow ones)
+        if: github.event_name == 'schedule'
+        run: >
+          dotnet test Sehatak.Tests/Sehatak.Tests.csproj --no-build -c Release
+          --filter "Category!=KnownBug"
+          --results-directory TestResults --logger "trx;LogFileName=tests.trx"
+
+      - name: Coverage report and gate
+        if: github.event_name != 'schedule'
+        run: |
+          dotnet tool install --global dotnet-reportgenerator-globaltool
+          export PATH="$PATH:$HOME/.dotnet/tools"
+          reportgenerator -reports:"TestResults/**/coverage.cobertura.xml" -targetdir:coverage-report -reporttypes:"Html;MarkdownSummaryGithub;TextSummary"
+          cat coverage-report/SummaryGithub.md >> "$GITHUB_STEP_SUMMARY"
+          LINE=$(grep -oP 'Line coverage: \K[0-9.]+' coverage-report/Summary.txt | head -1)
+          echo "Line coverage: $LINE% (minimum $LINE_COVERAGE_MIN%)"
+          awk -v l="$LINE" -v m="$LINE_COVERAGE_MIN" 'BEGIN { exit (l+0 < m+0) }'
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            TestResults/**/*.trx
+            coverage-report/
