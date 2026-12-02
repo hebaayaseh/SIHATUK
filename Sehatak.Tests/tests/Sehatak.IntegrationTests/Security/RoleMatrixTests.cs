@@ -212,7 +212,7 @@ public class RoleMatrixTests
         ("SalaryController.GetSalaries", "Admin"),   // GET admin-get-salaries/{centerId}
         ("SalaryController.SetCategorySalary", "Admin"),   // PUT admin-set-category-salary/{centerId}
         ("SalaryController.SetDoctorSalary", "Admin"),   // PUT admin-set-doctor-salary/{centerId}
-        ("SearchDoctorControllerrr.SearchDoctor", "ANON"),   // GET search-doctor-name/{centerId}
+        ("SearchDoctorController.SearchDoctor", "ANON"),   // GET search-doctor-name/{centerId}
         ("SendEmailsController.SendEmail", "SuperAdmin"),   // POST send-email
         ("ServicePriceController.AddSrevicePrice", "Admin"),   // POST admin-add-service-price/{centerId}
         ("ServicePriceController.GetServicePriceByCenterId", "Admin|Doctor|Receptionist|LabTechnician|Nurse|GeneralDoctor"),   // GET medicalStaff-get-service-price/{centerId}
