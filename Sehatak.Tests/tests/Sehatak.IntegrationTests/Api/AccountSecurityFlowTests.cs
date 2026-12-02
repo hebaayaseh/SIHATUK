@@ -72,6 +72,35 @@ public class AccountSecurityFlowTests(SqlServerFixture fx) : OnboardingFlowBase(
         var (access, _) = await StaffLoginTokensAsync(email);
         (await Call(strict, HttpMethod.Get, StaffUrl, access)).StatusCode.ShouldBe(HttpStatusCode.OK);
     }
+    [Fact]
+    public async Task A_staff_member_who_was_just_using_the_system_is_locked_out_at_once_when_switched_off()
+    {
+        var (id, email) = await AddLoginUserAsync(userRole.Receptionist);
+        var (access, _) = await StaffLoginTokensAsync(email);
+        await using var strict = new ApiFactory(Fx, verifyActiveAccount: true);
+
+        // the token is used first, so the "active" answer is cached
+        (await Call(strict, HttpMethod.Get, StaffUrl, access)).StatusCode.ShouldBe(HttpStatusCode.OK);
+
+        (await Call(strict, HttpMethod.Put, $"/Staff/admin-remove-staff-from-center/{C.Id}", AdminToken, new { userId = id })).StatusCode.ShouldBe(HttpStatusCode.OK);
+
+        // no 20 seconds of grace
+        (await Call(strict, HttpMethod.Get, StaffUrl, access)).StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
+    }
+
+    [Fact]
+    public async Task A_staff_member_switched_back_on_can_use_his_new_token_at_once()
+    {
+        var (id, email) = await AddLoginUserAsync(userRole.Receptionist);
+        var (oldAccess, _) = await StaffLoginTokensAsync(email);
+        await using var strict = new ApiFactory(Fx, verifyActiveAccount: true);
+
+        await Call(strict, HttpMethod.Put, $"/Staff/admin-remove-staff-from-center/{C.Id}", AdminToken, new { userId = id });
+        (await Call(strict, HttpMethod.Get, StaffUrl, oldAccess)).StatusCode.ShouldBe(HttpStatusCode.Unauthorized);   // caches "not active"
+
+        await Call(strict, HttpMethod.Put, $"/Staff/admin-active-staff-from-center/{C.Id}", AdminToken, new { userId = id });
+        (await Call(strict, HttpMethod.Get, StaffUrl, oldAccess)).StatusCode.ShouldBe(HttpStatusCode.OK);              // no stale "not active"
+    }
 
     [Fact]
     public async Task A_user_who_no_longer_exists_in_the_center_is_refused_even_with_a_valid_signed_token()

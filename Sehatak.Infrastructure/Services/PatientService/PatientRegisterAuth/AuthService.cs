@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using Sehatak.Application.DTOs.Exceptions;
 using Sehatak.Application.DTOs.PatienRegisterDto;
 using Sehatak.Application.DTOs.PatientLoginDto;
@@ -27,9 +28,9 @@ namespace Sehatak.Infrastructure.Services.PatientService.PatientRegisterAuth;
     private readonly ITokenService tokenService;
     private readonly IWebHostEnvironment env;
     private readonly IAuditLog auditLog;
-
+    private readonly IMemoryCache? accountCache;
     public AuthService(SharedDbContext sharedDbContext, TenantDbContextFactory tenantDbContextFactory,
-        IEmailService emailSenderService, ITokenService tokenService, IWebHostEnvironment webHostEnvironment , IAuditLog auditLog)
+        IEmailService emailSenderService, ITokenService tokenService, IWebHostEnvironment webHostEnvironment , IAuditLog auditLog, IMemoryCache? accountCache = null)
     {
         this.sharedDbContext = sharedDbContext;
         tenantFactory = tenantDbContextFactory;
@@ -37,6 +38,7 @@ namespace Sehatak.Infrastructure.Services.PatientService.PatientRegisterAuth;
         this.tokenService = tokenService;
         env = webHostEnvironment;
         this.auditLog = auditLog;
+        this.accountCache = accountCache;
     }
 
     
@@ -241,6 +243,8 @@ namespace Sehatak.Infrastructure.Services.PatientService.PatientRegisterAuth;
         await sharedDbContext.RefreshTokens
     .Where(t => t.UserId == userId && t.CenterId == centerId && !t.IsRevoked)
     .ExecuteUpdateAsync(s => s.SetProperty(t => t.IsRevoked, true));
+
+        AccountActiveCache.Evict(accountCache, centerId, userId);
         return "تم تعطيل الحساب بنجاح.";
     }
 
@@ -282,6 +286,8 @@ namespace Sehatak.Infrastructure.Services.PatientService.PatientRegisterAuth;
 
         patient.isActive = true;
         await db.SaveChangesAsync();
+
+        AccountActiveCache.Evict(accountCache, centerId, patient.Id);
 
         var tokens = await tokenService.IssueTokensAsync(
             userId: patient.Id,

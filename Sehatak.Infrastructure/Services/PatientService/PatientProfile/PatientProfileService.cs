@@ -210,14 +210,7 @@ namespace Sehatak.Infrastructure.Services.PatientService.PatientProfile
             if (user == null)
                 throw new BusinessException("User.NotFound");
 
-            var validCode = await db.EmailVerificationCodes
-               .Where(c => c.UserId == userId
-                        && c.Purpose == "change-email"
-                        && c.Code == request.Code
-                        && !c.IsUsed
-                        && c.ExpiresAt > DateTime.UtcNow)
-               .OrderByDescending(c => c.CreatedAt)
-               .FirstOrDefaultAsync();
+            var validCode = await OtpGuard.ConsumeAsync(db, userId, "change-email", request.Code);
 
             if (validCode == null || string.IsNullOrEmpty(validCode.PendingValue))
                 throw new BusinessException("Verfiy.Code");
@@ -226,9 +219,12 @@ namespace Sehatak.Infrastructure.Services.PatientService.PatientProfile
                 throw new BusinessException("Email.AlreadyExists");   
 
             user.email = validCode.PendingValue;
-            validCode.IsUsed = true;
 
             await db.SaveChangesAsync();
+
+            await sharedDbContext.RefreshTokens
+               .Where(t => t.UserId == user.Id && t.CenterId == centerId && !t.IsRevoked)
+               .ExecuteUpdateAsync(s => s.SetProperty(t => t.IsRevoked, true));
 
             return new EmailResponse { Email = user.email };
         }
@@ -294,14 +290,8 @@ namespace Sehatak.Infrastructure.Services.PatientService.PatientProfile
 
             if (user == null)
                 throw new BusinessException("User.NotFound");
-            var validCode = await db.EmailVerificationCodes
-                .Where(c => c.UserId == userId
-                       && c.Purpose == "change-password"
-                       && !c.IsUsed
-                       && c.Code == request.Code
-                       && c.ExpiresAt > DateTime.UtcNow)
-                .OrderByDescending(c => c.CreatedAt)
-                .FirstOrDefaultAsync();
+            var validCode = await OtpGuard.ConsumeAsync(db, userId, "change-password", request.Code);
+
             if (validCode == null || string.IsNullOrEmpty(validCode.PendingValue))
                 throw new BusinessException("Verfiy.Code");
 
