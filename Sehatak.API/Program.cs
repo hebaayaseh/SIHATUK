@@ -181,16 +181,28 @@ namespace Sehatak.API
                        .AddSupportedUICultures(supportedCultures);
             });
 
-            // FirebaseApp 
-            var firebaseCredPath = Path.Combine(builder.Environment.ContentRootPath,
-               builder.Configuration["Firebase:CredentialsPath"]!);
+            // FirebaseApp
+            var firebasePathSetting = builder.Configuration["Firebase:CredentialsPath"];
+            var firebaseCredPath = string.IsNullOrWhiteSpace(firebasePathSetting)
+                ? null
+                : Path.Combine(builder.Environment.ContentRootPath, firebasePathSetting);
 
             if (FirebaseApp.DefaultInstance == null)
             {
-                FirebaseApp.Create(new AppOptions
+                if (firebaseCredPath != null && File.Exists(firebaseCredPath))
                 {
-                    Credential = GoogleCredential.FromFile(firebaseCredPath)
-                });
+                    FirebaseApp.Create(new AppOptions
+                    {
+                        Credential = CredentialFactory
+                            .FromFile<ServiceAccountCredential>(firebaseCredPath)
+                            .ToGoogleCredential()
+                    });
+                }
+                else
+                {
+                    // الإشعارات بتتعطل بس (FcmPushService بيرجع false لما DefaultInstance = null)
+                    Console.WriteLine("Firebase credentials not found; push notifications are disabled.");
+                }
             }
 
             // 4. SHARED DATABASE
@@ -340,8 +352,7 @@ namespace Sehatak.API
                         }
 
                         var cache = services.GetRequiredService<Microsoft.Extensions.Caching.Memory.IMemoryCache>();
-                        var key = $"account-active:{centerText ?? "sa"}:{userId}";
-
+                        var key = Sehatak.Infrastructure.Security.AccountActiveCache.Key(centerText, userId);
                         if (!cache.TryGetValue(key, out bool active))
                         {
                             try

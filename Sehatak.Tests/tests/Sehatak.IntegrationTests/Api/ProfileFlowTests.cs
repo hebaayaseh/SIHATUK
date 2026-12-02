@@ -188,14 +188,14 @@ public class ProfileFlowTests(SqlServerFixture fx) : FlowTestBase(fx)
         var code = await TenantCodeAsync(p.UserId, "change-password");
 
         // still the old password until the code is confirmed
-        (await PatientLoginAsync(p.Email, Pwd)).StatusCode.ShouldBe(HttpStatusCode.OK);
-
+        var oldRefresh = (await OkJsonAsync(await PatientLoginAsync(p.Email, Pwd))).GetProperty("refreshToken").GetString()!;
         var confirm = $"/EditPatientProfile/patient-confirm-edit-patient-password/{C.Id}";
         (await FormAsync(HttpMethod.Post, confirm, p.Token, new() { ["Code"] = WrongCode(code) })).StatusCode.ShouldBe(HttpStatusCode.BadRequest);
         (await FormAsync(HttpMethod.Post, confirm, p.Token, new() { ["Code"] = code })).StatusCode.ShouldBe(HttpStatusCode.OK);
 
         (await PatientLoginAsync(p.Email, NewPwd)).StatusCode.ShouldBe(HttpStatusCode.OK);
         (await PatientLoginAsync(p.Email, Pwd)).StatusCode.ShouldNotBe(HttpStatusCode.OK);
+        (await RefreshWorksAsync(oldRefresh)).ShouldBeFalse();     // the session opened before the change is closed
     }
 
     // ---------- forgot password ----------
@@ -327,6 +327,7 @@ public class ProfileFlowTests(SqlServerFixture fx) : FlowTestBase(fx)
         (await StaffLogin(newEmail, Pwd)).StatusCode.ShouldBe(HttpStatusCode.OK);
         (await StaffLogin(email, Pwd)).StatusCode.ShouldNotBe(HttpStatusCode.OK);
 
+        var oldRefresh = (await OkJsonAsync(await StaffLogin(newEmail, Pwd))).GetProperty("refreshToken").GetString()!;
         var pwdUrl = $"/EditStaffProfile/MedicalStaff-edit-staff-password/{C.Id}";
         (await PostAsync(pwdUrl, new { PasswordHash = NewPwd, ConfirmPassword = "Mismatch1!" }, token)).StatusCode.ShouldBe(HttpStatusCode.BadRequest);
         (await PostAsync(pwdUrl, new { PasswordHash = Pwd, ConfirmPassword = Pwd }, token)).StatusCode.ShouldBe(HttpStatusCode.BadRequest);
@@ -338,6 +339,7 @@ public class ProfileFlowTests(SqlServerFixture fx) : FlowTestBase(fx)
 
         (await StaffLogin(newEmail, NewPwd)).StatusCode.ShouldBe(HttpStatusCode.OK);
         (await StaffLogin(newEmail, Pwd)).StatusCode.ShouldNotBe(HttpStatusCode.OK);
+        (await RefreshWorksAsync(oldRefresh)).ShouldBeFalse();
     }
 
     [Fact]

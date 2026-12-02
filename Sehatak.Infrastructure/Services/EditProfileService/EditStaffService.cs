@@ -9,6 +9,7 @@ using Sehatak.Domain.Entities.TenantEntities;
 using Sehatak.Domain.Enums;
 using Sehatak.Domain.Enums.SharedEnums;
 using Sehatak.Infrastructure.Data;
+using Sehatak.Infrastructure.Security;
 using System.Security.Cryptography;
 
 namespace Sehatak.Infrastructure.Services.EditProfileService
@@ -262,15 +263,7 @@ namespace Sehatak.Infrastructure.Services.EditProfileService
             if (user == null)
                 throw new BusinessException("Auth.Forbidden");
 
-            var validCode = await db.EmailVerificationCodes
-                .Where(c => c.UserId == userId
-                         && c.Purpose == "change-email"
-                         && c.Code == request.Code
-                         && !c.IsUsed
-                         && c.ExpiresAt > DateTime.UtcNow)
-                .OrderByDescending(c => c.CreatedAt)
-                .FirstOrDefaultAsync();
-
+            var validCode = await OtpGuard.ConsumeAsync(db, userId, "change-email", request.Code);
             if (validCode == null || string.IsNullOrEmpty(validCode.PendingValue))
                 throw new BusinessException("Verfiy.Code");
 
@@ -278,7 +271,6 @@ namespace Sehatak.Infrastructure.Services.EditProfileService
                 throw new BusinessException("Auth.EmailExists");  
 
             user.email = validCode.PendingValue;
-            validCode.IsUsed = true;
 
             await db.SaveChangesAsync();
 
@@ -342,14 +334,7 @@ namespace Sehatak.Infrastructure.Services.EditProfileService
             if (user == null)
                 throw new BusinessException("Auth.Forbidden");
 
-            var validCode = await db.EmailVerificationCodes
-                .Where(c => c.UserId == userId
-                         && c.Purpose == "change-password"   
-                         && c.Code == request.Code
-                         && !c.IsUsed
-                         && c.ExpiresAt > DateTime.UtcNow)
-                .OrderByDescending(c => c.CreatedAt)
-                .FirstOrDefaultAsync();
+            var validCode = await OtpGuard.ConsumeAsync(db, userId, "change-password", request.Code);
 
             if (validCode == null || string.IsNullOrEmpty(validCode.PendingValue))
                 throw new BusinessException("Verfiy.Code");
@@ -358,6 +343,14 @@ namespace Sehatak.Infrastructure.Services.EditProfileService
             validCode.IsUsed = true;
 
             await db.SaveChangesAsync();
+
+            await sharedDbContext.RefreshTokens
+                  .Where(t => t.UserId == user.Id
+                         && t.CenterId == centerId
+                         && t.OwnerType == TokenOwnerType.TenantUser
+                         && !t.IsRevoked)
+                  .ExecuteUpdateAsync(s => s.SetProperty(t => t.IsRevoked, true));
+
 
             return new PasswordResponse { message = "Password Update Succses" };
         }

@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using Sehatak.Application.Common;
 using Sehatak.Application.DTOs.DepartmentDto;
 using Sehatak.Application.DTOs.Exceptions;
@@ -10,6 +11,7 @@ using Sehatak.Domain.Entities.TenantEntities;
 using Sehatak.Domain.Enums;
 using Sehatak.Domain.Enums.SharedEnums;
 using Sehatak.Infrastructure.Data;
+using Sehatak.Infrastructure.Security;
 using System.Security.Cryptography;
 
 namespace Sehatak.Infrastructure.Services.AddStaff
@@ -20,12 +22,16 @@ namespace Sehatak.Infrastructure.Services.AddStaff
         private readonly TenantDbContextFactory contextFactory;
         private readonly IEmailService emailService;
         private readonly IAuditLog auditLog;
-        public StaffService(SharedDbContext sharedDbContext, TenantDbContextFactory contextFactory, IEmailService emailService, IAuditLog auditLog)
+        private readonly IMemoryCache? accountCache;
+
+        public StaffService(SharedDbContext sharedDbContext, TenantDbContextFactory contextFactory, IEmailService emailService, IAuditLog auditLog,
+            IMemoryCache? accountCache = null)
         {
             this.sharedDbContext = sharedDbContext;
             this.contextFactory = contextFactory;
             this.emailService = emailService;
             this.auditLog = auditLog;
+            this.accountCache = accountCache;
         }
 
         public async Task<AddStafResponseDto> AddStafAsync(int userId, int centerId, AddStaffRequestDto request)
@@ -168,7 +174,7 @@ namespace Sehatak.Infrastructure.Services.AddStaff
             if (auditEntry != null)
                 db.AuditLogs.Add(auditEntry);
             await db.SaveChangesAsync();
-
+            AccountActiveCache.Evict(accountCache, centerId, user.Id);
             return true;
         }
 
@@ -214,6 +220,8 @@ namespace Sehatak.Infrastructure.Services.AddStaff
                        && t.CenterId == centerId
                        && t.OwnerType == TokenOwnerType.TenantUser && !t.IsRevoked)
                 .ExecuteUpdateAsync(s => s.SetProperty(t => t.IsRevoked, true));
+
+            AccountActiveCache.Evict(accountCache, centerId, user.Id);
 
             return true;
         }
