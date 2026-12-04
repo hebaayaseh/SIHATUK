@@ -291,14 +291,17 @@ namespace Sehatak.Infrastructure.Services.PatientService.PatientProfile
             if (user == null)
                 throw new BusinessException("User.NotFound");
             var validCode = await OtpGuard.ConsumeAsync(db, userId, "change-password", request.Code);
-
             if (validCode == null || string.IsNullOrEmpty(validCode.PendingValue))
                 throw new BusinessException("Verfiy.Code");
 
             user.passwordHash = validCode.PendingValue;
-            validCode.IsUsed = true;
 
             await db.SaveChangesAsync();
+
+            await sharedDbContext.RefreshTokens
+                .Where(t => t.UserId == user.Id && t.CenterId == centerId && !t.IsRevoked)
+                .ExecuteUpdateAsync(s => s.SetProperty(t => t.IsRevoked, true));
+
             return new PasswordResponse { message = "Password Update Succses" };
         }
 
