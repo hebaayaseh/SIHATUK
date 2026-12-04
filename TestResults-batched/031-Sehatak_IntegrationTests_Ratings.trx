@@ -1,0 +1,203 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="9906fba0-7ba8-4b0a-8eb8-97ed8533b9a4" name="hebah@DESKTOP-VIL058L 2026-12-04 12:27:01" runUser="DESKTOP-VIL058L\hebah" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-04T12:27:01.5374921+02:00" queuing="2026-12-04T12:27:01.5374923+02:00" start="2026-12-04T12:25:27.1082668+02:00" finish="2026-12-04T12:28:40.8838007+02:00" />
+  <TestSettings name="default" id="91190e90-40d1-4767-a1de-56f18c0ebfb1">
+    <Deployment runDeploymentRoot="hebah_DESKTOP-VIL058L_2026-12-04_12_27_01" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="b7906282-493f-425f-8001-888effe6a9b9" testId="932efb16-413f-691d-6a0c-897257309460" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.A_parent_rates_for_a_child_only_when_naming_the_child" computerName="DESKTOP-VIL058L" duration="00:00:00.1547765" startTime="2026-12-04T12:28:35.7267667+02:00" endTime="2026-12-04T12:28:35.7267669+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b7906282-493f-425f-8001-888effe6a9b9" />
+    <UnitTestResult executionId="5c2cc5b6-6e47-47d3-8bbb-6131b0c6d5e9" testId="ace2c04d-ccaf-6ddc-90fb-fa50dca16871" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Update_changes_only_what_was_sent_and_stamps_the_update_time" computerName="DESKTOP-VIL058L" duration="00:00:01.4460830" startTime="2026-12-04T12:27:38.7214209+02:00" endTime="2026-12-04T12:27:38.7214211+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5c2cc5b6-6e47-47d3-8bbb-6131b0c6d5e9" />
+    <UnitTestResult executionId="3cd248b9-3f05-4d12-986e-472a5eafd989" testId="8cbb72f6-7500-9420-eaf8-06a315a27e24" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.The_doctor_view_needs_an_active_doctor_in_an_active_center" computerName="DESKTOP-VIL058L" duration="00:00:00.2986961" startTime="2026-12-04T12:27:42.4064102+02:00" endTime="2026-12-04T12:27:42.4064105+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3cd248b9-3f05-4d12-986e-472a5eafd989" />
+    <UnitTestResult executionId="644bd2b6-b4c4-4025-8005-f0bb9ed3e910" testId="63bc515b-0083-8867-2f41-1904f8037e59" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.A_childs_rating_is_edited_through_the_parent_naming_the_child" computerName="DESKTOP-VIL058L" duration="00:00:00.4004971" startTime="2026-12-04T12:27:21.9506116+02:00" endTime="2026-12-04T12:27:21.9506119+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="644bd2b6-b4c4-4025-8005-f0bb9ed3e910" />
+    <UnitTestResult executionId="04b3883b-8d75-49c9-8e3c-0b2161bb5d75" testId="bcf8f153-9f08-12d5-f11f-76b9e55d0a93" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Another_parents_child_cannot_be_used" computerName="DESKTOP-VIL058L" duration="00:00:00.1240645" startTime="2026-12-04T12:28:31.3238499+02:00" endTime="2026-12-04T12:28:31.3238502+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="04b3883b-8d75-49c9-8e3c-0b2161bb5d75" />
+    <UnitTestResult executionId="e77519bb-3ace-4bed-b938-535dd8c303fb" testId="357c8143-b8f7-700b-9fa3-2461b3a3cd4a" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.The_list_refuses_a_child_of_another_parent" computerName="DESKTOP-VIL058L" duration="00:00:00.1053297" startTime="2026-12-04T12:27:18.7328046+02:00" endTime="2026-12-04T12:27:18.7328048+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e77519bb-3ace-4bed-b938-535dd8c303fb" />
+    <UnitTestResult executionId="81e5f54f-1cfd-4037-9de1-129faa9ff85c" testId="43b130e6-03c8-c3b0-d287-1c32d3dff10e" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.The_doctor_does_not_see_other_doctors_ratings_and_an_empty_list_averages_zero" computerName="DESKTOP-VIL058L" duration="00:00:00.2010830" startTime="2026-12-04T12:27:15.8711802+02:00" endTime="2026-12-04T12:27:15.8711804+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="81e5f54f-1cfd-4037-9de1-129faa9ff85c" />
+    <UnitTestResult executionId="addab344-15e8-4348-9051-253284ff498f" testId="f5c69763-5a14-c965-3c04-8362a141ef1f" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Only_a_completed_appointment_can_be_rated(status: Confirmed)" computerName="DESKTOP-VIL058L" duration="00:00:00.0989042" startTime="2026-12-04T12:28:08.7097473+02:00" endTime="2026-12-04T12:28:08.7097475+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="addab344-15e8-4348-9051-253284ff498f" />
+    <UnitTestResult executionId="39629150-9a5e-4265-aedc-1014de5a1804" testId="2d6129eb-fad8-0261-e959-bec1e3e0664c" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.An_appointment_is_rated_once" computerName="DESKTOP-VIL058L" duration="00:00:00.1584595" startTime="2026-12-04T12:27:28.1162432+02:00" endTime="2026-12-04T12:27:28.1162434+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="39629150-9a5e-4265-aedc-1014de5a1804" />
+    <UnitTestResult executionId="e3b1de2f-dd7a-4af1-94fa-dec8d4c349f3" testId="15aa0ca0-6712-1533-ace1-e3677e2e3b8c" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.A_patient_rates_the_doctor_of_a_completed_appointment" computerName="DESKTOP-VIL058L" duration="00:00:00.1200083" startTime="2026-12-04T12:28:39.3250765+02:00" endTime="2026-12-04T12:28:39.3250769+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e3b1de2f-dd7a-4af1-94fa-dec8d4c349f3" />
+    <UnitTestResult executionId="d6b81d84-22d7-4c56-9244-91b7aa32e2fc" testId="b9af1edc-a6ab-a3e7-633d-abd4363ff539" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Remove_cannot_delete_someone_elses_rating_or_an_unknown_one" computerName="DESKTOP-VIL058L" duration="00:00:00.1319586" startTime="2026-12-04T12:27:45.8881434+02:00" endTime="2026-12-04T12:27:45.8881435+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d6b81d84-22d7-4c56-9244-91b7aa32e2fc" />
+    <UnitTestResult executionId="dfd322e7-876d-4f3f-973d-084e961346ed" testId="416d4b82-3214-58fb-17cd-fa7873c6b7e9" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.A_removed_rating_is_gone_and_the_appointment_can_be_rated_again" computerName="DESKTOP-VIL058L" duration="00:00:00.3778792" startTime="2026-12-04T12:28:28.2349373+02:00" endTime="2026-12-04T12:28:28.2349374+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dfd322e7-876d-4f3f-973d-084e961346ed" />
+    <UnitTestResult executionId="492f5585-1519-4cef-888e-7e46f9772e38" testId="d5ace110-fee2-2ada-c4cc-996061e4fa1e" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.A_patient_sees_only_their_own_ratings_newest_first_with_the_doctor_name" computerName="DESKTOP-VIL058L" duration="00:00:00.3254247" startTime="2026-12-04T12:28:18.4393001+02:00" endTime="2026-12-04T12:28:18.4393003+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="492f5585-1519-4cef-888e-7e46f9772e38" />
+    <UnitTestResult executionId="668270d1-0f99-4039-9425-5042e3a4892d" testId="51ee6aea-d31e-0442-4dfd-adb5212db8d2" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Update_cannot_touch_someone_elses_rating" computerName="DESKTOP-VIL058L" duration="00:00:00.1600211" startTime="2026-12-04T12:27:24.9112527+02:00" endTime="2026-12-04T12:27:24.9112530+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="668270d1-0f99-4039-9425-5042e3a4892d" />
+    <UnitTestResult executionId="cd3c5218-4bad-4372-9018-c5fdb5f6773f" testId="ebc571a0-56b2-50b2-ace5-1e9a3394fcf7" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.The_doctor_sees_the_average_and_each_review_with_the_patient_name" computerName="DESKTOP-VIL058L" duration="00:00:01.0647922" startTime="2026-12-04T12:27:33.0296798+02:00" endTime="2026-12-04T12:27:33.0296799+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cd3c5218-4bad-4372-9018-c5fdb5f6773f" />
+    <UnitTestResult executionId="4d7d8fef-a9c7-41d9-bbd3-075dc382b97d" testId="3ccec73a-482a-b54a-f2bd-c6bab3405f69" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Only_a_completed_appointment_can_be_rated(status: NoShow)" computerName="DESKTOP-VIL058L" duration="00:00:00.2437104" startTime="2026-12-04T12:27:55.3675605+02:00" endTime="2026-12-04T12:27:55.3675607+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4d7d8fef-a9c7-41d9-bbd3-075dc382b97d" />
+    <UnitTestResult executionId="e90f3697-cb6f-4210-abc3-59076324b0f8" testId="349018c8-baa1-9ea5-222e-dc3489a3e59a" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Someone_elses_or_unknown_appointment_cannot_be_rated" computerName="DESKTOP-VIL058L" duration="00:00:00.2224787" startTime="2026-12-04T12:27:52.0985584+02:00" endTime="2026-12-04T12:27:52.0985586+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e90f3697-cb6f-4210-abc3-59076324b0f8" />
+    <UnitTestResult executionId="0777b8b1-bccd-48e7-8b66-d83829861997" testId="c474e33e-9f4c-ce79-e800-83af7c3ff8b8" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Two_simultaneous_ratings_of_the_same_appointment_give_one_rating_and_one_clean_error" computerName="DESKTOP-VIL058L" duration="00:00:00.3027119" startTime="2026-12-04T12:28:22.7802012+02:00" endTime="2026-12-04T12:28:22.7802013+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0777b8b1-bccd-48e7-8b66-d83829861997" />
+    <UnitTestResult executionId="8dfed1bf-1932-4fd9-9464-f743e0fcb437" testId="cfa49d5c-0696-d6ba-21e7-b892f6c57da8" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Each_review_the_doctor_sees_carries_its_id_and_dates" computerName="DESKTOP-VIL058L" duration="00:00:00.2183244" startTime="2026-12-04T12:27:12.8561804+02:00" endTime="2026-12-04T12:27:12.8561807+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8dfed1bf-1932-4fd9-9464-f743e0fcb437" />
+    <UnitTestResult executionId="70df26ec-2c78-4fe8-b7a0-466c4121d44c" testId="1cb42e5e-b6ec-9e1c-d483-1552898db570" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Only_a_completed_appointment_can_be_rated(status: Pending)" computerName="DESKTOP-VIL058L" duration="00:00:00.1054437" startTime="2026-12-04T12:28:05.2536766+02:00" endTime="2026-12-04T12:28:05.2536767+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="70df26ec-2c78-4fe8-b7a0-466c4121d44c" />
+    <UnitTestResult executionId="2d556d91-e391-4c0c-b87e-316bf3b0f9e6" testId="2dc4f9f4-cd67-7d38-361a-0a564afdfffa" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Only_a_completed_appointment_can_be_rated(status: Cancelled)" computerName="DESKTOP-VIL058L" duration="00:00:01.1172717" startTime="2026-12-04T12:28:01.3421534+02:00" endTime="2026-12-04T12:28:01.3421536+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2d556d91-e391-4c0c-b87e-316bf3b0f9e6" />
+    <UnitTestResult executionId="6b1bf3f2-f730-43b4-9c0e-b8341bcb93ac" testId="9f2073ca-5c99-efbc-a9c7-b5b03365bfd3" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Only_active_patients_of_an_active_center_can_rate" computerName="DESKTOP-VIL058L" duration="00:00:03.9633352" startTime="2026-12-04T12:27:09.5769901+02:00" endTime="2026-12-04T12:27:09.5769906+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6b1bf3f2-f730-43b4-9c0e-b8341bcb93ac" />
+    <UnitTestResult executionId="72ca8483-5bcc-4c32-836c-8abff9860624" testId="95eda76b-9075-d792-323f-7d8a596b82ca" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.The_list_can_be_paged_and_scoped_to_a_child" computerName="DESKTOP-VIL058L" duration="00:00:01.3266242" startTime="2026-12-04T12:27:01.4381926+02:00" endTime="2026-12-04T12:27:01.4382169+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="72ca8483-5bcc-4c32-836c-8abff9860624" />
+    <UnitTestResult executionId="ba36353c-b418-4b84-8df1-5f0b4499b771" testId="9f034d07-0c35-d1d9-beb0-a988510a0fce" testName="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Only_a_completed_appointment_can_be_rated(status: InProgress)" computerName="DESKTOP-VIL058L" duration="00:00:00.1263980" startTime="2026-12-04T12:28:13.0533740+02:00" endTime="2026-12-04T12:28:13.0533741+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ba36353c-b418-4b84-8df1-5f0b4499b771" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Update_changes_only_what_was_sent_and_stamps_the_update_time" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="ace2c04d-ccaf-6ddc-90fb-fa50dca16871">
+      <Execution id="5c2cc5b6-6e47-47d3-8bbb-6131b0c6d5e9" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="Update_changes_only_what_was_sent_and_stamps_the_update_time" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Update_cannot_touch_someone_elses_rating" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="51ee6aea-d31e-0442-4dfd-adb5212db8d2">
+      <Execution id="668270d1-0f99-4039-9425-5042e3a4892d" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="Update_cannot_touch_someone_elses_rating" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Only_a_completed_appointment_can_be_rated(status: Confirmed)" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="f5c69763-5a14-c965-3c04-8362a141ef1f">
+      <Execution id="addab344-15e8-4348-9051-253284ff498f" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="Only_a_completed_appointment_can_be_rated" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.An_appointment_is_rated_once" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="2d6129eb-fad8-0261-e959-bec1e3e0664c">
+      <Execution id="39629150-9a5e-4265-aedc-1014de5a1804" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="An_appointment_is_rated_once" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.A_removed_rating_is_gone_and_the_appointment_can_be_rated_again" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="416d4b82-3214-58fb-17cd-fa7873c6b7e9">
+      <Execution id="dfd322e7-876d-4f3f-973d-084e961346ed" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="A_removed_rating_is_gone_and_the_appointment_can_be_rated_again" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Two_simultaneous_ratings_of_the_same_appointment_give_one_rating_and_one_clean_error" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="c474e33e-9f4c-ce79-e800-83af7c3ff8b8">
+      <Execution id="0777b8b1-bccd-48e7-8b66-d83829861997" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="Two_simultaneous_ratings_of_the_same_appointment_give_one_rating_and_one_clean_error" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Only_a_completed_appointment_can_be_rated(status: NoShow)" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="3ccec73a-482a-b54a-f2bd-c6bab3405f69">
+      <Execution id="4d7d8fef-a9c7-41d9-bbd3-075dc382b97d" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="Only_a_completed_appointment_can_be_rated" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Someone_elses_or_unknown_appointment_cannot_be_rated" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="349018c8-baa1-9ea5-222e-dc3489a3e59a">
+      <Execution id="e90f3697-cb6f-4210-abc3-59076324b0f8" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="Someone_elses_or_unknown_appointment_cannot_be_rated" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Only_a_completed_appointment_can_be_rated(status: Pending)" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="1cb42e5e-b6ec-9e1c-d483-1552898db570">
+      <Execution id="70df26ec-2c78-4fe8-b7a0-466c4121d44c" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="Only_a_completed_appointment_can_be_rated" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Each_review_the_doctor_sees_carries_its_id_and_dates" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="cfa49d5c-0696-d6ba-21e7-b892f6c57da8">
+      <Execution id="8dfed1bf-1932-4fd9-9464-f743e0fcb437" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="Each_review_the_doctor_sees_carries_its_id_and_dates" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.A_parent_rates_for_a_child_only_when_naming_the_child" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="932efb16-413f-691d-6a0c-897257309460">
+      <Execution id="b7906282-493f-425f-8001-888effe6a9b9" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="A_parent_rates_for_a_child_only_when_naming_the_child" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.A_patient_rates_the_doctor_of_a_completed_appointment" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="15aa0ca0-6712-1533-ace1-e3677e2e3b8c">
+      <Execution id="e3b1de2f-dd7a-4af1-94fa-dec8d4c349f3" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="A_patient_rates_the_doctor_of_a_completed_appointment" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Only_active_patients_of_an_active_center_can_rate" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="9f2073ca-5c99-efbc-a9c7-b5b03365bfd3">
+      <Execution id="6b1bf3f2-f730-43b4-9c0e-b8341bcb93ac" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="Only_active_patients_of_an_active_center_can_rate" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Only_a_completed_appointment_can_be_rated(status: Cancelled)" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="2dc4f9f4-cd67-7d38-361a-0a564afdfffa">
+      <Execution id="2d556d91-e391-4c0c-b87e-316bf3b0f9e6" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="Only_a_completed_appointment_can_be_rated" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.The_list_refuses_a_child_of_another_parent" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="357c8143-b8f7-700b-9fa3-2461b3a3cd4a">
+      <Execution id="e77519bb-3ace-4bed-b938-535dd8c303fb" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="The_list_refuses_a_child_of_another_parent" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.A_childs_rating_is_edited_through_the_parent_naming_the_child" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="63bc515b-0083-8867-2f41-1904f8037e59">
+      <Execution id="644bd2b6-b4c4-4025-8005-f0bb9ed3e910" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="A_childs_rating_is_edited_through_the_parent_naming_the_child" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.The_doctor_does_not_see_other_doctors_ratings_and_an_empty_list_averages_zero" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="43b130e6-03c8-c3b0-d287-1c32d3dff10e">
+      <Execution id="81e5f54f-1cfd-4037-9de1-129faa9ff85c" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="The_doctor_does_not_see_other_doctors_ratings_and_an_empty_list_averages_zero" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.The_list_can_be_paged_and_scoped_to_a_child" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="95eda76b-9075-d792-323f-7d8a596b82ca">
+      <Execution id="72ca8483-5bcc-4c32-836c-8abff9860624" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="The_list_can_be_paged_and_scoped_to_a_child" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.A_patient_sees_only_their_own_ratings_newest_first_with_the_doctor_name" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="d5ace110-fee2-2ada-c4cc-996061e4fa1e">
+      <Execution id="492f5585-1519-4cef-888e-7e46f9772e38" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="A_patient_sees_only_their_own_ratings_newest_first_with_the_doctor_name" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.The_doctor_view_needs_an_active_doctor_in_an_active_center" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="8cbb72f6-7500-9420-eaf8-06a315a27e24">
+      <Execution id="3cd248b9-3f05-4d12-986e-472a5eafd989" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="The_doctor_view_needs_an_active_doctor_in_an_active_center" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.The_doctor_sees_the_average_and_each_review_with_the_patient_name" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="ebc571a0-56b2-50b2-ace5-1e9a3394fcf7">
+      <Execution id="cd3c5218-4bad-4372-9018-c5fdb5f6773f" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="The_doctor_sees_the_average_and_each_review_with_the_patient_name" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Another_parents_child_cannot_be_used" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="bcf8f153-9f08-12d5-f11f-76b9e55d0a93">
+      <Execution id="04b3883b-8d75-49c9-8e3c-0b2161bb5d75" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="Another_parents_child_cannot_be_used" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Only_a_completed_appointment_can_be_rated(status: InProgress)" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="9f034d07-0c35-d1d9-beb0-a988510a0fce">
+      <Execution id="ba36353c-b418-4b84-8df1-5f0b4499b771" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="Only_a_completed_appointment_can_be_rated" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests.Remove_cannot_delete_someone_elses_rating_or_an_unknown_one" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="b9af1edc-a6ab-a3e7-633d-abd4363ff539">
+      <Execution id="d6b81d84-22d7-4c56-9244-91b7aa32e2fc" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Ratings.DoctorRatingServiceTests" name="Remove_cannot_delete_someone_elses_rating_or_an_unknown_one" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="932efb16-413f-691d-6a0c-897257309460" executionId="b7906282-493f-425f-8001-888effe6a9b9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ace2c04d-ccaf-6ddc-90fb-fa50dca16871" executionId="5c2cc5b6-6e47-47d3-8bbb-6131b0c6d5e9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8cbb72f6-7500-9420-eaf8-06a315a27e24" executionId="3cd248b9-3f05-4d12-986e-472a5eafd989" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="63bc515b-0083-8867-2f41-1904f8037e59" executionId="644bd2b6-b4c4-4025-8005-f0bb9ed3e910" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bcf8f153-9f08-12d5-f11f-76b9e55d0a93" executionId="04b3883b-8d75-49c9-8e3c-0b2161bb5d75" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="357c8143-b8f7-700b-9fa3-2461b3a3cd4a" executionId="e77519bb-3ace-4bed-b938-535dd8c303fb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="43b130e6-03c8-c3b0-d287-1c32d3dff10e" executionId="81e5f54f-1cfd-4037-9de1-129faa9ff85c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f5c69763-5a14-c965-3c04-8362a141ef1f" executionId="addab344-15e8-4348-9051-253284ff498f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2d6129eb-fad8-0261-e959-bec1e3e0664c" executionId="39629150-9a5e-4265-aedc-1014de5a1804" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="15aa0ca0-6712-1533-ace1-e3677e2e3b8c" executionId="e3b1de2f-dd7a-4af1-94fa-dec8d4c349f3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b9af1edc-a6ab-a3e7-633d-abd4363ff539" executionId="d6b81d84-22d7-4c56-9244-91b7aa32e2fc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="416d4b82-3214-58fb-17cd-fa7873c6b7e9" executionId="dfd322e7-876d-4f3f-973d-084e961346ed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d5ace110-fee2-2ada-c4cc-996061e4fa1e" executionId="492f5585-1519-4cef-888e-7e46f9772e38" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="51ee6aea-d31e-0442-4dfd-adb5212db8d2" executionId="668270d1-0f99-4039-9425-5042e3a4892d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ebc571a0-56b2-50b2-ace5-1e9a3394fcf7" executionId="cd3c5218-4bad-4372-9018-c5fdb5f6773f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3ccec73a-482a-b54a-f2bd-c6bab3405f69" executionId="4d7d8fef-a9c7-41d9-bbd3-075dc382b97d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="349018c8-baa1-9ea5-222e-dc3489a3e59a" executionId="e90f3697-cb6f-4210-abc3-59076324b0f8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c474e33e-9f4c-ce79-e800-83af7c3ff8b8" executionId="0777b8b1-bccd-48e7-8b66-d83829861997" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cfa49d5c-0696-d6ba-21e7-b892f6c57da8" executionId="8dfed1bf-1932-4fd9-9464-f743e0fcb437" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1cb42e5e-b6ec-9e1c-d483-1552898db570" executionId="70df26ec-2c78-4fe8-b7a0-466c4121d44c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2dc4f9f4-cd67-7d38-361a-0a564afdfffa" executionId="2d556d91-e391-4c0c-b87e-316bf3b0f9e6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9f2073ca-5c99-efbc-a9c7-b5b03365bfd3" executionId="6b1bf3f2-f730-43b4-9c0e-b8341bcb93ac" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="95eda76b-9075-d792-323f-7d8a596b82ca" executionId="72ca8483-5bcc-4c32-836c-8abff9860624" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9f034d07-0c35-d1d9-beb0-a988510a0fce" executionId="ba36353c-b418-4b84-8df1-5f0b4499b771" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="24" executed="24" passed="24" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.32)&#xD;
+[xUnit.net 00:00:00.29]   Discovering: Sehatak.Tests&#xD;
+[xUnit.net 00:00:00.89]   Discovered:  Sehatak.Tests&#xD;
+[xUnit.net 00:00:00.91]   Starting:    Sehatak.Tests&#xD;
+[testcontainers.org 00:00:00.25] Connected to Docker:&#xD;
+  Host: npipe://./pipe/docker_engine&#xD;
+  Server Version: 29.9.3&#xD;
+  Kernel Version: 6.18.58.1-microsoft-standard-WSL2&#xD;
+  API Version: 1.56&#xD;
+  Operating System: Docker Desktop&#xD;
+  Total Memory: 3.83 GB&#xD;
+  Labels: &#xD;
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli&#xD;
+[testcontainers.org 00:00:00.82] Docker container 55dc6ce97fe9 created&#xD;
+[testcontainers.org 00:00:00.92] Start Docker container 55dc6ce97fe9&#xD;
+[testcontainers.org 00:00:01.85] Wait for Docker container 55dc6ce97fe9 to complete readiness checks&#xD;
+[testcontainers.org 00:00:01.88] Docker container 55dc6ce97fe9 ready&#xD;
+[testcontainers.org 00:00:02.13] Docker container 3f4af7fc2ca7 created&#xD;
+[testcontainers.org 00:00:02.18] Start Docker container 3f4af7fc2ca7&#xD;
+[testcontainers.org 00:00:03.00] Wait for Docker container 3f4af7fc2ca7 to complete readiness checks&#xD;
+[testcontainers.org 00:00:03.02] Execute "/bin/sh -c find /opt/mssql-tools*/bin/sqlcmd -type f -print -quit" at Docker container 3f4af7fc2ca7&#xD;
+[testcontainers.org 00:00:03.39] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container 3f4af7fc2ca7&#xD;
+[testcontainers.org 00:00:12.78] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container 3f4af7fc2ca7&#xD;
+[testcontainers.org 00:00:22.27] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container 3f4af7fc2ca7&#xD;
+[testcontainers.org 00:00:31.55] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container 3f4af7fc2ca7&#xD;
+[testcontainers.org 00:00:40.82] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container 3f4af7fc2ca7&#xD;
+[testcontainers.org 00:00:50.39] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container 3f4af7fc2ca7&#xD;
+[testcontainers.org 00:01:00.08] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container 3f4af7fc2ca7&#xD;
+[testcontainers.org 00:01:09.39] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container 3f4af7fc2ca7&#xD;
+[testcontainers.org 00:01:11.21] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container 3f4af7fc2ca7&#xD;
+[testcontainers.org 00:01:12.60] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container 3f4af7fc2ca7&#xD;
+[testcontainers.org 00:01:14.16] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container 3f4af7fc2ca7&#xD;
+[testcontainers.org 00:01:15.64] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container 3f4af7fc2ca7&#xD;
+[testcontainers.org 00:01:16.09] Docker container 3f4af7fc2ca7 ready&#xD;
+[testcontainers.org 00:03:10.39] Delete Docker container 3f4af7fc2ca7&#xD;
+[xUnit.net 00:03:12.85]   Finished:    Sehatak.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

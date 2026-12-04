@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="3b40b654-c9af-4d71-a8d3-529256962cdc" name="hebah@DESKTOP-VIL058L 2026-12-04 10:46:28" runUser="DESKTOP-VIL058L\hebah" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-04T10:46:28.7855605+02:00" queuing="2026-12-04T10:46:28.7855610+02:00" start="2026-12-04T10:46:26.9116354+02:00" finish="2026-12-04T10:46:28.8606116+02:00" />
+  <TestSettings name="default" id="a38af042-26e7-451e-a8b9-8761cfb75159">
+    <Deployment runDeploymentRoot="hebah_DESKTOP-VIL058L_2026-12-04_10_46_28" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="c64ab603-c41a-4556-a609-7fc1a4687eae" testId="108cc1da-fe06-5858-a095-02f68f406299" testName="Sehatak.IntegrationTests.ApiSecurity.AuthorizationSurfaceTests.Center_scoped_actions_have_centerId_in_route_or_are_CenterAgnostic" computerName="DESKTOP-VIL058L" duration="00:00:00.0252658" startTime="2026-12-04T10:46:28.6349376+02:00" endTime="2026-12-04T10:46:28.6349378+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c64ab603-c41a-4556-a609-7fc1a4687eae" />
+    <UnitTestResult executionId="e04fa668-a675-4785-bb26-dea82b5ae2d3" testId="5da64f6c-d469-fcc0-4408-d0edf616a221" testName="Sehatak.IntegrationTests.ApiSecurity.AuthorizationSurfaceTests.Every_action_is_explicitly_Authorize_or_AllowAnonymous" computerName="DESKTOP-VIL058L" duration="00:00:00.0268860" startTime="2026-12-04T10:46:28.6902560+02:00" endTime="2026-12-04T10:46:28.6902560+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e04fa668-a675-4785-bb26-dea82b5ae2d3" />
+    <UnitTestResult executionId="8c792ade-516e-411b-98a6-db77dbbf94a2" testId="463cad2b-e0bc-d244-7d7a-d688e4211b20" testName="Sehatak.IntegrationTests.ApiSecurity.HttpContractTests.Endpoints_that_delete_or_change_data_are_not_GET" computerName="DESKTOP-VIL058L" duration="00:00:00.0317016" startTime="2026-12-04T10:46:28.5992844+02:00" endTime="2026-12-04T10:46:28.5992846+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8c792ade-516e-411b-98a6-db77dbbf94a2" />
+    <UnitTestResult executionId="ea2bd99f-1662-4a9b-b20b-9f4948b0848a" testId="b272c015-791d-0575-b5d5-7c1b2ceeb5c6" testName="Sehatak.IntegrationTests.ApiSecurity.CenterAccessFilterTests.Unauthenticated_requests_pass_through_to_the_authorize_attribute" computerName="DESKTOP-VIL058L" duration="00:00:00.0139761" startTime="2026-12-04T10:46:28.6406541+02:00" endTime="2026-12-04T10:46:28.6406545+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ea2bd99f-1662-4a9b-b20b-9f4948b0848a" />
+    <UnitTestResult executionId="a419c7f7-835b-4cc6-8388-096610553f55" testId="5cdd2e6d-ade9-ee79-c93a-a8a161d69825" testName="Sehatak.IntegrationTests.ApiSecurity.AuthorizationSurfaceTests.Every_Authorize_uses_a_real_policy_and_never_a_policy_name_as_a_role" computerName="DESKTOP-VIL058L" duration="00:00:00.0045698" startTime="2026-12-04T10:46:28.6903693+02:00" endTime="2026-12-04T10:46:28.6903693+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a419c7f7-835b-4cc6-8388-096610553f55" />
+    <UnitTestResult executionId="a77209a2-f7e5-4a1e-af5a-fc0208503041" testId="457a0257-29d3-2a3e-c486-b10d507b0c10" testName="Sehatak.IntegrationTests.ApiSecurity.RateLimitCoverageTests.Every_anonymous_action_that_writes_data_is_rate_limited" computerName="DESKTOP-VIL058L" duration="00:00:00.0116215" startTime="2026-12-04T10:46:28.6258988+02:00" endTime="2026-12-04T10:46:28.6258989+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a77209a2-f7e5-4a1e-af5a-fc0208503041" />
+    <UnitTestResult executionId="efd0db97-1637-41be-b056-a9de1c62bf66" testId="8c66a267-ce5d-25e7-fdab-c4d76cd6e4b8" testName="Sehatak.IntegrationTests.ApiSecurity.CenterAccessFilterTests.Route_without_centerId_is_rejected_unless_CenterAgnostic" computerName="DESKTOP-VIL058L" duration="00:00:00.0008631" startTime="2026-12-04T10:46:28.6901713+02:00" endTime="2026-12-04T10:46:28.6901714+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="efd0db97-1637-41be-b056-a9de1c62bf66" />
+    <UnitTestResult executionId="7ef452c7-c141-4bbf-b83c-ae46dbb91446" testId="52ec8ddd-91ec-7437-4146-c4dab1d7cc41" testName="Sehatak.IntegrationTests.ApiSecurity.CenterAccessFilterTests.Staff_can_open_their_own_center" computerName="DESKTOP-VIL058L" duration="00:00:00.0004788" startTime="2026-12-04T10:46:28.6904791+02:00" endTime="2026-12-04T10:46:28.6904791+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7ef452c7-c141-4bbf-b83c-ae46dbb91446" />
+    <UnitTestResult executionId="6aa62721-b4fa-4e30-9b43-7c84c247bb99" testId="5e9b5d8c-7854-881d-d153-8a63c643bc73" testName="Sehatak.IntegrationTests.ApiSecurity.HttpContractTests.Complex_parameters_of_GET_endpoints_come_from_the_query_string" computerName="DESKTOP-VIL058L" duration="00:00:00.0094130" startTime="2026-12-04T10:46:28.6093891+02:00" endTime="2026-12-04T10:46:28.6093895+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6aa62721-b4fa-4e30-9b43-7c84c247bb99" />
+    <UnitTestResult executionId="652d0b68-6a21-4211-b31b-9ba6613381a0" testId="d0327994-ff60-7729-2451-8d84705be848" testName="Sehatak.IntegrationTests.ApiSecurity.AuthorizationSurfaceTests.Admin_only_endpoints_never_allow_other_roles_by_accident" computerName="DESKTOP-VIL058L" duration="00:00:00.0089647" startTime="2026-12-04T10:46:28.6903189+02:00" endTime="2026-12-04T10:46:28.6903190+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="652d0b68-6a21-4211-b31b-9ba6613381a0" />
+    <UnitTestResult executionId="36106813-beef-47da-a2fe-4e5fd1aa25b1" testId="72d38d02-f519-a7fb-d430-a7f2de0908f8" testName="Sehatak.IntegrationTests.ApiSecurity.CenterAccessFilterTests.SuperAdmin_can_open_any_center" computerName="DESKTOP-VIL058L" duration="00:00:00.0008708" startTime="2026-12-04T10:46:28.6904403+02:00" endTime="2026-12-04T10:46:28.6904403+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="36106813-beef-47da-a2fe-4e5fd1aa25b1" />
+    <UnitTestResult executionId="c7ab4f12-7dcf-49cb-89bc-95a04a230a01" testId="bd0bc97d-735f-07af-3a1f-32b8f48e086a" testName="Sehatak.IntegrationTests.ApiSecurity.CenterAccessFilterTests.Token_without_CenterId_claim_is_rejected" computerName="DESKTOP-VIL058L" duration="00:00:00.0004736" startTime="2026-12-04T10:46:28.6902160+02:00" endTime="2026-12-04T10:46:28.6902161+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c7ab4f12-7dcf-49cb-89bc-95a04a230a01" />
+    <UnitTestResult executionId="b9e5202f-9335-4dc6-a49e-723620deef51" testId="c5d12792-d03b-f56f-e7db-341da4af8474" testName="Sehatak.IntegrationTests.ApiSecurity.CenterAccessFilterTests.Non_numeric_center_in_route_is_rejected" computerName="DESKTOP-VIL058L" duration="00:00:00.0085503" startTime="2026-12-04T10:46:28.6898801+02:00" endTime="2026-12-04T10:46:28.6898802+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b9e5202f-9335-4dc6-a49e-723620deef51" />
+    <UnitTestResult executionId="4cc262f0-26b7-4506-99d9-65988f71c62e" testId="d27c5d56-943c-00ee-ee6d-5ecafe818d34" testName="Sehatak.IntegrationTests.ApiSecurity.AuthorizationSurfaceTests.There_are_controller_actions_to_check" computerName="DESKTOP-VIL058L" duration="00:00:00.0250620" startTime="2026-12-04T10:46:28.5965852+02:00" endTime="2026-12-04T10:46:28.5966093+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4cc262f0-26b7-4506-99d9-65988f71c62e" />
+    <UnitTestResult executionId="65ee4891-e2c1-4cb2-8ab2-30b4c3e914e5" testId="821202b5-a945-1738-64bc-e0cb40068fc5" testName="Sehatak.IntegrationTests.ApiSecurity.AuthorizationSurfaceTests.Anonymous_actions_are_only_the_expected_ones" computerName="DESKTOP-VIL058L" duration="00:00:00.0087533" startTime="2026-12-04T10:46:28.6094753+02:00" endTime="2026-12-04T10:46:28.6094754+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="65ee4891-e2c1-4cb2-8ab2-30b4c3e914e5" />
+    <UnitTestResult executionId="8a064268-0771-4841-8c63-5ffff606bc9b" testId="97b81cc3-41ea-392e-a7f9-923610640923" testName="Sehatak.IntegrationTests.ApiSecurity.RateLimitCoverageTests.The_general_policy_is_actually_applied_somewhere" computerName="DESKTOP-VIL058L" duration="00:00:00.0020638" startTime="2026-12-04T10:46:28.6141686+02:00" endTime="2026-12-04T10:46:28.6141690+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8a064268-0771-4841-8c63-5ffff606bc9b" />
+    <UnitTestResult executionId="f65efe77-4961-46b5-aaf0-4292ea2e34bd" testId="dce95810-d8ea-2c3f-f174-e0af1e7f3747" testName="Sehatak.IntegrationTests.ApiSecurity.CenterAccessFilterTests.Staff_cannot_open_another_center" computerName="DESKTOP-VIL058L" duration="00:00:00.0260218" startTime="2026-12-04T10:46:28.6903997+02:00" endTime="2026-12-04T10:46:28.6903997+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f65efe77-4961-46b5-aaf0-4292ea2e34bd" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Sehatak.IntegrationTests.ApiSecurity.AuthorizationSurfaceTests.There_are_controller_actions_to_check" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="d27c5d56-943c-00ee-ee6d-5ecafe818d34">
+      <Execution id="4cc262f0-26b7-4506-99d9-65988f71c62e" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.ApiSecurity.AuthorizationSurfaceTests" name="There_are_controller_actions_to_check" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.ApiSecurity.CenterAccessFilterTests.Staff_cannot_open_another_center" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="dce95810-d8ea-2c3f-f174-e0af1e7f3747">
+      <Execution id="f65efe77-4961-46b5-aaf0-4292ea2e34bd" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.ApiSecurity.CenterAccessFilterTests" name="Staff_cannot_open_another_center" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.ApiSecurity.AuthorizationSurfaceTests.Anonymous_actions_are_only_the_expected_ones" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="821202b5-a945-1738-64bc-e0cb40068fc5">
+      <Execution id="65ee4891-e2c1-4cb2-8ab2-30b4c3e914e5" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.ApiSecurity.AuthorizationSurfaceTests" name="Anonymous_actions_are_only_the_expected_ones" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.ApiSecurity.CenterAccessFilterTests.Unauthenticated_requests_pass_through_to_the_authorize_attribute" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="b272c015-791d-0575-b5d5-7c1b2ceeb5c6">
+      <Execution id="ea2bd99f-1662-4a9b-b20b-9f4948b0848a" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.ApiSecurity.CenterAccessFilterTests" name="Unauthenticated_requests_pass_through_to_the_authorize_attribute" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.ApiSecurity.CenterAccessFilterTests.Non_numeric_center_in_route_is_rejected" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="c5d12792-d03b-f56f-e7db-341da4af8474">
+      <Execution id="b9e5202f-9335-4dc6-a49e-723620deef51" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.ApiSecurity.CenterAccessFilterTests" name="Non_numeric_center_in_route_is_rejected" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.ApiSecurity.CenterAccessFilterTests.Staff_can_open_their_own_center" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="52ec8ddd-91ec-7437-4146-c4dab1d7cc41">
+      <Execution id="7ef452c7-c141-4bbf-b83c-ae46dbb91446" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.ApiSecurity.CenterAccessFilterTests" name="Staff_can_open_their_own_center" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.ApiSecurity.CenterAccessFilterTests.SuperAdmin_can_open_any_center" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="72d38d02-f519-a7fb-d430-a7f2de0908f8">
+      <Execution id="36106813-beef-47da-a2fe-4e5fd1aa25b1" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.ApiSecurity.CenterAccessFilterTests" name="SuperAdmin_can_open_any_center" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.ApiSecurity.RateLimitCoverageTests.The_general_policy_is_actually_applied_somewhere" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="97b81cc3-41ea-392e-a7f9-923610640923">
+      <Execution id="8a064268-0771-4841-8c63-5ffff606bc9b" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.ApiSecurity.RateLimitCoverageTests" name="The_general_policy_is_actually_applied_somewhere" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.ApiSecurity.CenterAccessFilterTests.Token_without_CenterId_claim_is_rejected" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="bd0bc97d-735f-07af-3a1f-32b8f48e086a">
+      <Execution id="c7ab4f12-7dcf-49cb-89bc-95a04a230a01" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.ApiSecurity.CenterAccessFilterTests" name="Token_without_CenterId_claim_is_rejected" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.ApiSecurity.RateLimitCoverageTests.Every_anonymous_action_that_writes_data_is_rate_limited" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="457a0257-29d3-2a3e-c486-b10d507b0c10">
+      <Execution id="a77209a2-f7e5-4a1e-af5a-fc0208503041" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.ApiSecurity.RateLimitCoverageTests" name="Every_anonymous_action_that_writes_data_is_rate_limited" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.ApiSecurity.AuthorizationSurfaceTests.Every_action_is_explicitly_Authorize_or_AllowAnonymous" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="5da64f6c-d469-fcc0-4408-d0edf616a221">
+      <Execution id="e04fa668-a675-4785-bb26-dea82b5ae2d3" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.ApiSecurity.AuthorizationSurfaceTests" name="Every_action_is_explicitly_Authorize_or_AllowAnonymous" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.ApiSecurity.AuthorizationSurfaceTests.Admin_only_endpoints_never_allow_other_roles_by_accident" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="d0327994-ff60-7729-2451-8d84705be848">
+      <Execution id="652d0b68-6a21-4211-b31b-9ba6613381a0" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.ApiSecurity.AuthorizationSurfaceTests" name="Admin_only_endpoints_never_allow_other_roles_by_accident" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.ApiSecurity.HttpContractTests.Complex_parameters_of_GET_endpoints_come_from_the_query_string" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="5e9b5d8c-7854-881d-d153-8a63c643bc73">
+      <Execution id="6aa62721-b4fa-4e30-9b43-7c84c247bb99" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.ApiSecurity.HttpContractTests" name="Complex_parameters_of_GET_endpoints_come_from_the_query_string" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.ApiSecurity.AuthorizationSurfaceTests.Every_Authorize_uses_a_real_policy_and_never_a_policy_name_as_a_role" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="5cdd2e6d-ade9-ee79-c93a-a8a161d69825">
+      <Execution id="a419c7f7-835b-4cc6-8388-096610553f55" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.ApiSecurity.AuthorizationSurfaceTests" name="Every_Authorize_uses_a_real_policy_and_never_a_policy_name_as_a_role" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.ApiSecurity.HttpContractTests.Endpoints_that_delete_or_change_data_are_not_GET" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="463cad2b-e0bc-d244-7d7a-d688e4211b20">
+      <Execution id="8c792ade-516e-411b-98a6-db77dbbf94a2" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.ApiSecurity.HttpContractTests" name="Endpoints_that_delete_or_change_data_are_not_GET" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.ApiSecurity.CenterAccessFilterTests.Route_without_centerId_is_rejected_unless_CenterAgnostic" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="8c66a267-ce5d-25e7-fdab-c4d76cd6e4b8">
+      <Execution id="efd0db97-1637-41be-b056-a9de1c62bf66" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.ApiSecurity.CenterAccessFilterTests" name="Route_without_centerId_is_rejected_unless_CenterAgnostic" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.ApiSecurity.AuthorizationSurfaceTests.Center_scoped_actions_have_centerId_in_route_or_are_CenterAgnostic" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="108cc1da-fe06-5858-a095-02f68f406299">
+      <Execution id="c64ab603-c41a-4556-a609-7fc1a4687eae" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.ApiSecurity.AuthorizationSurfaceTests" name="Center_scoped_actions_have_centerId_in_route_or_are_CenterAgnostic" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="108cc1da-fe06-5858-a095-02f68f406299" executionId="c64ab603-c41a-4556-a609-7fc1a4687eae" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5da64f6c-d469-fcc0-4408-d0edf616a221" executionId="e04fa668-a675-4785-bb26-dea82b5ae2d3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="463cad2b-e0bc-d244-7d7a-d688e4211b20" executionId="8c792ade-516e-411b-98a6-db77dbbf94a2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b272c015-791d-0575-b5d5-7c1b2ceeb5c6" executionId="ea2bd99f-1662-4a9b-b20b-9f4948b0848a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5cdd2e6d-ade9-ee79-c93a-a8a161d69825" executionId="a419c7f7-835b-4cc6-8388-096610553f55" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="457a0257-29d3-2a3e-c486-b10d507b0c10" executionId="a77209a2-f7e5-4a1e-af5a-fc0208503041" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8c66a267-ce5d-25e7-fdab-c4d76cd6e4b8" executionId="efd0db97-1637-41be-b056-a9de1c62bf66" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="52ec8ddd-91ec-7437-4146-c4dab1d7cc41" executionId="7ef452c7-c141-4bbf-b83c-ae46dbb91446" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5e9b5d8c-7854-881d-d153-8a63c643bc73" executionId="6aa62721-b4fa-4e30-9b43-7c84c247bb99" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d0327994-ff60-7729-2451-8d84705be848" executionId="652d0b68-6a21-4211-b31b-9ba6613381a0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="72d38d02-f519-a7fb-d430-a7f2de0908f8" executionId="36106813-beef-47da-a2fe-4e5fd1aa25b1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bd0bc97d-735f-07af-3a1f-32b8f48e086a" executionId="c7ab4f12-7dcf-49cb-89bc-95a04a230a01" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c5d12792-d03b-f56f-e7db-341da4af8474" executionId="b9e5202f-9335-4dc6-a49e-723620deef51" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d27c5d56-943c-00ee-ee6d-5ecafe818d34" executionId="4cc262f0-26b7-4506-99d9-65988f71c62e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="821202b5-a945-1738-64bc-e0cb40068fc5" executionId="65ee4891-e2c1-4cb2-8ab2-30b4c3e914e5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="97b81cc3-41ea-392e-a7f9-923610640923" executionId="8a064268-0771-4841-8c63-5ffff606bc9b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dce95810-d8ea-2c3f-f174-e0af1e7f3747" executionId="f65efe77-4961-46b5-aaf0-4292ea2e34bd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="17" executed="17" passed="17" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.32)&#xD;
+[xUnit.net 00:00:00.30]   Discovering: Sehatak.Tests&#xD;
+[xUnit.net 00:00:00.89]   Discovered:  Sehatak.Tests&#xD;
+[xUnit.net 00:00:00.91]   Starting:    Sehatak.Tests&#xD;
+[xUnit.net 00:00:01.11]   Finished:    Sehatak.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

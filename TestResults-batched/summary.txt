@@ -1,0 +1,29 @@
+﻿Total=2810 Passed=2809 Failed=1 NotExecuted=0
+Duration: 148.4 min
+
+== Slowest 20 ==
+    11.9s  Sehatak.IntegrationTests.Infrastructure.TenantMigrationRunnerTests.The_results_come_in_center_id_order
+    10.6s  Sehatak.IntegrationTests.CenterRegistration.ApproveAndRejectTests.Approving_creates_the_center_subscription_features_and_the_owners_admin_account
+    10.3s  Sehatak.IntegrationTests.Infrastructure.TenantMigrationRunnerTests.Pending_and_suspended_centers_are_migrated_too_and_there_is_one_result_per_center_in_order
+     8.6s  Sehatak.IntegrationTests.Infrastructure.TenantMigrationRunnerTests.One_broken_center_is_reported_and_does_not_stop_the_others
+       8s  Sehatak.IntegrationTests.SuperAdmins.CenterServiceTests.The_same_email_can_be_an_admin_in_two_different_centers
+     7.8s  Sehatak.IntegrationTests.Infrastructure.TenantMigrationRunnerTests.A_center_with_a_few_missing_migrations_only_gets_the_missing_ones
+     7.5s  Sehatak.IntegrationTests.SmokeTests.Two_tenants_are_isolated_databases
+     7.2s  Sehatak.IntegrationTests.CenterRegistration.ApproveAndRejectTests.Centers_with_Arabic_names_get_a_usable_unique_url_each
+       7s  Sehatak.IntegrationTests.SuperAdmins.CenterServiceTests.When_the_mail_cannot_be_sent_no_account_is_left_that_nobody_can_open
+     6.9s  Sehatak.IntegrationTests.Api.CenterOnboardingFlowTests.A_new_center_goes_from_request_to_first_booking_over_http
+     6.8s  Sehatak.IntegrationTests.SuperAdmins.CenterServiceTests.Creating_the_admin_saves_an_active_admin_and_mails_a_temporary_password_that_matches_the_hash
+     6.6s  Sehatak.IntegrationTests.SuperAdmins.CenterServiceTests.A_png_logo_is_saved_and_its_url_stored
+     6.4s  Sehatak.IntegrationTests.SuperAdmins.CenterServiceTests.An_email_that_already_exists_in_that_center_is_refused_and_nothing_is_mailed
+     6.3s  Sehatak.IntegrationTests.SuperAdmins.CenterServiceTests.The_features_shown_are_the_ones_enabled_for_that_center
+     5.9s  Sehatak.IntegrationTests.Api.CenterOnboardingFlowTests.One_owner_cannot_touch_another_center
+     5.8s  Sehatak.IntegrationTests.SuperAdmins.CenterServiceTests.Extra_spaces_in_the_name_give_one_dash_in_the_address
+     5.8s  Sehatak.IntegrationTests.Api.AccountSecurityFlowTests.A_staff_member_switched_back_on_gets_a_new_session_and_everything_works_again
+     5.7s  Sehatak.IntegrationTests.SuperAdmins.CenterServiceTests.Two_admins_get_two_different_temporary_passwords
+     5.6s  Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests.A_subscription_ending_within_seven_days_gets_its_reminder_stamped_once(daysLeft: 5)
+     5.6s  Sehatak.IntegrationTests.Api.PlansAndPlatformFlowTests.The_financial_report_lists_a_newly_activated_center_in_its_month_and_not_in_other_periods
+
+== Failed (1) ==
+- Sehatak.IntegrationTests.DelayMonitor.DelayCompensationTests.Savings_carry_over_between_runs_and_each_slot_is_used_once
+    Microsoft.EntityFrameworkCore.DbUpdateException : An error occurred while saving the entity changes. See the inner exception for details.
+---- Microsoft.Data.SqlClient.SqlException : Cannot insert duplicate key row in object 'dbo.appointments' with unique index 'IX_appointments_doctorId_appointment

@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="c5be67e6-c4a6-4076-aa9a-3bd18177f7c4" name="hebah@DESKTOP-VIL058L 2026-12-04 12:49:38" runUser="DESKTOP-VIL058L\hebah" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-04T12:49:38.1765010+02:00" queuing="2026-12-04T12:49:38.1765013+02:00" start="2026-12-04T12:49:36.4425716+02:00" finish="2026-12-04T12:49:38.3010413+02:00" />
+  <TestSettings name="default" id="64e91c4b-1f40-4204-99b7-aa5bffdf4c29">
+    <Deployment runDeploymentRoot="hebah_DESKTOP-VIL058L_2026-12-04_12_49_38" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="7c2f6b90-4a8c-42a7-89ac-64bbac2f408b" testId="e542a854-1add-766d-3c89-ac654ef4c1f1" testName="Sehatak.UnitTests.GenerateTheoreticalSlotsTests.Schedule_ending_late_in_the_evening_stops_before_midnight" computerName="DESKTOP-VIL058L" duration="00:00:00.0001960" startTime="2026-12-04T12:49:38.0747358+02:00" endTime="2026-12-04T12:49:38.0747360+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7c2f6b90-4a8c-42a7-89ac-64bbac2f408b" />
+    <UnitTestResult executionId="c2dda317-f52e-4f40-94b8-36b83d432fb8" testId="7534a521-4d16-b8e9-2ca3-f18d9cad33ef" testName="Sehatak.UnitTests.JwtTokenGeneratorTests.SuperAdmin_token_has_no_CenterId_claim" computerName="DESKTOP-VIL058L" duration="00:00:00.0016941" startTime="2026-12-04T12:49:38.1971235+02:00" endTime="2026-12-04T12:49:38.1971239+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c2dda317-f52e-4f40-94b8-36b83d432fb8" />
+    <UnitTestResult executionId="803476c8-b9ef-4e8c-b4b6-bf41d43615c4" testId="422b6c00-9ca5-f575-0811-477be622d9df" testName="Sehatak.UnitTests.ClinicClockTests.Now_is_UTC_plus_2_or_3" computerName="DESKTOP-VIL058L" duration="00:00:00.0033333" startTime="2026-12-04T12:49:38.1446024+02:00" endTime="2026-12-04T12:49:38.1446024+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="803476c8-b9ef-4e8c-b4b6-bf41d43615c4" />
+    <UnitTestResult executionId="699130b8-80cc-470e-b590-a005f6d9a611" testId="08976bfc-ba9f-4176-35f9-f05e7fcf759c" testName="Sehatak.UnitTests.GenerateTheoreticalSlotsTests.Last_slot_must_end_at_or_before_endTime" computerName="DESKTOP-VIL058L" duration="00:00:00.0030721" startTime="2026-12-04T12:49:38.0742159+02:00" endTime="2026-12-04T12:49:38.0742162+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="699130b8-80cc-470e-b590-a005f6d9a611" />
+    <UnitTestResult executionId="af657e39-ffb0-4250-bffe-ab75e89dfaaa" testId="d3b27fa1-08d3-1875-cdb5-59709d4858f9" testName="Sehatak.UnitTests.ClinicClockTests.Today_matches_date_part_of_Now" computerName="DESKTOP-VIL058L" duration="00:00:00.0001733" startTime="2026-12-04T12:49:38.1447081+02:00" endTime="2026-12-04T12:49:38.1447082+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="af657e39-ffb0-4250-bffe-ab75e89dfaaa" />
+    <UnitTestResult executionId="534b1811-5de4-43fe-8788-5fab62315168" testId="d1f04bb4-2963-1281-5c70-e41db7d29147" testName="Sehatak.UnitTests.GenerateTheoreticalSlotsTests.Start_equal_to_end_returns_nothing" computerName="DESKTOP-VIL058L" duration="00:00:00.0000980" startTime="2026-12-04T12:49:38.0743259+02:00" endTime="2026-12-04T12:49:38.0743259+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="534b1811-5de4-43fe-8788-5fab62315168" />
+    <UnitTestResult executionId="18e693a6-625a-46ad-bca7-a58933516450" testId="a91fe2e4-d0ec-2537-b15c-5489555aefae" testName="Sehatak.UnitTests.JwtTokenGeneratorTests.Token_expires_in_about_30_minutes" computerName="DESKTOP-VIL058L" duration="00:00:00.1425428" startTime="2026-12-04T12:49:38.1891664+02:00" endTime="2026-12-04T12:49:38.1891665+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="18e693a6-625a-46ad-bca7-a58933516450" />
+    <UnitTestResult executionId="16b11ba2-7566-4d95-85b3-1a237daab1f9" testId="db50ada6-a5db-fbbc-406b-27cd9102b2b4" testName="Sehatak.UnitTests.GenerateTheoreticalSlotsTests.Slot_that_ends_exactly_at_endTime_is_included" computerName="DESKTOP-VIL058L" duration="00:00:00.0074571" startTime="2026-12-04T12:49:38.0704826+02:00" endTime="2026-12-04T12:49:38.0704829+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="16b11ba2-7566-4d95-85b3-1a237daab1f9" />
+    <UnitTestResult executionId="e4b59a38-460a-4d86-9ce8-7fa57b80c551" testId="6ed47d28-b4fe-6830-37c3-52f7c07f8768" testName="Sehatak.UnitTests.GenerateTheoreticalSlotsTests.Non_positive_duration_must_not_hang(minutes: 0)" computerName="DESKTOP-VIL058L" duration="00:00:00.0005599" startTime="2026-12-04T12:49:38.0615425+02:00" endTime="2026-12-04T12:49:38.0615428+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e4b59a38-460a-4d86-9ce8-7fa57b80c551" />
+    <UnitTestResult executionId="e26df813-93db-4df5-a689-45876022b35b" testId="90116ffb-fd14-304b-b050-581c58cda2d6" testName="Sehatak.UnitTests.ClinicClockTests.Zone_resolves_on_this_machine" computerName="DESKTOP-VIL058L" duration="00:00:00.0006168" startTime="2026-12-04T12:49:38.1446554+02:00" endTime="2026-12-04T12:49:38.1446555+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e26df813-93db-4df5-a689-45876022b35b" />
+    <UnitTestResult executionId="bdb824d6-fb10-48f8-8271-b09a8654e0e3" testId="d2c8cd85-918b-3c2a-af27-82d973b91f37" testName="Sehatak.UnitTests.GenerateTheoreticalSlotsTests.Start_after_end_returns_nothing" computerName="DESKTOP-VIL058L" duration="00:00:00.0000898" startTime="2026-12-04T12:49:38.0743648+02:00" endTime="2026-12-04T12:49:38.0743649+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bdb824d6-fb10-48f8-8271-b09a8654e0e3" />
+    <UnitTestResult executionId="bc495b61-a3eb-4c95-a66c-a0fc750e8c8f" testId="12b33a49-e976-53e1-d7c1-6c73a4b48669" testName="Sehatak.UnitTests.GenerateTheoreticalSlotsTests.Non_positive_duration_must_not_hang(minutes: -10)" computerName="DESKTOP-VIL058L" duration="00:00:00.0056715" startTime="2026-12-04T12:49:38.0572927+02:00" endTime="2026-12-04T12:49:38.0573172+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bc495b61-a3eb-4c95-a66c-a0fc750e8c8f" />
+    <UnitTestResult executionId="32a12ea0-5bbe-4b19-b0b7-780a6adafaba" testId="4a5c10ad-9fc0-d659-8bd3-9d3fa2e8d2b4" testName="Sehatak.UnitTests.GenerateTheoreticalSlotsTests.Generates_back_to_back_slots_inside_the_window" computerName="DESKTOP-VIL058L" duration="00:00:00.0002585" startTime="2026-12-04T12:49:38.0742855+02:00" endTime="2026-12-04T12:49:38.0742856+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="32a12ea0-5bbe-4b19-b0b7-780a6adafaba" />
+    <UnitTestResult executionId="1362f885-15c2-43c8-a3df-a4fe46421e11" testId="b925f4ec-02cd-210b-c4f7-b42d0047d7e9" testName="Sehatak.UnitTests.JwtTokenGeneratorTests.Token_contains_identity_role_and_center_claims" computerName="DESKTOP-VIL058L" duration="00:00:00.0060471" startTime="2026-12-04T12:49:38.1953141+02:00" endTime="2026-12-04T12:49:38.1953145+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1362f885-15c2-43c8-a3df-a4fe46421e11" />
+    <UnitTestResult executionId="92251c74-58f7-4860-bf24-0b81a1ebaec2" testId="e82f784d-b523-3db6-da51-3a6b5005c3f5" testName="Sehatak.UnitTests.GenerateTheoreticalSlotsTests.Window_shorter_than_one_slot_returns_nothing" computerName="DESKTOP-VIL058L" duration="00:00:00.0000936" startTime="2026-12-04T12:49:38.1367979+02:00" endTime="2026-12-04T12:49:38.1367980+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="92251c74-58f7-4860-bf24-0b81a1ebaec2" />
+    <UnitTestResult executionId="0886fb32-ed98-4b23-b0c0-820e6cb70700" testId="6784f02f-40df-0101-815b-658dd0d06881" testName="Sehatak.UnitTests.GenerateTheoreticalSlotsTests.Window_crossing_midnight_does_not_loop_forever" computerName="DESKTOP-VIL058L" duration="00:00:00.0250552" startTime="2026-12-04T12:49:38.1444842+02:00" endTime="2026-12-04T12:49:38.1444843+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0886fb32-ed98-4b23-b0c0-820e6cb70700" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Sehatak.UnitTests.ClinicClockTests.Now_is_UTC_plus_2_or_3" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="422b6c00-9ca5-f575-0811-477be622d9df">
+      <Execution id="803476c8-b9ef-4e8c-b4b6-bf41d43615c4" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.UnitTests.ClinicClockTests" name="Now_is_UTC_plus_2_or_3" />
+    </UnitTest>
+    <UnitTest name="Sehatak.UnitTests.JwtTokenGeneratorTests.Token_contains_identity_role_and_center_claims" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="b925f4ec-02cd-210b-c4f7-b42d0047d7e9">
+      <Execution id="1362f885-15c2-43c8-a3df-a4fe46421e11" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.UnitTests.JwtTokenGeneratorTests" name="Token_contains_identity_role_and_center_claims" />
+    </UnitTest>
+    <UnitTest name="Sehatak.UnitTests.JwtTokenGeneratorTests.Token_expires_in_about_30_minutes" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="a91fe2e4-d0ec-2537-b15c-5489555aefae">
+      <Execution id="18e693a6-625a-46ad-bca7-a58933516450" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.UnitTests.JwtTokenGeneratorTests" name="Token_expires_in_about_30_minutes" />
+    </UnitTest>
+    <UnitTest name="Sehatak.UnitTests.GenerateTheoreticalSlotsTests.Last_slot_must_end_at_or_before_endTime" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="08976bfc-ba9f-4176-35f9-f05e7fcf759c">
+      <Execution id="699130b8-80cc-470e-b590-a005f6d9a611" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.UnitTests.GenerateTheoreticalSlotsTests" name="Last_slot_must_end_at_or_before_endTime" />
+    </UnitTest>
+    <UnitTest name="Sehatak.UnitTests.GenerateTheoreticalSlotsTests.Slot_that_ends_exactly_at_endTime_is_included" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="db50ada6-a5db-fbbc-406b-27cd9102b2b4">
+      <Execution id="16b11ba2-7566-4d95-85b3-1a237daab1f9" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.UnitTests.GenerateTheoreticalSlotsTests" name="Slot_that_ends_exactly_at_endTime_is_included" />
+    </UnitTest>
+    <UnitTest name="Sehatak.UnitTests.GenerateTheoreticalSlotsTests.Window_crossing_midnight_does_not_loop_forever" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="6784f02f-40df-0101-815b-658dd0d06881">
+      <Execution id="0886fb32-ed98-4b23-b0c0-820e6cb70700" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.UnitTests.GenerateTheoreticalSlotsTests" name="Window_crossing_midnight_does_not_loop_forever" />
+    </UnitTest>
+    <UnitTest name="Sehatak.UnitTests.GenerateTheoreticalSlotsTests.Window_shorter_than_one_slot_returns_nothing" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="e82f784d-b523-3db6-da51-3a6b5005c3f5">
+      <Execution id="92251c74-58f7-4860-bf24-0b81a1ebaec2" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.UnitTests.GenerateTheoreticalSlotsTests" name="Window_shorter_than_one_slot_returns_nothing" />
+    </UnitTest>
+    <UnitTest name="Sehatak.UnitTests.GenerateTheoreticalSlotsTests.Start_equal_to_end_returns_nothing" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="d1f04bb4-2963-1281-5c70-e41db7d29147">
+      <Execution id="534b1811-5de4-43fe-8788-5fab62315168" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.UnitTests.GenerateTheoreticalSlotsTests" name="Start_equal_to_end_returns_nothing" />
+    </UnitTest>
+    <UnitTest name="Sehatak.UnitTests.GenerateTheoreticalSlotsTests.Generates_back_to_back_slots_inside_the_window" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="4a5c10ad-9fc0-d659-8bd3-9d3fa2e8d2b4">
+      <Execution id="32a12ea0-5bbe-4b19-b0b7-780a6adafaba" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.UnitTests.GenerateTheoreticalSlotsTests" name="Generates_back_to_back_slots_inside_the_window" />
+    </UnitTest>
+    <UnitTest name="Sehatak.UnitTests.ClinicClockTests.Zone_resolves_on_this_machine" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="90116ffb-fd14-304b-b050-581c58cda2d6">
+      <Execution id="e26df813-93db-4df5-a689-45876022b35b" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.UnitTests.ClinicClockTests" name="Zone_resolves_on_this_machine" />
+    </UnitTest>
+    <UnitTest name="Sehatak.UnitTests.GenerateTheoreticalSlotsTests.Non_positive_duration_must_not_hang(minutes: 0)" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="6ed47d28-b4fe-6830-37c3-52f7c07f8768">
+      <Execution id="e4b59a38-460a-4d86-9ce8-7fa57b80c551" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.UnitTests.GenerateTheoreticalSlotsTests" name="Non_positive_duration_must_not_hang" />
+    </UnitTest>
+    <UnitTest name="Sehatak.UnitTests.ClinicClockTests.Today_matches_date_part_of_Now" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="d3b27fa1-08d3-1875-cdb5-59709d4858f9">
+      <Execution id="af657e39-ffb0-4250-bffe-ab75e89dfaaa" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.UnitTests.ClinicClockTests" name="Today_matches_date_part_of_Now" />
+    </UnitTest>
+    <UnitTest name="Sehatak.UnitTests.JwtTokenGeneratorTests.SuperAdmin_token_has_no_CenterId_claim" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="7534a521-4d16-b8e9-2ca3-f18d9cad33ef">
+      <Execution id="c2dda317-f52e-4f40-94b8-36b83d432fb8" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.UnitTests.JwtTokenGeneratorTests" name="SuperAdmin_token_has_no_CenterId_claim" />
+    </UnitTest>
+    <UnitTest name="Sehatak.UnitTests.GenerateTheoreticalSlotsTests.Start_after_end_returns_nothing" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="d2c8cd85-918b-3c2a-af27-82d973b91f37">
+      <Execution id="bdb824d6-fb10-48f8-8271-b09a8654e0e3" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.UnitTests.GenerateTheoreticalSlotsTests" name="Start_after_end_returns_nothing" />
+    </UnitTest>
+    <UnitTest name="Sehatak.UnitTests.GenerateTheoreticalSlotsTests.Schedule_ending_late_in_the_evening_stops_before_midnight" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="e542a854-1add-766d-3c89-ac654ef4c1f1">
+      <Execution id="7c2f6b90-4a8c-42a7-89ac-64bbac2f408b" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.UnitTests.GenerateTheoreticalSlotsTests" name="Schedule_ending_late_in_the_evening_stops_before_midnight" />
+    </UnitTest>
+    <UnitTest name="Sehatak.UnitTests.GenerateTheoreticalSlotsTests.Non_positive_duration_must_not_hang(minutes: -10)" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="12b33a49-e976-53e1-d7c1-6c73a4b48669">
+      <Execution id="bc495b61-a3eb-4c95-a66c-a0fc750e8c8f" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.UnitTests.GenerateTheoreticalSlotsTests" name="Non_positive_duration_must_not_hang" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="e542a854-1add-766d-3c89-ac654ef4c1f1" executionId="7c2f6b90-4a8c-42a7-89ac-64bbac2f408b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7534a521-4d16-b8e9-2ca3-f18d9cad33ef" executionId="c2dda317-f52e-4f40-94b8-36b83d432fb8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="422b6c00-9ca5-f575-0811-477be622d9df" executionId="803476c8-b9ef-4e8c-b4b6-bf41d43615c4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="08976bfc-ba9f-4176-35f9-f05e7fcf759c" executionId="699130b8-80cc-470e-b590-a005f6d9a611" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d3b27fa1-08d3-1875-cdb5-59709d4858f9" executionId="af657e39-ffb0-4250-bffe-ab75e89dfaaa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d1f04bb4-2963-1281-5c70-e41db7d29147" executionId="534b1811-5de4-43fe-8788-5fab62315168" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a91fe2e4-d0ec-2537-b15c-5489555aefae" executionId="18e693a6-625a-46ad-bca7-a58933516450" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="db50ada6-a5db-fbbc-406b-27cd9102b2b4" executionId="16b11ba2-7566-4d95-85b3-1a237daab1f9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6ed47d28-b4fe-6830-37c3-52f7c07f8768" executionId="e4b59a38-460a-4d86-9ce8-7fa57b80c551" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="90116ffb-fd14-304b-b050-581c58cda2d6" executionId="e26df813-93db-4df5-a689-45876022b35b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d2c8cd85-918b-3c2a-af27-82d973b91f37" executionId="bdb824d6-fb10-48f8-8271-b09a8654e0e3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="12b33a49-e976-53e1-d7c1-6c73a4b48669" executionId="bc495b61-a3eb-4c95-a66c-a0fc750e8c8f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4a5c10ad-9fc0-d659-8bd3-9d3fa2e8d2b4" executionId="32a12ea0-5bbe-4b19-b0b7-780a6adafaba" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b925f4ec-02cd-210b-c4f7-b42d0047d7e9" executionId="1362f885-15c2-43c8-a3df-a4fe46421e11" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e82f784d-b523-3db6-da51-3a6b5005c3f5" executionId="92251c74-58f7-4860-bf24-0b81a1ebaec2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6784f02f-40df-0101-815b-658dd0d06881" executionId="0886fb32-ed98-4b23-b0c0-820e6cb70700" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="16" executed="16" passed="16" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.32)&#xD;
+[xUnit.net 00:00:00.28]   Discovering: Sehatak.Tests&#xD;
+[xUnit.net 00:00:00.92]   Discovered:  Sehatak.Tests&#xD;
+[xUnit.net 00:00:00.95]   Starting:    Sehatak.Tests&#xD;
+[xUnit.net 00:00:01.16]   Finished:    Sehatak.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

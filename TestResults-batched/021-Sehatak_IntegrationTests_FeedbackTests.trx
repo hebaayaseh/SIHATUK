@@ -1,0 +1,199 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="7356181f-08bd-4d45-a852-bd6a7db75aa7" name="hebah@DESKTOP-VIL058L 2026-12-04 11:45:01" runUser="DESKTOP-VIL058L\hebah" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-04T11:45:01.7393252+02:00" queuing="2026-12-04T11:45:01.7393258+02:00" start="2026-12-04T11:44:03.2197874+02:00" finish="2026-12-04T11:46:12.3565013+02:00" />
+  <TestSettings name="default" id="b261a077-4dbe-4d97-b3a3-d1e32a121026">
+    <Deployment runDeploymentRoot="hebah_DESKTOP-VIL058L_2026-12-04_11_45_01" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="ec14faaf-6a35-4ec7-8696-25a3fa16cafb" testId="9271e617-0dc9-7ddd-dff7-b1d47f05c622" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.A_guest_gets_the_reply_by_email_and_no_notification_row" computerName="DESKTOP-VIL058L" duration="00:00:00.0645555" startTime="2026-12-04T11:46:08.7595555+02:00" endTime="2026-12-04T11:46:08.7595557+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ec14faaf-6a35-4ec7-8696-25a3fa16cafb" />
+    <UnitTestResult executionId="fa47a529-a43f-4447-8ece-daf8c3ff858b" testId="3616b453-6a4d-37f3-3f24-d70ffedd4435" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.Each_admin_sees_only_their_own_notifications_with_a_correct_unread_count" computerName="DESKTOP-VIL058L" duration="00:00:00.1347424" startTime="2026-12-04T11:46:06.2416505+02:00" endTime="2026-12-04T11:46:06.2416506+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fa47a529-a43f-4447-8ece-daf8c3ff858b" />
+    <UnitTestResult executionId="ea86a5d3-6574-44d7-9f35-eaf8a0a581e1" testId="569aa2b5-20ff-e381-8a3b-dcf1f21cc1ac" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.A_reply_is_saved_with_who_and_when_and_resolves_the_message_by_default" computerName="DESKTOP-VIL058L" duration="00:00:00.0983550" startTime="2026-12-04T11:45:46.3553648+02:00" endTime="2026-12-04T11:45:46.3553650+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ea86a5d3-6574-44d7-9f35-eaf8a0a581e1" />
+    <UnitTestResult executionId="c40490b3-6cb4-477b-90e1-6f1bbbf7565c" testId="849bc48c-b8fd-c261-cc0b-3773d5cba83a" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.The_admin_list_is_newest_first_and_paged" computerName="DESKTOP-VIL058L" duration="00:00:00.1978433" startTime="2026-12-04T11:45:35.1094940+02:00" endTime="2026-12-04T11:45:35.1094942+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c40490b3-6cb4-477b-90e1-6f1bbbf7565c" />
+    <UnitTestResult executionId="8819304a-b082-4978-99ed-c5a92c8cec74" testId="b5f361c1-aaa9-4334-1b8b-c8ef807b945c" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.My_messages_are_paged_and_show_the_reply" computerName="DESKTOP-VIL058L" duration="00:00:00.8791212" startTime="2026-12-04T11:45:22.1336213+02:00" endTime="2026-12-04T11:45:22.1336215+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8819304a-b082-4978-99ed-c5a92c8cec74" />
+    <UnitTestResult executionId="180b89cf-dca8-4bf7-ab10-70c951590b1d" testId="1294904f-18cd-8d05-2fee-aa57946e2b43" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.My_messages_are_only_mine_newest_first" computerName="DESKTOP-VIL058L" duration="00:00:00.1252516" startTime="2026-12-04T11:45:51.4773506+02:00" endTime="2026-12-04T11:45:51.4773507+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="180b89cf-dca8-4bf7-ab10-70c951590b1d" />
+    <UnitTestResult executionId="c4eec418-564b-40e2-a063-ea20029c3100" testId="ac7b5c4a-ec6a-6edf-13b2-320cd1d383b6" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.The_notification_text_is_never_longer_than_300_characters" computerName="DESKTOP-VIL058L" duration="00:00:00.0429267" startTime="2026-12-04T11:45:17.6551280+02:00" endTime="2026-12-04T11:45:17.6551281+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c4eec418-564b-40e2-a063-ea20029c3100" />
+    <UnitTestResult executionId="753b278a-ce82-4c05-b9df-cfa25e20ab6c" testId="e44c07eb-2fea-036b-a30e-7d6cf41fddef" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.User_ids_are_per_center_so_the_same_number_in_another_center_sees_nothing" computerName="DESKTOP-VIL058L" duration="00:00:02.4406803" startTime="2026-12-04T11:46:01.2452649+02:00" endTime="2026-12-04T11:46:01.2452651+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="753b278a-ce82-4c05-b9df-cfa25e20ab6c" />
+    <UnitTestResult executionId="ccbea63c-5f2d-4842-a98c-8fac57630730" testId="02eb179f-c787-a60a-3890-5ed1ecaa52bd" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.A_guest_message_also_notifies_the_super_admins" computerName="DESKTOP-VIL058L" duration="00:00:00.0461498" startTime="2026-12-04T11:45:30.1753916+02:00" endTime="2026-12-04T11:45:30.1753920+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ccbea63c-5f2d-4842-a98c-8fac57630730" />
+    <UnitTestResult executionId="aa3ff453-76bf-428b-b58c-a8b9c2eabe8e" testId="31f9e713-8bd2-a8d2-85d0-58de4aa9c89a" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.Every_active_super_admin_is_notified_and_inactive_ones_are_not" computerName="DESKTOP-VIL058L" duration="00:00:00.0787089" startTime="2026-12-04T11:45:10.2912527+02:00" endTime="2026-12-04T11:45:10.2912528+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aa3ff453-76bf-428b-b58c-a8b9c2eabe8e" />
+    <UnitTestResult executionId="72e5158a-a8e7-4867-9ec2-e8313686f692" testId="b3231e54-4f4a-4d08-dcac-a876f110bfc1" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.Submit_to_an_unknown_center_fails_and_saves_nothing" computerName="DESKTOP-VIL058L" duration="00:00:00.0281522" startTime="2026-12-04T11:45:32.5541310+02:00" endTime="2026-12-04T11:45:32.5541312+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="72e5158a-a8e7-4867-9ec2-e8313686f692" />
+    <UnitTestResult executionId="e7414796-5e26-42fc-ba75-e5e5549cfbac" testId="a45ba7de-ec27-9dc9-13c9-cdab9e04630b" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.A_reply_may_keep_the_message_open" computerName="DESKTOP-VIL058L" duration="00:00:00.0948468" startTime="2026-12-04T11:46:03.8004796+02:00" endTime="2026-12-04T11:46:03.8004798+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e7414796-5e26-42fc-ba75-e5e5549cfbac" />
+    <UnitTestResult executionId="2b7c280a-38a4-41d7-af51-d5d2bda2cc6d" testId="29723231-83d7-a3f2-97ee-8e35d9774c29" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.Status_and_reply_on_an_unknown_message_fail" computerName="DESKTOP-VIL058L" duration="00:00:00.0506566" startTime="2026-12-04T11:45:14.7693828+02:00" endTime="2026-12-04T11:45:14.7693829+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2b7c280a-38a4-41d7-af51-d5d2bda2cc6d" />
+    <UnitTestResult executionId="19055398-e59e-410e-9f78-e48529a35c2c" testId="9a9b1979-6ff0-bbf4-d107-886a1dbb8a69" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.Changing_the_status_stamps_the_update_time" computerName="DESKTOP-VIL058L" duration="00:00:00.0406416" startTime="2026-12-04T11:45:48.8768686+02:00" endTime="2026-12-04T11:45:48.8768687+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="19055398-e59e-410e-9f78-e48529a35c2c" />
+    <UnitTestResult executionId="34b6d3fa-e2dc-4a61-82d2-a09afaf297f2" testId="8275327d-469c-99d7-e0f1-8071f8bf341e" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.Mark_all_read_touches_only_that_admin" computerName="DESKTOP-VIL058L" duration="00:00:00.8486686" startTime="2026-12-04T11:45:01.6242803+02:00" endTime="2026-12-04T11:45:01.6244400+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="34b6d3fa-e2dc-4a61-82d2-a09afaf297f2" />
+    <UnitTestResult executionId="abf2bf70-947f-4f24-a0c8-838ffca55de6" testId="174eeb9f-d491-6a43-e41e-8de43e367f8e" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.A_guest_may_name_a_center_but_it_must_exist" computerName="DESKTOP-VIL058L" duration="00:00:00.0261732" startTime="2026-12-04T11:45:43.6657242+02:00" endTime="2026-12-04T11:45:43.6657249+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="abf2bf70-947f-4f24-a0c8-838ffca55de6" />
+    <UnitTestResult executionId="4821958a-68b5-4c42-9046-fcb94ee3a790" testId="1a69bf44-31f0-c295-eb08-395c98a49298" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.A_guest_message_is_saved_without_a_user_and_with_trimmed_contact_details" computerName="DESKTOP-VIL058L" duration="00:00:00.0367599" startTime="2026-12-04T11:45:37.5654282+02:00" endTime="2026-12-04T11:45:37.5654283+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4821958a-68b5-4c42-9046-fcb94ee3a790" />
+    <UnitTestResult executionId="b5427455-932f-48c8-a2b5-392272a8f023" testId="8ea1f7fa-8f5a-4cbe-a85f-3185f70091bc" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.Submit_stores_the_sender_from_the_token_and_trims_the_text" computerName="DESKTOP-VIL058L" duration="00:00:00.0556719" startTime="2026-12-04T11:45:27.5581856+02:00" endTime="2026-12-04T11:45:27.5581858+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b5427455-932f-48c8-a2b5-392272a8f023" />
+    <UnitTestResult executionId="c9407c73-2326-474e-9108-bfd8a47ec456" testId="fc13eb36-c137-0879-55ae-70ac2f65efa9" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.Marking_one_notification_read_lowers_the_count_by_one" computerName="DESKTOP-VIL058L" duration="00:00:00.1033290" startTime="2026-12-04T11:45:24.7839518+02:00" endTime="2026-12-04T11:45:24.7839519+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c9407c73-2326-474e-9108-bfd8a47ec456" />
+    <UnitTestResult executionId="0c30fa72-6c5d-4fa8-8241-f4e85d170e7c" testId="4660eb1e-39b2-d01a-33d1-f8b7d0311505" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.A_signed_in_sender_gets_an_in_app_notification_and_no_email" computerName="DESKTOP-VIL058L" duration="00:00:00.1180222" startTime="2026-12-04T11:46:11.3986530+02:00" endTime="2026-12-04T11:46:11.3986532+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0c30fa72-6c5d-4fa8-8241-f4e85d170e7c" />
+    <UnitTestResult executionId="57c9a285-c675-4231-b587-b5cfd02cd955" testId="ce9b4ed6-239f-eeb6-c2ee-94e56c3f74c9" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.A_delivery_failure_does_not_lose_the_reply" computerName="DESKTOP-VIL058L" duration="00:00:00.0755370" startTime="2026-12-04T11:45:56.3670855+02:00" endTime="2026-12-04T11:45:56.3670856+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="57c9a285-c675-4231-b587-b5cfd02cd955" />
+    <UnitTestResult executionId="a79ac9be-2ecf-478e-903b-eebab2f56f7e" testId="be777f16-694f-b6d8-2e7e-acf13a073cb4" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.An_admin_cannot_mark_another_admins_notification" computerName="DESKTOP-VIL058L" duration="00:00:00.0569064" startTime="2026-12-04T11:45:53.8773166+02:00" endTime="2026-12-04T11:45:53.8773168+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a79ac9be-2ecf-478e-903b-eebab2f56f7e" />
+    <UnitTestResult executionId="fda1fc50-3510-44bc-9bdc-9d762e2cae5c" testId="29cb14af-0d19-97f7-f769-efbf5383065a" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.The_admin_list_filters_by_status_type_and_center_and_shows_who_sent_it" computerName="DESKTOP-VIL058L" duration="00:00:00.3773171" startTime="2026-12-04T11:45:05.6754861+02:00" endTime="2026-12-04T11:45:05.6754863+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fda1fc50-3510-44bc-9bdc-9d762e2cae5c" />
+    <UnitTestResult executionId="ce77df31-de07-43fb-a548-45e9de5b8787" testId="0d1e021c-b7c6-12a8-44a4-2df3414b1f5b" testName="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.Submit_cuts_very_long_sender_fields_instead_of_failing" computerName="DESKTOP-VIL058L" duration="00:00:00.0222295" startTime="2026-12-04T11:45:40.2188706+02:00" endTime="2026-12-04T11:45:40.2188707+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ce77df31-de07-43fb-a548-45e9de5b8787" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.Submit_stores_the_sender_from_the_token_and_trims_the_text" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="8ea1f7fa-8f5a-4cbe-a85f-3185f70091bc">
+      <Execution id="b5427455-932f-48c8-a2b5-392272a8f023" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="Submit_stores_the_sender_from_the_token_and_trims_the_text" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.A_delivery_failure_does_not_lose_the_reply" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="ce9b4ed6-239f-eeb6-c2ee-94e56c3f74c9">
+      <Execution id="57c9a285-c675-4231-b587-b5cfd02cd955" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="A_delivery_failure_does_not_lose_the_reply" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.A_guest_may_name_a_center_but_it_must_exist" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="174eeb9f-d491-6a43-e41e-8de43e367f8e">
+      <Execution id="abf2bf70-947f-4f24-a0c8-838ffca55de6" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="A_guest_may_name_a_center_but_it_must_exist" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.A_reply_is_saved_with_who_and_when_and_resolves_the_message_by_default" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="569aa2b5-20ff-e381-8a3b-dcf1f21cc1ac">
+      <Execution id="ea86a5d3-6574-44d7-9f35-eaf8a0a581e1" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="A_reply_is_saved_with_who_and_when_and_resolves_the_message_by_default" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.My_messages_are_paged_and_show_the_reply" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="b5f361c1-aaa9-4334-1b8b-c8ef807b945c">
+      <Execution id="8819304a-b082-4978-99ed-c5a92c8cec74" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="My_messages_are_paged_and_show_the_reply" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.Changing_the_status_stamps_the_update_time" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="9a9b1979-6ff0-bbf4-d107-886a1dbb8a69">
+      <Execution id="19055398-e59e-410e-9f78-e48529a35c2c" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="Changing_the_status_stamps_the_update_time" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.The_admin_list_is_newest_first_and_paged" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="849bc48c-b8fd-c261-cc0b-3773d5cba83a">
+      <Execution id="c40490b3-6cb4-477b-90e1-6f1bbbf7565c" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="The_admin_list_is_newest_first_and_paged" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.The_admin_list_filters_by_status_type_and_center_and_shows_who_sent_it" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="29cb14af-0d19-97f7-f769-efbf5383065a">
+      <Execution id="fda1fc50-3510-44bc-9bdc-9d762e2cae5c" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="The_admin_list_filters_by_status_type_and_center_and_shows_who_sent_it" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.A_reply_may_keep_the_message_open" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="a45ba7de-ec27-9dc9-13c9-cdab9e04630b">
+      <Execution id="e7414796-5e26-42fc-ba75-e5e5549cfbac" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="A_reply_may_keep_the_message_open" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.An_admin_cannot_mark_another_admins_notification" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="be777f16-694f-b6d8-2e7e-acf13a073cb4">
+      <Execution id="a79ac9be-2ecf-478e-903b-eebab2f56f7e" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="An_admin_cannot_mark_another_admins_notification" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.A_guest_message_also_notifies_the_super_admins" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="02eb179f-c787-a60a-3890-5ed1ecaa52bd">
+      <Execution id="ccbea63c-5f2d-4842-a98c-8fac57630730" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="A_guest_message_also_notifies_the_super_admins" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.Submit_cuts_very_long_sender_fields_instead_of_failing" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="0d1e021c-b7c6-12a8-44a4-2df3414b1f5b">
+      <Execution id="ce77df31-de07-43fb-a548-45e9de5b8787" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="Submit_cuts_very_long_sender_fields_instead_of_failing" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.My_messages_are_only_mine_newest_first" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="1294904f-18cd-8d05-2fee-aa57946e2b43">
+      <Execution id="180b89cf-dca8-4bf7-ab10-70c951590b1d" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="My_messages_are_only_mine_newest_first" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.A_guest_message_is_saved_without_a_user_and_with_trimmed_contact_details" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="1a69bf44-31f0-c295-eb08-395c98a49298">
+      <Execution id="4821958a-68b5-4c42-9046-fcb94ee3a790" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="A_guest_message_is_saved_without_a_user_and_with_trimmed_contact_details" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.A_guest_gets_the_reply_by_email_and_no_notification_row" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="9271e617-0dc9-7ddd-dff7-b1d47f05c622">
+      <Execution id="ec14faaf-6a35-4ec7-8696-25a3fa16cafb" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="A_guest_gets_the_reply_by_email_and_no_notification_row" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.Submit_to_an_unknown_center_fails_and_saves_nothing" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="b3231e54-4f4a-4d08-dcac-a876f110bfc1">
+      <Execution id="72e5158a-a8e7-4867-9ec2-e8313686f692" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="Submit_to_an_unknown_center_fails_and_saves_nothing" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.Each_admin_sees_only_their_own_notifications_with_a_correct_unread_count" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="3616b453-6a4d-37f3-3f24-d70ffedd4435">
+      <Execution id="fa47a529-a43f-4447-8ece-daf8c3ff858b" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="Each_admin_sees_only_their_own_notifications_with_a_correct_unread_count" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.A_signed_in_sender_gets_an_in_app_notification_and_no_email" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="4660eb1e-39b2-d01a-33d1-f8b7d0311505">
+      <Execution id="0c30fa72-6c5d-4fa8-8241-f4e85d170e7c" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="A_signed_in_sender_gets_an_in_app_notification_and_no_email" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.User_ids_are_per_center_so_the_same_number_in_another_center_sees_nothing" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="e44c07eb-2fea-036b-a30e-7d6cf41fddef">
+      <Execution id="753b278a-ce82-4c05-b9df-cfa25e20ab6c" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="User_ids_are_per_center_so_the_same_number_in_another_center_sees_nothing" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.The_notification_text_is_never_longer_than_300_characters" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="ac7b5c4a-ec6a-6edf-13b2-320cd1d383b6">
+      <Execution id="c4eec418-564b-40e2-a063-ea20029c3100" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="The_notification_text_is_never_longer_than_300_characters" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.Mark_all_read_touches_only_that_admin" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="8275327d-469c-99d7-e0f1-8071f8bf341e">
+      <Execution id="34b6d3fa-e2dc-4a61-82d2-a09afaf297f2" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="Mark_all_read_touches_only_that_admin" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.Marking_one_notification_read_lowers_the_count_by_one" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="fc13eb36-c137-0879-55ae-70ac2f65efa9">
+      <Execution id="c9407c73-2326-474e-9108-bfd8a47ec456" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="Marking_one_notification_read_lowers_the_count_by_one" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.Status_and_reply_on_an_unknown_message_fail" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="29723231-83d7-a3f2-97ee-8e35d9774c29">
+      <Execution id="2b7c280a-38a4-41d7-af51-d5d2bda2cc6d" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="Status_and_reply_on_an_unknown_message_fail" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests.Every_active_super_admin_is_notified_and_inactive_ones_are_not" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="31f9e713-8bd2-a8d2-85d0-58de4aa9c89a">
+      <Execution id="aa3ff453-76bf-428b-b58c-a8b9c2eabe8e" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.FeedbackTests.FeedbackServiceTests" name="Every_active_super_admin_is_notified_and_inactive_ones_are_not" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="9271e617-0dc9-7ddd-dff7-b1d47f05c622" executionId="ec14faaf-6a35-4ec7-8696-25a3fa16cafb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3616b453-6a4d-37f3-3f24-d70ffedd4435" executionId="fa47a529-a43f-4447-8ece-daf8c3ff858b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="569aa2b5-20ff-e381-8a3b-dcf1f21cc1ac" executionId="ea86a5d3-6574-44d7-9f35-eaf8a0a581e1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="849bc48c-b8fd-c261-cc0b-3773d5cba83a" executionId="c40490b3-6cb4-477b-90e1-6f1bbbf7565c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b5f361c1-aaa9-4334-1b8b-c8ef807b945c" executionId="8819304a-b082-4978-99ed-c5a92c8cec74" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1294904f-18cd-8d05-2fee-aa57946e2b43" executionId="180b89cf-dca8-4bf7-ab10-70c951590b1d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ac7b5c4a-ec6a-6edf-13b2-320cd1d383b6" executionId="c4eec418-564b-40e2-a063-ea20029c3100" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e44c07eb-2fea-036b-a30e-7d6cf41fddef" executionId="753b278a-ce82-4c05-b9df-cfa25e20ab6c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="02eb179f-c787-a60a-3890-5ed1ecaa52bd" executionId="ccbea63c-5f2d-4842-a98c-8fac57630730" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="31f9e713-8bd2-a8d2-85d0-58de4aa9c89a" executionId="aa3ff453-76bf-428b-b58c-a8b9c2eabe8e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b3231e54-4f4a-4d08-dcac-a876f110bfc1" executionId="72e5158a-a8e7-4867-9ec2-e8313686f692" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a45ba7de-ec27-9dc9-13c9-cdab9e04630b" executionId="e7414796-5e26-42fc-ba75-e5e5549cfbac" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="29723231-83d7-a3f2-97ee-8e35d9774c29" executionId="2b7c280a-38a4-41d7-af51-d5d2bda2cc6d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9a9b1979-6ff0-bbf4-d107-886a1dbb8a69" executionId="19055398-e59e-410e-9f78-e48529a35c2c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8275327d-469c-99d7-e0f1-8071f8bf341e" executionId="34b6d3fa-e2dc-4a61-82d2-a09afaf297f2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="174eeb9f-d491-6a43-e41e-8de43e367f8e" executionId="abf2bf70-947f-4f24-a0c8-838ffca55de6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1a69bf44-31f0-c295-eb08-395c98a49298" executionId="4821958a-68b5-4c42-9046-fcb94ee3a790" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8ea1f7fa-8f5a-4cbe-a85f-3185f70091bc" executionId="b5427455-932f-48c8-a2b5-392272a8f023" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fc13eb36-c137-0879-55ae-70ac2f65efa9" executionId="c9407c73-2326-474e-9108-bfd8a47ec456" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4660eb1e-39b2-d01a-33d1-f8b7d0311505" executionId="0c30fa72-6c5d-4fa8-8241-f4e85d170e7c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ce9b4ed6-239f-eeb6-c2ee-94e56c3f74c9" executionId="57c9a285-c675-4231-b587-b5cfd02cd955" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="be777f16-694f-b6d8-2e7e-acf13a073cb4" executionId="a79ac9be-2ecf-478e-903b-eebab2f56f7e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="29cb14af-0d19-97f7-f769-efbf5383065a" executionId="fda1fc50-3510-44bc-9bdc-9d762e2cae5c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0d1e021c-b7c6-12a8-44a4-2df3414b1f5b" executionId="ce77df31-de07-43fb-a548-45e9de5b8787" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="24" executed="24" passed="24" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.32)&#xD;
+[xUnit.net 00:00:00.31]   Discovering: Sehatak.Tests&#xD;
+[xUnit.net 00:00:00.91]   Discovered:  Sehatak.Tests&#xD;
+[xUnit.net 00:00:00.93]   Starting:    Sehatak.Tests&#xD;
+[testcontainers.org 00:00:00.20] Connected to Docker:&#xD;
+  Host: npipe://./pipe/docker_engine&#xD;
+  Server Version: 29.9.3&#xD;
+  Kernel Version: 6.18.58.1-microsoft-standard-WSL2&#xD;
+  API Version: 1.56&#xD;
+  Operating System: Docker Desktop&#xD;
+  Total Memory: 3.83 GB&#xD;
+  Labels: &#xD;
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli&#xD;
+[testcontainers.org 00:00:00.65] Docker container 917b57d1d1fd created&#xD;
+[testcontainers.org 00:00:00.74] Start Docker container 917b57d1d1fd&#xD;
+[testcontainers.org 00:00:01.57] Wait for Docker container 917b57d1d1fd to complete readiness checks&#xD;
+[testcontainers.org 00:00:01.60] Docker container 917b57d1d1fd ready&#xD;
+[testcontainers.org 00:00:02.77] Docker container c3c8f79c800f created&#xD;
+[testcontainers.org 00:00:03.35] Start Docker container c3c8f79c800f&#xD;
+[testcontainers.org 00:00:04.12] Wait for Docker container c3c8f79c800f to complete readiness checks&#xD;
+[testcontainers.org 00:00:04.16] Execute "/bin/sh -c find /opt/mssql-tools*/bin/sqlcmd -type f -print -quit" at Docker container c3c8f79c800f&#xD;
+[testcontainers.org 00:00:04.35] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container c3c8f79c800f&#xD;
+[testcontainers.org 00:00:13.61] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container c3c8f79c800f&#xD;
+[testcontainers.org 00:00:22.81] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container c3c8f79c800f&#xD;
+[testcontainers.org 00:00:32.29] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container c3c8f79c800f&#xD;
+[testcontainers.org 00:00:39.76] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container c3c8f79c800f&#xD;
+[testcontainers.org 00:00:41.10] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container c3c8f79c800f&#xD;
+[testcontainers.org 00:00:42.31] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container c3c8f79c800f&#xD;
+[testcontainers.org 00:00:43.71] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container c3c8f79c800f&#xD;
+[testcontainers.org 00:00:44.18] Docker container c3c8f79c800f ready&#xD;
+[testcontainers.org 00:02:06.29] Delete Docker container c3c8f79c800f&#xD;
+[xUnit.net 00:02:08.23]   Finished:    Sehatak.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

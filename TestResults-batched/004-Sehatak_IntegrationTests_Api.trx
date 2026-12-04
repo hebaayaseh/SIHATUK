@@ -1,0 +1,493 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="4f757f55-70c5-4ee6-b1e5-ddcbf331489e" name="hebah@DESKTOP-VIL058L 2026-12-04 10:43:38" runUser="DESKTOP-VIL058L\hebah" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-04T10:43:38.3251582+02:00" queuing="2026-12-04T10:43:38.3251584+02:00" start="2026-12-04T10:42:10.8520940+02:00" finish="2026-12-04T10:46:23.8407381+02:00" />
+  <TestSettings name="default" id="14555cd8-b21c-4d2f-b2d1-8141a2979d1c">
+    <Deployment runDeploymentRoot="hebah_DESKTOP-VIL058L_2026-12-04_10_43_38" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="6f071977-3c58-4e71-bd7b-b2683ecb1f3e" testId="df6c4b4f-f8b4-1eca-2c92-a7c54d7c0248" testName="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests.An_expired_subscription_can_be_renewed_by_the_owner" computerName="DESKTOP-VIL058L" duration="00:00:03.8590814" startTime="2026-12-04T10:44:52.5304469+02:00" endTime="2026-12-04T10:44:52.5304471+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6f071977-3c58-4e71-bd7b-b2683ecb1f3e" />
+    <UnitTestResult executionId="6b25d63d-f05b-4b6e-83e8-0cb879fa8ff1" testId="b82ad64e-09cb-f689-b462-950c9aad5053" testName="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests.Only_active_subscriptions_that_have_not_ended_are_reminded" computerName="DESKTOP-VIL058L" duration="00:00:03.3373650" startTime="2026-12-04T10:46:16.4557428+02:00" endTime="2026-12-04T10:46:16.4557429+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6b25d63d-f05b-4b6e-83e8-0cb879fa8ff1" />
+    <UnitTestResult executionId="03c3e739-bfc5-4c3d-981d-faca1590f749" testId="ee5fe804-9fff-0d0c-9188-ec93046bd27a" testName="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests.Renew_expired_is_refused_while_the_subscription_is_still_active" computerName="DESKTOP-VIL058L" duration="00:00:03.2356457" startTime="2026-12-04T10:45:26.2842049+02:00" endTime="2026-12-04T10:45:26.2842050+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="03c3e739-bfc5-4c3d-981d-faca1590f749" />
+    <UnitTestResult executionId="63fd7062-8adc-4427-b457-d518adcbc9bb" testId="5d9b2847-7cd9-9fd1-c4f7-259d31b9ea0f" testName="Sehatak.IntegrationTests.Api.SubscriptionExpiryFlowTests.The_expiry_job_leaves_a_running_center_alone" computerName="DESKTOP-VIL058L" duration="00:00:04.9232205" startTime="2026-12-04T10:44:12.1963529+02:00" endTime="2026-12-04T10:44:12.1963530+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="63fd7062-8adc-4427-b457-d518adcbc9bb" />
+    <UnitTestResult executionId="0f7993d7-88b2-4ac4-9471-ab5da361f9ac" testId="efa5f1d8-c3b8-200b-aca6-dce24f0f0106" testName="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests.A_subscription_ending_within_seven_days_gets_its_reminder_stamped_once(daysLeft: 1)" computerName="DESKTOP-VIL058L" duration="00:00:03.5392698" startTime="2026-12-04T10:45:39.0944300+02:00" endTime="2026-12-04T10:45:39.0944302+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0f7993d7-88b2-4ac4-9471-ab5da361f9ac" />
+    <UnitTestResult executionId="6aec3b7e-2a71-4d61-a72b-414d34c67f69" testId="adae9cf6-b405-d2d0-5a0d-2eb015e08a61" testName="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests.The_doctor_card_refuses_an_impossible_period(query: &quot;year=2026&amp;month=13&quot;)" computerName="DESKTOP-VIL058L" duration="00:00:00.0590945" startTime="2026-12-04T10:43:45.9398069+02:00" endTime="2026-12-04T10:43:45.9398070+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6aec3b7e-2a71-4d61-a72b-414d34c67f69" />
+    <UnitTestResult executionId="38bfff49-49f4-4c32-8176-8b763bdb7669" testId="90ad8fbe-f23d-021d-3086-7bd69c523287" testName="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests.The_owner_records_the_renewal_payment_and_the_super_admin_confirms_it" computerName="DESKTOP-VIL058L" duration="00:00:03.4032943" startTime="2026-12-04T10:44:46.2072348+02:00" endTime="2026-12-04T10:44:46.2072350+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="38bfff49-49f4-4c32-8176-8b763bdb7669" />
+    <UnitTestResult executionId="717d5acb-7155-45f7-9e23-1e3374e2bda9" testId="16077871-c1f3-478b-d5ad-8581d96be589" testName="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests.The_doctor_card_refuses_an_impossible_period(query: &quot;year=1999&amp;month=1&quot;)" computerName="DESKTOP-VIL058L" duration="00:00:00.0991406" startTime="2026-12-04T10:43:43.2595743+02:00" endTime="2026-12-04T10:43:43.2595746+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="717d5acb-7155-45f7-9e23-1e3374e2bda9" />
+    <UnitTestResult executionId="a732a1ff-42e2-4fee-b4b6-31b86618e7a2" testId="8fede32c-705e-88c0-3e3d-a09c8b175e93" testName="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests.The_staff_directory_is_for_the_admin_only" computerName="DESKTOP-VIL058L" duration="00:00:01.3671387" startTime="2026-12-04T10:43:55.6012736+02:00" endTime="2026-12-04T10:43:55.6012737+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a732a1ff-42e2-4fee-b4b6-31b86618e7a2" />
+    <UnitTestResult executionId="2cb8d7ea-601f-421c-877f-6b74ec4f1e59" testId="15b6fb61-8565-bdab-dcae-3040a774f817" testName="Sehatak.IntegrationTests.Api.SubscriptionExpiryFlowTests.A_renewal_that_was_paid_and_confirmed_early_keeps_the_center_running_when_the_old_period_ends" computerName="DESKTOP-VIL058L" duration="00:00:03.1841522" startTime="2026-12-04T10:44:40.1746804+02:00" endTime="2026-12-04T10:44:40.1746805+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2cb8d7ea-601f-421c-877f-6b74ec4f1e59" />
+    <UnitTestResult executionId="7cc4501e-d35d-41d1-a88e-09ccbdfd1613" testId="f7491329-d2a6-20b9-bec7-8023f014701a" testName="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests.A_subscription_ending_within_seven_days_gets_its_reminder_stamped_once(daysLeft: 7)" computerName="DESKTOP-VIL058L" duration="00:00:03.4803870" startTime="2026-12-04T10:45:53.4667081+02:00" endTime="2026-12-04T10:45:53.4667083+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7cc4501e-d35d-41d1-a88e-09ccbdfd1613" />
+    <UnitTestResult executionId="b2d0b36c-bad5-4778-a427-3ed1d1b47a2f" testId="a57a22d1-0aaf-5600-476b-08c8e12a441d" testName="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests.The_doctor_card_refuses_unknown_and_switched_off_doctors_and_unavailable_centers" computerName="DESKTOP-VIL058L" duration="00:00:00.1125651" startTime="2026-12-04T10:44:04.6987234+02:00" endTime="2026-12-04T10:44:04.6987237+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b2d0b36c-bad5-4778-a427-3ed1d1b47a2f" />
+    <UnitTestResult executionId="2ab00b4e-bfa5-437d-b18a-8dc43d0dc15f" testId="1516480d-de56-e212-c691-ff249369d026" testName="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests.The_super_admin_can_suspend_a_center_and_it_stops_taking_bookings" computerName="DESKTOP-VIL058L" duration="00:00:04.1005182" startTime="2026-12-04T10:44:59.0936670+02:00" endTime="2026-12-04T10:44:59.0936673+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2ab00b4e-bfa5-437d-b18a-8dc43d0dc15f" />
+    <UnitTestResult executionId="9229a69e-1a7f-4dbe-9eb9-44926aa411f5" testId="a91cd4e6-9e28-fcbb-d180-5c235edac0b7" testName="Sehatak.IntegrationTests.Api.SubscriptionExpiryFlowTests.A_renewal_that_was_never_paid_does_not_keep_the_center_running" computerName="DESKTOP-VIL058L" duration="00:00:03.5984774" startTime="2026-12-04T10:44:34.7019102+02:00" endTime="2026-12-04T10:44:34.7019106+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9229a69e-1a7f-4dbe-9eb9-44926aa411f5" />
+    <UnitTestResult executionId="a13528fb-8e6b-402b-96c6-b7278b4e2c3e" testId="2922a33e-dd1b-7f8c-93e5-b9d2d748adb0" testName="Sehatak.IntegrationTests.Api.SubscriptionExpiryFlowTests.The_owner_of_a_suspended_center_can_still_log_in_and_see_his_center" computerName="DESKTOP-VIL058L" duration="00:00:03.7215534" startTime="2026-12-04T10:44:20.4590327+02:00" endTime="2026-12-04T10:44:20.4590329+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a13528fb-8e6b-402b-96c6-b7278b4e2c3e" />
+    <UnitTestResult executionId="b8236dc4-a290-4bce-8c53-727cc054a7e2" testId="d2e6c8d0-5150-fdcc-8f80-c0d4c1e9fd76" testName="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests.A_subscription_with_more_than_seven_days_left_is_not_reminded_yet(daysLeft: 20)" computerName="DESKTOP-VIL058L" duration="00:00:03.4975267" startTime="2026-12-04T10:46:10.7449232+02:00" endTime="2026-12-04T10:46:10.7449233+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b8236dc4-a290-4bce-8c53-727cc054a7e2" />
+    <UnitTestResult executionId="cea168cd-acd1-496f-bcca-77f53b1b9932" testId="bdb24887-96e1-0d75-fd68-752e1f224d0b" testName="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests.A_cancelled_center_whose_paid_period_is_over_cannot_be_reactivated" computerName="DESKTOP-VIL058L" duration="00:00:03.1619701" startTime="2026-12-04T10:45:04.7736459+02:00" endTime="2026-12-04T10:45:04.7736460+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cea168cd-acd1-496f-bcca-77f53b1b9932" />
+    <UnitTestResult executionId="33b92a00-c667-4b8a-b218-bda9b125baf3" testId="534a5a7f-4724-0da5-472a-833f15898ea6" testName="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests.A_subscription_ending_within_seven_days_gets_its_reminder_stamped_once(daysLeft: 5)" computerName="DESKTOP-VIL058L" duration="00:00:05.5790402" startTime="2026-12-04T10:45:47.7304533+02:00" endTime="2026-12-04T10:45:47.7304534+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="33b92a00-c667-4b8a-b218-bda9b125baf3" />
+    <UnitTestResult executionId="c218e9b5-8534-41c2-93e1-3be8006127d9" testId="ae80e88c-6ebb-ec89-bf1c-2a9e3c19b2f9" testName="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests.The_doctor_card_refuses_an_impossible_period(query: &quot;year=2026&amp;month=0&quot;)" computerName="DESKTOP-VIL058L" duration="00:00:00.0747035" startTime="2026-12-04T10:43:51.4991070+02:00" endTime="2026-12-04T10:43:51.4991071+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c218e9b5-8534-41c2-93e1-3be8006127d9" />
+    <UnitTestResult executionId="1bbf82ad-6017-48c2-b914-584e11d27626" testId="073c10c7-0a23-002e-8426-fd6b2afbab6d" testName="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests.Cancelling_suspends_the_center_and_the_super_admin_can_bring_it_back" computerName="DESKTOP-VIL058L" duration="00:00:04.5761813" startTime="2026-12-04T10:45:33.1362673+02:00" endTime="2026-12-04T10:45:33.1362674+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1bbf82ad-6017-48c2-b914-584e11d27626" />
+    <UnitTestResult executionId="ee3b7257-b2e1-4cff-9fe3-04ce3fbf22ba" testId="2e60ebe6-4f17-210d-f1d9-c2eac43fcd25" testName="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests.The_owner_sees_the_subscription_that_the_approval_created" computerName="DESKTOP-VIL058L" duration="00:00:03.3450660" startTime="2026-12-04T10:45:19.8240462+02:00" endTime="2026-12-04T10:45:19.8240463+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ee3b7257-b2e1-4cff-9fe3-04ce3fbf22ba" />
+    <UnitTestResult executionId="97d15eb6-074b-4b41-a0d8-5b3342bf597d" testId="94469c5d-af5d-f690-913d-8989965e2fb7" testName="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests.The_admin_sees_each_department_with_its_doctors_their_average_rating_and_written_reviews" computerName="DESKTOP-VIL058L" duration="00:00:00.4487406" startTime="2026-12-04T10:43:58.6433508+02:00" endTime="2026-12-04T10:43:58.6433509+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="97d15eb6-074b-4b41-a0d8-5b3342bf597d" />
+    <UnitTestResult executionId="6479da1b-07ac-4109-aba0-405a2e10f982" testId="74b5c1c3-4729-0df8-80b7-b06b28129adc" testName="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests.One_doctor_card_shows_contact_details_active_schedule_and_the_blocked_days_of_the_month" computerName="DESKTOP-VIL058L" duration="00:00:02.5751084" startTime="2026-12-04T10:43:38.2089611+02:00" endTime="2026-12-04T10:43:38.2089936+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6479da1b-07ac-4109-aba0-405a2e10f982" />
+    <UnitTestResult executionId="46a4b5dc-7ab9-4297-ad0e-364136b8d974" testId="8d6ecb2c-914b-5be4-b649-915a63247736" testName="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests.The_doctor_card_refuses_an_impossible_period(query: &quot;year=2101&amp;month=1&quot;)" computerName="DESKTOP-VIL058L" duration="00:00:00.0591526" startTime="2026-12-04T10:43:48.3340637+02:00" endTime="2026-12-04T10:43:48.3340638+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="46a4b5dc-7ab9-4297-ad0e-364136b8d974" />
+    <UnitTestResult executionId="4688a6fd-1383-45bf-ac08-64441f9685ab" testId="a7d16743-9a10-b2dd-36e6-df3d58f78e47" testName="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests.A_doctor_without_ratings_has_a_zero_average_and_a_switched_off_doctor_is_flagged" computerName="DESKTOP-VIL058L" duration="00:00:00.1200745" startTime="2026-12-04T10:44:02.0818875+02:00" endTime="2026-12-04T10:44:02.0818876+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4688a6fd-1383-45bf-ac08-64441f9685ab" />
+    <UnitTestResult executionId="475b58ad-baea-49df-96e3-35d81980a339" testId="14522a7a-4df1-47bb-ff95-2e1f97a5a3b4" testName="Sehatak.IntegrationTests.Api.SubscriptionExpiryFlowTests.An_expired_center_is_suspended_and_the_owner_renews_pays_and_gets_it_back" computerName="DESKTOP-VIL058L" duration="00:00:05.5017939" startTime="2026-12-04T10:44:28.3216132+02:00" endTime="2026-12-04T10:44:28.3216135+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="475b58ad-baea-49df-96e3-35d81980a339" />
+    <UnitTestResult executionId="e42d73ee-6d44-44cb-87a2-b4bf7d32e689" testId="475dd087-bd0a-3894-d97b-7cdf8ff05adb" testName="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests.Each_subscription_gets_its_own_reminder_so_a_renewal_is_reminded_again_when_its_own_end_is_near" computerName="DESKTOP-VIL058L" duration="00:00:03.6665786" startTime="2026-12-04T10:46:22.6960421+02:00" endTime="2026-12-04T10:46:22.6960423+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e42d73ee-6d44-44cb-87a2-b4bf7d32e689" />
+    <UnitTestResult executionId="f4881305-2d57-4892-939f-4e187ef80273" testId="02c87d69-ac41-9f82-e328-e482581c8667" testName="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests.A_subscription_with_more_than_seven_days_left_is_not_reminded_yet(daysLeft: 8)" computerName="DESKTOP-VIL058L" duration="00:00:03.2017748" startTime="2026-12-04T10:46:04.6884943+02:00" endTime="2026-12-04T10:46:04.6884945+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f4881305-2d57-4892-939f-4e187ef80273" />
+    <UnitTestResult executionId="7fce8d11-d3f2-4fa2-bd9f-f6780026bc92" testId="72ca15db-fb72-60a5-303b-0c0124f548fb" testName="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests.A_center_without_an_admin_email_is_skipped_and_reminded_once_it_has_one" computerName="DESKTOP-VIL058L" duration="00:00:03.2850582" startTime="2026-12-04T10:45:59.0282448+02:00" endTime="2026-12-04T10:45:59.0282450+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7fce8d11-d3f2-4fa2-bd9f-f6780026bc92" />
+    <UnitTestResult executionId="7a9abdf9-f9db-41da-b454-b604ca514d19" testId="29166025-ee96-298d-6e28-b288df70397d" testName="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests.Renewing_an_active_subscription_queues_a_pending_one_that_starts_when_the_current_ends" computerName="DESKTOP-VIL058L" duration="00:00:03.2321521" startTime="2026-12-04T10:45:10.6882888+02:00" endTime="2026-12-04T10:45:10.6882889+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7a9abdf9-f9db-41da-b454-b604ca514d19" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests.The_doctor_card_refuses_an_impossible_period(query: &quot;year=1999&amp;month=1&quot;)" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="16077871-c1f3-478b-d5ad-8581d96be589">
+      <Execution id="717d5acb-7155-45f7-9e23-1e3374e2bda9" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests" name="The_doctor_card_refuses_an_impossible_period" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests.A_subscription_ending_within_seven_days_gets_its_reminder_stamped_once(daysLeft: 7)" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="f7491329-d2a6-20b9-bec7-8023f014701a">
+      <Execution id="7cc4501e-d35d-41d1-a88e-09ccbdfd1613" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests" name="A_subscription_ending_within_seven_days_gets_its_reminder_stamped_once" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests.The_super_admin_can_suspend_a_center_and_it_stops_taking_bookings" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="1516480d-de56-e212-c691-ff249369d026">
+      <Execution id="2ab00b4e-bfa5-437d-b18a-8dc43d0dc15f" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests" name="The_super_admin_can_suspend_a_center_and_it_stops_taking_bookings" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests.A_doctor_without_ratings_has_a_zero_average_and_a_switched_off_doctor_is_flagged" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="a7d16743-9a10-b2dd-36e6-df3d58f78e47">
+      <Execution id="4688a6fd-1383-45bf-ac08-64441f9685ab" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests" name="A_doctor_without_ratings_has_a_zero_average_and_a_switched_off_doctor_is_flagged" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests.The_doctor_card_refuses_an_impossible_period(query: &quot;year=2026&amp;month=13&quot;)" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="adae9cf6-b405-d2d0-5a0d-2eb015e08a61">
+      <Execution id="6aec3b7e-2a71-4d61-a72b-414d34c67f69" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests" name="The_doctor_card_refuses_an_impossible_period" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests.Renew_expired_is_refused_while_the_subscription_is_still_active" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="ee5fe804-9fff-0d0c-9188-ec93046bd27a">
+      <Execution id="03c3e739-bfc5-4c3d-981d-faca1590f749" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests" name="Renew_expired_is_refused_while_the_subscription_is_still_active" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.SubscriptionExpiryFlowTests.An_expired_center_is_suspended_and_the_owner_renews_pays_and_gets_it_back" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="14522a7a-4df1-47bb-ff95-2e1f97a5a3b4">
+      <Execution id="475b58ad-baea-49df-96e3-35d81980a339" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.SubscriptionExpiryFlowTests" name="An_expired_center_is_suspended_and_the_owner_renews_pays_and_gets_it_back" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests.The_doctor_card_refuses_an_impossible_period(query: &quot;year=2026&amp;month=0&quot;)" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="ae80e88c-6ebb-ec89-bf1c-2a9e3c19b2f9">
+      <Execution id="c218e9b5-8534-41c2-93e1-3be8006127d9" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests" name="The_doctor_card_refuses_an_impossible_period" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests.A_subscription_with_more_than_seven_days_left_is_not_reminded_yet(daysLeft: 8)" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="02c87d69-ac41-9f82-e328-e482581c8667">
+      <Execution id="f4881305-2d57-4892-939f-4e187ef80273" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests" name="A_subscription_with_more_than_seven_days_left_is_not_reminded_yet" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests.A_subscription_ending_within_seven_days_gets_its_reminder_stamped_once(daysLeft: 1)" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="efa5f1d8-c3b8-200b-aca6-dce24f0f0106">
+      <Execution id="0f7993d7-88b2-4ac4-9471-ab5da361f9ac" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests" name="A_subscription_ending_within_seven_days_gets_its_reminder_stamped_once" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests.A_subscription_ending_within_seven_days_gets_its_reminder_stamped_once(daysLeft: 5)" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="534a5a7f-4724-0da5-472a-833f15898ea6">
+      <Execution id="33b92a00-c667-4b8a-b218-bda9b125baf3" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests" name="A_subscription_ending_within_seven_days_gets_its_reminder_stamped_once" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests.Each_subscription_gets_its_own_reminder_so_a_renewal_is_reminded_again_when_its_own_end_is_near" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="475dd087-bd0a-3894-d97b-7cdf8ff05adb">
+      <Execution id="e42d73ee-6d44-44cb-87a2-b4bf7d32e689" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests" name="Each_subscription_gets_its_own_reminder_so_a_renewal_is_reminded_again_when_its_own_end_is_near" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests.A_center_without_an_admin_email_is_skipped_and_reminded_once_it_has_one" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="72ca15db-fb72-60a5-303b-0c0124f548fb">
+      <Execution id="7fce8d11-d3f2-4fa2-bd9f-f6780026bc92" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests" name="A_center_without_an_admin_email_is_skipped_and_reminded_once_it_has_one" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests.Cancelling_suspends_the_center_and_the_super_admin_can_bring_it_back" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="073c10c7-0a23-002e-8426-fd6b2afbab6d">
+      <Execution id="1bbf82ad-6017-48c2-b914-584e11d27626" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests" name="Cancelling_suspends_the_center_and_the_super_admin_can_bring_it_back" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests.The_owner_sees_the_subscription_that_the_approval_created" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="2e60ebe6-4f17-210d-f1d9-c2eac43fcd25">
+      <Execution id="ee3b7257-b2e1-4cff-9fe3-04ce3fbf22ba" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests" name="The_owner_sees_the_subscription_that_the_approval_created" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests.One_doctor_card_shows_contact_details_active_schedule_and_the_blocked_days_of_the_month" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="74b5c1c3-4729-0df8-80b7-b06b28129adc">
+      <Execution id="6479da1b-07ac-4109-aba0-405a2e10f982" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests" name="One_doctor_card_shows_contact_details_active_schedule_and_the_blocked_days_of_the_month" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests.Only_active_subscriptions_that_have_not_ended_are_reminded" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="b82ad64e-09cb-f689-b462-950c9aad5053">
+      <Execution id="6b25d63d-f05b-4b6e-83e8-0cb879fa8ff1" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests" name="Only_active_subscriptions_that_have_not_ended_are_reminded" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests.The_doctor_card_refuses_unknown_and_switched_off_doctors_and_unavailable_centers" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="a57a22d1-0aaf-5600-476b-08c8e12a441d">
+      <Execution id="b2d0b36c-bad5-4778-a427-3ed1d1b47a2f" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests" name="The_doctor_card_refuses_unknown_and_switched_off_doctors_and_unavailable_centers" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.SubscriptionExpiryFlowTests.The_expiry_job_leaves_a_running_center_alone" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="5d9b2847-7cd9-9fd1-c4f7-259d31b9ea0f">
+      <Execution id="63fd7062-8adc-4427-b457-d518adcbc9bb" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.SubscriptionExpiryFlowTests" name="The_expiry_job_leaves_a_running_center_alone" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests.A_subscription_with_more_than_seven_days_left_is_not_reminded_yet(daysLeft: 20)" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="d2e6c8d0-5150-fdcc-8f80-c0d4c1e9fd76">
+      <Execution id="b8236dc4-a290-4bce-8c53-727cc054a7e2" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.SubscriptionReminderFlowTests" name="A_subscription_with_more_than_seven_days_left_is_not_reminded_yet" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests.Renewing_an_active_subscription_queues_a_pending_one_that_starts_when_the_current_ends" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="29166025-ee96-298d-6e28-b288df70397d">
+      <Execution id="7a9abdf9-f9db-41da-b454-b604ca514d19" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests" name="Renewing_an_active_subscription_queues_a_pending_one_that_starts_when_the_current_ends" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.SubscriptionExpiryFlowTests.The_owner_of_a_suspended_center_can_still_log_in_and_see_his_center" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="2922a33e-dd1b-7f8c-93e5-b9d2d748adb0">
+      <Execution id="a13528fb-8e6b-402b-96c6-b7278b4e2c3e" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.SubscriptionExpiryFlowTests" name="The_owner_of_a_suspended_center_can_still_log_in_and_see_his_center" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests.The_admin_sees_each_department_with_its_doctors_their_average_rating_and_written_reviews" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="94469c5d-af5d-f690-913d-8989965e2fb7">
+      <Execution id="97d15eb6-074b-4b41-a0d8-5b3342bf597d" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests" name="The_admin_sees_each_department_with_its_doctors_their_average_rating_and_written_reviews" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests.The_owner_records_the_renewal_payment_and_the_super_admin_confirms_it" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="90ad8fbe-f23d-021d-3086-7bd69c523287">
+      <Execution id="38bfff49-49f4-4c32-8176-8b763bdb7669" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests" name="The_owner_records_the_renewal_payment_and_the_super_admin_confirms_it" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests.A_cancelled_center_whose_paid_period_is_over_cannot_be_reactivated" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="bdb24887-96e1-0d75-fd68-752e1f224d0b">
+      <Execution id="cea168cd-acd1-496f-bcca-77f53b1b9932" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests" name="A_cancelled_center_whose_paid_period_is_over_cannot_be_reactivated" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.SubscriptionExpiryFlowTests.A_renewal_that_was_paid_and_confirmed_early_keeps_the_center_running_when_the_old_period_ends" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="15b6fb61-8565-bdab-dcae-3040a774f817">
+      <Execution id="2cb8d7ea-601f-421c-877f-6b74ec4f1e59" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.SubscriptionExpiryFlowTests" name="A_renewal_that_was_paid_and_confirmed_early_keeps_the_center_running_when_the_old_period_ends" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests.The_staff_directory_is_for_the_admin_only" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="8fede32c-705e-88c0-3e3d-a09c8b175e93">
+      <Execution id="a732a1ff-42e2-4fee-b4b6-31b86618e7a2" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests" name="The_staff_directory_is_for_the_admin_only" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests.An_expired_subscription_can_be_renewed_by_the_owner" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="df6c4b4f-f8b4-1eca-2c92-a7c54d7c0248">
+      <Execution id="6f071977-3c58-4e71-bd7b-b2683ecb1f3e" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.SubscriptionLifecycleFlowTests" name="An_expired_subscription_can_be_renewed_by_the_owner" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests.The_doctor_card_refuses_an_impossible_period(query: &quot;year=2101&amp;month=1&quot;)" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="8d6ecb2c-914b-5be4-b649-915a63247736">
+      <Execution id="46a4b5dc-7ab9-4297-ad0e-364136b8d974" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.StaffDirectoryFlowTests" name="The_doctor_card_refuses_an_impossible_period" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Api.SubscriptionExpiryFlowTests.A_renewal_that_was_never_paid_does_not_keep_the_center_running" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="a91cd4e6-9e28-fcbb-d180-5c235edac0b7">
+      <Execution id="9229a69e-1a7f-4dbe-9eb9-44926aa411f5" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Api.SubscriptionExpiryFlowTests" name="A_renewal_that_was_never_paid_does_not_keep_the_center_running" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="df6c4b4f-f8b4-1eca-2c92-a7c54d7c0248" executionId="6f071977-3c58-4e71-bd7b-b2683ecb1f3e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b82ad64e-09cb-f689-b462-950c9aad5053" executionId="6b25d63d-f05b-4b6e-83e8-0cb879fa8ff1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ee5fe804-9fff-0d0c-9188-ec93046bd27a" executionId="03c3e739-bfc5-4c3d-981d-faca1590f749" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5d9b2847-7cd9-9fd1-c4f7-259d31b9ea0f" executionId="63fd7062-8adc-4427-b457-d518adcbc9bb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="efa5f1d8-c3b8-200b-aca6-dce24f0f0106" executionId="0f7993d7-88b2-4ac4-9471-ab5da361f9ac" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="adae9cf6-b405-d2d0-5a0d-2eb015e08a61" executionId="6aec3b7e-2a71-4d61-a72b-414d34c67f69" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="90ad8fbe-f23d-021d-3086-7bd69c523287" executionId="38bfff49-49f4-4c32-8176-8b763bdb7669" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="16077871-c1f3-478b-d5ad-8581d96be589" executionId="717d5acb-7155-45f7-9e23-1e3374e2bda9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8fede32c-705e-88c0-3e3d-a09c8b175e93" executionId="a732a1ff-42e2-4fee-b4b6-31b86618e7a2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="15b6fb61-8565-bdab-dcae-3040a774f817" executionId="2cb8d7ea-601f-421c-877f-6b74ec4f1e59" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f7491329-d2a6-20b9-bec7-8023f014701a" executionId="7cc4501e-d35d-41d1-a88e-09ccbdfd1613" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a57a22d1-0aaf-5600-476b-08c8e12a441d" executionId="b2d0b36c-bad5-4778-a427-3ed1d1b47a2f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1516480d-de56-e212-c691-ff249369d026" executionId="2ab00b4e-bfa5-437d-b18a-8dc43d0dc15f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a91cd4e6-9e28-fcbb-d180-5c235edac0b7" executionId="9229a69e-1a7f-4dbe-9eb9-44926aa411f5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2922a33e-dd1b-7f8c-93e5-b9d2d748adb0" executionId="a13528fb-8e6b-402b-96c6-b7278b4e2c3e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d2e6c8d0-5150-fdcc-8f80-c0d4c1e9fd76" executionId="b8236dc4-a290-4bce-8c53-727cc054a7e2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bdb24887-96e1-0d75-fd68-752e1f224d0b" executionId="cea168cd-acd1-496f-bcca-77f53b1b9932" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="534a5a7f-4724-0da5-472a-833f15898ea6" executionId="33b92a00-c667-4b8a-b218-bda9b125baf3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ae80e88c-6ebb-ec89-bf1c-2a9e3c19b2f9" executionId="c218e9b5-8534-41c2-93e1-3be8006127d9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="073c10c7-0a23-002e-8426-fd6b2afbab6d" executionId="1bbf82ad-6017-48c2-b914-584e11d27626" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2e60ebe6-4f17-210d-f1d9-c2eac43fcd25" executionId="ee3b7257-b2e1-4cff-9fe3-04ce3fbf22ba" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="94469c5d-af5d-f690-913d-8989965e2fb7" executionId="97d15eb6-074b-4b41-a0d8-5b3342bf597d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="74b5c1c3-4729-0df8-80b7-b06b28129adc" executionId="6479da1b-07ac-4109-aba0-405a2e10f982" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8d6ecb2c-914b-5be4-b649-915a63247736" executionId="46a4b5dc-7ab9-4297-ad0e-364136b8d974" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a7d16743-9a10-b2dd-36e6-df3d58f78e47" executionId="4688a6fd-1383-45bf-ac08-64441f9685ab" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="14522a7a-4df1-47bb-ff95-2e1f97a5a3b4" executionId="475b58ad-baea-49df-96e3-35d81980a339" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="475dd087-bd0a-3894-d97b-7cdf8ff05adb" executionId="e42d73ee-6d44-44cb-87a2-b4bf7d32e689" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="02c87d69-ac41-9f82-e328-e482581c8667" executionId="f4881305-2d57-4892-939f-4e187ef80273" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="72ca15db-fb72-60a5-303b-0c0124f548fb" executionId="7fce8d11-d3f2-4fa2-bd9f-f6780026bc92" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="29166025-ee96-298d-6e28-b288df70397d" executionId="7a9abdf9-f9db-41da-b454-b604ca514d19" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="30" executed="30" passed="30" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.32)&#xD;
+[xUnit.net 00:00:00.28]   Discovering: Sehatak.Tests&#xD;
+[xUnit.net 00:00:00.82]   Discovered:  Sehatak.Tests&#xD;
+[xUnit.net 00:00:00.84]   Starting:    Sehatak.Tests&#xD;
+[testcontainers.org 00:00:00.22] Connected to Docker:&#xD;
+  Host: npipe://./pipe/docker_engine&#xD;
+  Server Version: 29.9.3&#xD;
+  Kernel Version: 6.18.58.1-microsoft-standard-WSL2&#xD;
+  API Version: 1.56&#xD;
+  Operating System: Docker Desktop&#xD;
+  Total Memory: 3.83 GB&#xD;
+  Labels: &#xD;
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli&#xD;
+[testcontainers.org 00:00:00.71] Docker container 44fbfa937031 created&#xD;
+[testcontainers.org 00:00:00.79] Start Docker container 44fbfa937031&#xD;
+[testcontainers.org 00:00:01.71] Wait for Docker container 44fbfa937031 to complete readiness checks&#xD;
+[testcontainers.org 00:00:01.74] Docker container 44fbfa937031 ready&#xD;
+[testcontainers.org 00:00:02.00] Docker container dc1fa6bc334d created&#xD;
+[testcontainers.org 00:00:02.29] Start Docker container dc1fa6bc334d&#xD;
+[testcontainers.org 00:00:02.89] Wait for Docker container dc1fa6bc334d to complete readiness checks&#xD;
+[testcontainers.org 00:00:02.94] Execute "/bin/sh -c find /opt/mssql-tools*/bin/sqlcmd -type f -print -quit" at Docker container dc1fa6bc334d&#xD;
+[testcontainers.org 00:00:03.29] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container dc1fa6bc334d&#xD;
+[testcontainers.org 00:00:12.63] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container dc1fa6bc334d&#xD;
+[testcontainers.org 00:00:22.18] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container dc1fa6bc334d&#xD;
+[testcontainers.org 00:00:31.89] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container dc1fa6bc334d&#xD;
+[testcontainers.org 00:00:41.79] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container dc1fa6bc334d&#xD;
+[testcontainers.org 00:00:55.92] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container dc1fa6bc334d&#xD;
+[testcontainers.org 00:01:03.46] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container dc1fa6bc334d&#xD;
+[testcontainers.org 00:01:05.38] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container dc1fa6bc334d&#xD;
+[testcontainers.org 00:01:06.69] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container dc1fa6bc334d&#xD;
+[testcontainers.org 00:01:07.45] Docker container dc1fa6bc334d ready&#xD;
+[10:43:36 WRN] Failed to determine the https port for redirect.&#xD;
+[10:43:43 ERR] Unhandled exception occurred. Path: /GetSttaf/admin-get-doctor/2/1, Method: GET&#xD;
+Sehatak.Application.DTOs.Exceptions.BusinessException: Validation.InvalidYear&#xD;
+   at Sehatak.Infrastructure.Services.GetStaff.GetDoctorService.GetDoctorAsync(Int32 centerId, Int32 doctorId, Nullable`1 year, Nullable`1 month) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Infrastructure\Services\GetDoctorService\GetDoctorService.cs:line 44&#xD;
+   at Sehatak.API.Controllers.AdminController.GetStaffcontroller.GetSttafController.GetDoctor(Int32 centerId, Int32 doctorId, Nullable`1 year, Nullable`1 month) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Controllers\AdminController\GetStaffController\GetSttafController.cs:line 29&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeActionMethodAsync&gt;g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeNextActionFilterAsync&gt;g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeInnerFilterAsync&gt;g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeFilterPipelineAsync&gt;g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)&#xD;
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)&#xD;
+   at Sehatak.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Middleware\ExceptionMiddleware.cs:line 24&#xD;
+[10:43:45 ERR] Unhandled exception occurred. Path: /GetSttaf/admin-get-doctor/3/1, Method: GET&#xD;
+Sehatak.Application.DTOs.Exceptions.BusinessException: Validation.InvalidMonth&#xD;
+   at Sehatak.Infrastructure.Services.GetStaff.GetDoctorService.GetDoctorAsync(Int32 centerId, Int32 doctorId, Nullable`1 year, Nullable`1 month) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Infrastructure\Services\GetDoctorService\GetDoctorService.cs:line 46&#xD;
+   at Sehatak.API.Controllers.AdminController.GetStaffcontroller.GetSttafController.GetDoctor(Int32 centerId, Int32 doctorId, Nullable`1 year, Nullable`1 month) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Controllers\AdminController\GetStaffController\GetSttafController.cs:line 29&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeActionMethodAsync&gt;g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeNextActionFilterAsync&gt;g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeInnerFilterAsync&gt;g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeFilterPipelineAsync&gt;g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)&#xD;
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)&#xD;
+   at Sehatak.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Middleware\ExceptionMiddleware.cs:line 24&#xD;
+[10:43:48 ERR] Unhandled exception occurred. Path: /GetSttaf/admin-get-doctor/4/1, Method: GET&#xD;
+Sehatak.Application.DTOs.Exceptions.BusinessException: Validation.InvalidYear&#xD;
+   at Sehatak.Infrastructure.Services.GetStaff.GetDoctorService.GetDoctorAsync(Int32 centerId, Int32 doctorId, Nullable`1 year, Nullable`1 month) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Infrastructure\Services\GetDoctorService\GetDoctorService.cs:line 44&#xD;
+   at Sehatak.API.Controllers.AdminController.GetStaffcontroller.GetSttafController.GetDoctor(Int32 centerId, Int32 doctorId, Nullable`1 year, Nullable`1 month) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Controllers\AdminController\GetStaffController\GetSttafController.cs:line 29&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeActionMethodAsync&gt;g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeNextActionFilterAsync&gt;g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeInnerFilterAsync&gt;g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeFilterPipelineAsync&gt;g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)&#xD;
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)&#xD;
+   at Sehatak.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Middleware\ExceptionMiddleware.cs:line 24&#xD;
+[10:43:51 ERR] Unhandled exception occurred. Path: /GetSttaf/admin-get-doctor/5/1, Method: GET&#xD;
+Sehatak.Application.DTOs.Exceptions.BusinessException: Validation.InvalidMonth&#xD;
+   at Sehatak.Infrastructure.Services.GetStaff.GetDoctorService.GetDoctorAsync(Int32 centerId, Int32 doctorId, Nullable`1 year, Nullable`1 month) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Infrastructure\Services\GetDoctorService\GetDoctorService.cs:line 46&#xD;
+   at Sehatak.API.Controllers.AdminController.GetStaffcontroller.GetSttafController.GetDoctor(Int32 centerId, Int32 doctorId, Nullable`1 year, Nullable`1 month) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Controllers\AdminController\GetStaffController\GetSttafController.cs:line 29&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeActionMethodAsync&gt;g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeNextActionFilterAsync&gt;g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeInnerFilterAsync&gt;g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeFilterPipelineAsync&gt;g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)&#xD;
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)&#xD;
+   at Sehatak.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Middleware\ExceptionMiddleware.cs:line 24&#xD;
+[10:44:04 ERR] Unhandled exception occurred. Path: /GetSttaf/admin-get-doctor/9/99999999, Method: GET&#xD;
+Sehatak.Application.DTOs.Exceptions.BusinessException: Doctor.NotFound&#xD;
+   at Sehatak.Infrastructure.Services.GetStaff.GetDoctorService.GetDoctorAsync(Int32 centerId, Int32 doctorId, Nullable`1 year, Nullable`1 month) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Infrastructure\Services\GetDoctorService\GetDoctorService.cs:line 37&#xD;
+   at Sehatak.API.Controllers.AdminController.GetStaffcontroller.GetSttafController.GetDoctor(Int32 centerId, Int32 doctorId, Nullable`1 year, Nullable`1 month) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Controllers\AdminController\GetStaffController\GetSttafController.cs:line 29&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeActionMethodAsync&gt;g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeNextActionFilterAsync&gt;g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeInnerFilterAsync&gt;g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeFilterPipelineAsync&gt;g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)&#xD;
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)&#xD;
+   at Sehatak.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Middleware\ExceptionMiddleware.cs:line 24&#xD;
+[10:44:04 ERR] Unhandled exception occurred. Path: /GetSttaf/admin-get-doctor/9/2, Method: GET&#xD;
+Sehatak.Application.DTOs.Exceptions.BusinessException: Doctor.NotFound&#xD;
+   at Sehatak.Infrastructure.Services.GetStaff.GetDoctorService.GetDoctorAsync(Int32 centerId, Int32 doctorId, Nullable`1 year, Nullable`1 month) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Infrastructure\Services\GetDoctorService\GetDoctorService.cs:line 37&#xD;
+   at Sehatak.API.Controllers.AdminController.GetStaffcontroller.GetSttafController.GetDoctor(Int32 centerId, Int32 doctorId, Nullable`1 year, Nullable`1 month) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Controllers\AdminController\GetStaffController\GetSttafController.cs:line 29&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeActionMethodAsync&gt;g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeNextActionFilterAsync&gt;g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeInnerFilterAsync&gt;g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeFilterPipelineAsync&gt;g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)&#xD;
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)&#xD;
+   at Sehatak.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Middleware\ExceptionMiddleware.cs:line 24&#xD;
+[10:44:04 ERR] Unhandled exception occurred. Path: /GetSttaf/admin-get-doctor/9/1, Method: GET&#xD;
+Sehatak.Application.DTOs.Exceptions.BusinessException: Center.NotFound&#xD;
+   at Sehatak.Infrastructure.Services.GetStaff.GetDoctorService.GetDoctorAsync(Int32 centerId, Int32 doctorId, Nullable`1 year, Nullable`1 month) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Infrastructure\Services\GetDoctorService\GetDoctorService.cs:line 26&#xD;
+   at Sehatak.API.Controllers.AdminController.GetStaffcontroller.GetSttafController.GetDoctor(Int32 centerId, Int32 doctorId, Nullable`1 year, Nullable`1 month) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Controllers\AdminController\GetStaffController\GetSttafController.cs:line 29&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeActionMethodAsync&gt;g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeNextActionFilterAsync&gt;g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeInnerFilterAsync&gt;g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeFilterPipelineAsync&gt;g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)&#xD;
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)&#xD;
+   at Sehatak.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Middleware\ExceptionMiddleware.cs:line 24&#xD;
+[10:44:04 ERR] Unhandled exception occurred. Path: /GetSttaf/admin-get-doctors/9, Method: GET&#xD;
+Sehatak.Application.DTOs.Exceptions.BusinessException: Center.NotFound&#xD;
+   at Sehatak.Infrastructure.Services.GetStaff.GetDoctorService.GetDoctorsAsync(Int32 centerId, PagedRequest request) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Infrastructure\Services\GetDoctorService\GetDoctorService.cs:line 93&#xD;
+   at Sehatak.API.Controllers.AdminController.GetStaffcontroller.GetSttafController.GetDoctorsWithDepartments(Int32 centerId, PagedRequest request) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Controllers\AdminController\GetStaffController\GetSttafController.cs:line 21&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeActionMethodAsync&gt;g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeNextActionFilterAsync&gt;g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeInnerFilterAsync&gt;g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeFilterPipelineAsync&gt;g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)&#xD;
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)&#xD;
+   at Sehatak.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Middleware\ExceptionMiddleware.cs:line 24&#xD;
+[10:44:27 ERR] Unhandled exception occurred. Path: /Appointment/patient-book/15/1, Method: POST&#xD;
+Sehatak.Application.DTOs.Exceptions.BusinessException: Center.NotFound&#xD;
+   at Sehatak.Infrastructure.Services.AppointmentService.appointmentService.BookAppointmentAsync(Int32 centerId, Int32 doctorId, Int32 userId, BookAppointmentRequest request) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Infrastructure\Services\AppointmentService\appointmentService.cs:line 132&#xD;
+   at Sehatak.API.Controllers.PatientController.AppointmentController.Appointmentcontroller.BookAppointment(Int32 centerId, Int32 doctorId, BookAppointmentRequest request) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Controllers\PatientController\AppointmentController\appointmentController.cs:line 31&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeActionMethodAsync&gt;g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeNextActionFilterAsync&gt;g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeInnerFilterAsync&gt;g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeFilterPipelineAsync&gt;g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)&#xD;
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)&#xD;
+   at Sehatak.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Middleware\ExceptionMiddleware.cs:line 24&#xD;
+[10:44:46 ERR] Unhandled exception occurred. Path: /SubscriptionPayment/superAdmin-confirm-payment/10, Method: POST&#xD;
+Sehatak.Application.DTOs.Exceptions.BusinessException: Payment.AlreadyConfirmed&#xD;
+   at Sehatak.Infrastructure.Services.SuperAdminService.SubscriptionPaymentService.SubscriptionPaymentService.ConfirmPaymentAsync(Int32 paymentId, Int32 superAdminId) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Infrastructure\Services\SuperAdminService\SubscriptionPaymentService\SubscriptionPaymentService.cs:line 40&#xD;
+   at Sehatak.API.Controllers.SuperAdminAndAdmin.SubscriptionPayment.SubscriptionPaymentController.ConfirmPayment(Int32 paymentId) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Controllers\AdminController\SubscriptionPaymentController\SubscriptionPaymentController.cs:line 35&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeActionMethodAsync&gt;g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeNextActionFilterAsync&gt;g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeInnerFilterAsync&gt;g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeFilterPipelineAsync&gt;g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)&#xD;
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)&#xD;
+   at Sehatak.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Middleware\ExceptionMiddleware.cs:line 24&#xD;
+[10:44:52 ERR] Unhandled exception occurred. Path: /RenewSubscription/renew-expird-subscription/23, Method: POST&#xD;
+Sehatak.Application.DTOs.Exceptions.BusinessException: Subscription.Renewed&#xD;
+   at Sehatak.Infrastructure.Services.SuperAdminService.Plans.RenewSubscriptionService.RenewExpiredSubscriptionAsync(Int32 centerId, RenewSubscriptionRequest request) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Infrastructure\Services\SuperAdminService\Plans\RenewSubscriptionService.cs:line 128&#xD;
+   at Sehatak.API.Controllers.SuperAdminAndAdmin.SupscriptionPlans.RenewSubscriptionController.RenewExpiredSubscription(Int32 centerId, RenewSubscriptionRequest request) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Controllers\AdminController\SupscriptionPlans\RenewSubscriptionController.cs:line 30&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeActionMethodAsync&gt;g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeNextActionFilterAsync&gt;g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeInnerFilterAsync&gt;g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeFilterPipelineAsync&gt;g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)&#xD;
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)&#xD;
+   at Sehatak.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Middleware\ExceptionMiddleware.cs:line 24&#xD;
+[10:44:58 ERR] Unhandled exception occurred. Path: /Appointment/patient-book/25/1, Method: POST&#xD;
+Sehatak.Application.DTOs.Exceptions.BusinessException: Center.NotFound&#xD;
+   at Sehatak.Infrastructure.Services.AppointmentService.appointmentService.BookAppointmentAsync(Int32 centerId, Int32 doctorId, Int32 userId, BookAppointmentRequest request) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Infrastructure\Services\AppointmentService\appointmentService.cs:line 132&#xD;
+   at Sehatak.API.Controllers.PatientController.AppointmentController.Appointmentcontroller.BookAppointment(Int32 centerId, Int32 doctorId, BookAppointmentRequest request) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Controllers\PatientController\AppointmentController\appointmentController.cs:line 31&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeActionMethodAsync&gt;g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeNextActionFilterAsync&gt;g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeInnerFilterAsync&gt;g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeFilterPipelineAsync&gt;g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)&#xD;
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)&#xD;
+   at Sehatak.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Middleware\ExceptionMiddleware.cs:line 24&#xD;
+[10:45:04 ERR] Unhandled exception occurred. Path: /Center/superAdmin-active-center/27, Method: PATCH&#xD;
+Sehatak.Application.DTOs.Exceptions.BusinessException: Center.SubscriptionExpired&#xD;
+   at Sehatak.Infrastructure.Services.SuperAdminService.CenterService.centerService.ActiveCenter(Int32 centerId) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Infrastructure\Services\SuperAdminService\CenterService\centerService.cs:line 304&#xD;
+   at Sehatak.API.Controllers.SuperAdminController.Centers.CenterController.ActiveCenter(Int32 centerId) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Controllers\SuperAdminController\CentersController\CenterController.cs:line 65&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeActionMethodAsync&gt;g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeNextActionFilterAsync&gt;g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeInnerFilterAsync&gt;g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeFilterPipelineAsync&gt;g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)&#xD;
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)&#xD;
+   at Sehatak.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Middleware\ExceptionMiddleware.cs:line 24&#xD;
+[10:45:10 ERR] Unhandled exception occurred. Path: /RenewSubscription/renew-active-subscription/29, Method: POST&#xD;
+Sehatak.Application.DTOs.Exceptions.BusinessException: Subscription.Renewed&#xD;
+   at Sehatak.Infrastructure.Services.SuperAdminService.Plans.RenewSubscriptionService.RenewActiveSubscriptionAsync(Int32 centerId, RenewSubscriptionRequest request) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Infrastructure\Services\SuperAdminService\Plans\RenewSubscriptionService.cs:line 71&#xD;
+   at Sehatak.API.Controllers.SuperAdminAndAdmin.SupscriptionPlans.RenewSubscriptionController.RenewActiveSubscription(Int32 centerId, RenewSubscriptionRequest request) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Controllers\AdminController\SupscriptionPlans\RenewSubscriptionController.cs:line 22&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeActionMethodAsync&gt;g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeNextActionFilterAsync&gt;g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeInnerFilterAsync&gt;g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeFilterPipelineAsync&gt;g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)&#xD;
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)&#xD;
+   at Sehatak.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Middleware\ExceptionMiddleware.cs:line 24&#xD;
+[10:45:26 ERR] Unhandled exception occurred. Path: /RenewSubscription/renew-expird-subscription/33, Method: POST&#xD;
+Sehatak.Application.DTOs.Exceptions.BusinessException: Subscription.PlanNotFound&#xD;
+   at Sehatak.Infrastructure.Services.SuperAdminService.Plans.RenewSubscriptionService.RenewExpiredSubscriptionAsync(Int32 centerId, RenewSubscriptionRequest request) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Infrastructure\Services\SuperAdminService\Plans\RenewSubscriptionService.cs:line 119&#xD;
+   at Sehatak.API.Controllers.SuperAdminAndAdmin.SupscriptionPlans.RenewSubscriptionController.RenewExpiredSubscription(Int32 centerId, RenewSubscriptionRequest request) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Controllers\AdminController\SupscriptionPlans\RenewSubscriptionController.cs:line 30&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeActionMethodAsync&gt;g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeNextActionFilterAsync&gt;g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeInnerFilterAsync&gt;g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeFilterPipelineAsync&gt;g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)&#xD;
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)&#xD;
+   at Sehatak.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Middleware\ExceptionMiddleware.cs:line 24&#xD;
+[10:45:32 ERR] Unhandled exception occurred. Path: /Appointment/patient-book/35/1, Method: POST&#xD;
+Sehatak.Application.DTOs.Exceptions.BusinessException: Center.NotFound&#xD;
+   at Sehatak.Infrastructure.Services.AppointmentService.appointmentService.BookAppointmentAsync(Int32 centerId, Int32 doctorId, Int32 userId, BookAppointmentRequest request) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Infrastructure\Services\AppointmentService\appointmentService.cs:line 132&#xD;
+   at Sehatak.API.Controllers.PatientController.AppointmentController.Appointmentcontroller.BookAppointment(Int32 centerId, Int32 doctorId, BookAppointmentRequest request) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Controllers\PatientController\AppointmentController\appointmentController.cs:line 31&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeActionMethodAsync&gt;g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeNextActionFilterAsync&gt;g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeInnerFilterAsync&gt;g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeFilterPipelineAsync&gt;g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)&#xD;
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)&#xD;
+   at Sehatak.API.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.API\Middleware\ExceptionMiddleware.cs:line 24&#xD;
+[testcontainers.org 00:04:10.07] Delete Docker container dc1fa6bc334d&#xD;
+[xUnit.net 00:04:12.07]   Finished:    Sehatak.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

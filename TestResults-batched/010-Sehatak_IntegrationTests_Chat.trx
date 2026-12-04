@@ -1,0 +1,232 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="7505f3cd-0462-4ccf-8dd7-d8210db704e3" name="hebah@DESKTOP-VIL058L 2026-12-04 11:07:35" runUser="DESKTOP-VIL058L\hebah" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-04T11:07:35.3955379+02:00" queuing="2026-12-04T11:07:35.3955380+02:00" start="2026-12-04T11:07:33.1428007+02:00" finish="2026-12-04T11:09:52.9045413+02:00" />
+  <TestSettings name="default" id="4a1b7e4c-4e9f-4657-8a84-efffc58d0c0c">
+    <Deployment runDeploymentRoot="hebah_DESKTOP-VIL058L_2026-12-04_11_07_35" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="3875a63c-ac98-4dae-a314-09972d59c2ab" testId="b7d70777-dedc-8245-d52e-8e9e9e9d677c" testName="Sehatak.IntegrationTests.Chat.OnlineUserTrackerTests.A_disconnect_without_a_connection_changes_nothing" computerName="DESKTOP-VIL058L" duration="00:00:00.0001654" startTime="2026-12-04T11:07:34.9053932+02:00" endTime="2026-12-04T11:07:34.9053933+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3875a63c-ac98-4dae-a314-09972d59c2ab" />
+    <UnitTestResult executionId="f4081348-0b24-4b46-8588-811b91fe3150" testId="3c697a42-713b-0463-5954-7cd2c63b237b" testName="Sehatak.IntegrationTests.Chat.ChatHubTests.Nobody_but_the_sender_can_delete_a_message" computerName="DESKTOP-VIL058L" duration="00:00:00.0402403" startTime="2026-12-04T11:09:35.7001288+02:00" endTime="2026-12-04T11:09:35.7001290+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f4081348-0b24-4b46-8588-811b91fe3150" />
+    <UnitTestResult executionId="c3b03fc1-a2cd-4b56-b376-a8e6dcc08c9d" testId="9998162d-b7eb-89c6-d2e5-9a97ef95f5e8" testName="Sehatak.IntegrationTests.Chat.ChatHubTests.Messages_are_addressed_to_center_and_user_never_to_the_bare_id" computerName="DESKTOP-VIL058L" duration="00:00:00.0335227" startTime="2026-12-04T11:09:28.4119354+02:00" endTime="2026-12-04T11:09:28.4119358+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c3b03fc1-a2cd-4b56-b376-a8e6dcc08c9d" />
+    <UnitTestResult executionId="380d9da7-d5ee-4217-a2d2-a162bf391e83" testId="fc3e4913-4ec7-eb95-cd3a-a90ca2713595" testName="Sehatak.IntegrationTests.Chat.ChatHubTests.The_sender_deletes_his_message_and_both_people_are_told" computerName="DESKTOP-VIL058L" duration="00:00:00.1054286" startTime="2026-12-04T11:09:18.5021215+02:00" endTime="2026-12-04T11:09:18.5021217+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="380d9da7-d5ee-4217-a2d2-a162bf391e83" />
+    <UnitTestResult executionId="1924c5b3-8626-4beb-91d1-b64af1fe8dfd" testId="7ff5aec5-84d7-b812-3bd0-41fcdb6ed881" testName="Sehatak.IntegrationTests.Chat.ChatHubTests.Presence_is_only_announced_inside_the_users_own_center" computerName="DESKTOP-VIL058L" duration="00:00:00.0107609" startTime="2026-12-04T11:09:33.2787518+02:00" endTime="2026-12-04T11:09:33.2787523+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1924c5b3-8626-4beb-91d1-b64af1fe8dfd" />
+    <UnitTestResult executionId="a2f419c3-c136-4989-bb3c-7c25f520dc65" testId="5b68c6ca-60f4-25c2-0111-4e4b1c5dc2ef" testName="Sehatak.IntegrationTests.Chat.ChatHubTests.An_empty_message_is_refused(text: null)" computerName="DESKTOP-VIL058L" duration="00:00:00.1124880" startTime="2026-12-04T11:09:11.0455678+02:00" endTime="2026-12-04T11:09:11.0455680+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a2f419c3-c136-4989-bb3c-7c25f520dc65" />
+    <UnitTestResult executionId="0621c728-b328-4fb8-b82d-6d6c042d9dff" testId="2e51892b-2304-d806-46e1-e9cc935038a2" testName="Sehatak.IntegrationTests.Chat.ChatHistoryServiceTests.An_empty_search_lists_at_most_20_people" computerName="DESKTOP-VIL058L" duration="00:00:00.3755402" startTime="2026-12-04T11:09:05.3583647+02:00" endTime="2026-12-04T11:09:05.3583652+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0621c728-b328-4fb8-b82d-6d6c042d9dff" />
+    <UnitTestResult executionId="a2163a34-8575-4340-ad7d-6f12bcb736c4" testId="500b5fc5-6ff7-d1af-bd2c-87c34081b8dc" testName="Sehatak.IntegrationTests.Chat.ChatHubTests.Deleting_an_unknown_message_fails" computerName="DESKTOP-VIL058L" duration="00:00:00.0056693" startTime="2026-12-04T11:09:25.7547080+02:00" endTime="2026-12-04T11:09:25.7547082+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a2163a34-8575-4340-ad7d-6f12bcb736c4" />
+    <UnitTestResult executionId="f794c630-e6fd-44b9-9b9a-3a654b6bd0dd" testId="20bfe703-4dfd-dbd9-b768-934c6b8e4350" testName="Sehatak.IntegrationTests.Chat.ChatHubTests.Sending_stores_the_message_and_tells_both_people" computerName="DESKTOP-VIL058L" duration="00:00:00.0451493" startTime="2026-12-04T11:09:47.8676516+02:00" endTime="2026-12-04T11:09:47.8676518+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f794c630-e6fd-44b9-9b9a-3a654b6bd0dd" />
+    <UnitTestResult executionId="e2fc3e25-88ea-4444-b190-c548628f5af7" testId="8e528d51-8578-1649-b800-92e2123b5073" testName="Sehatak.IntegrationTests.Chat.ChatHubTests.Typing_signals_reach_only_the_other_person" computerName="DESKTOP-VIL058L" duration="00:00:00.0048332" startTime="2026-12-04T11:09:20.9588569+02:00" endTime="2026-12-04T11:09:20.9588570+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e2fc3e25-88ea-4444-b190-c548628f5af7" />
+    <UnitTestResult executionId="9b1c4d6a-3883-4503-b8c7-90d74097e33f" testId="4a3beaec-7c2d-2a33-9c08-5ffcbf639616" testName="Sehatak.IntegrationTests.Chat.ChatHubTests.An_empty_message_is_refused(text: &quot;&quot;)" computerName="DESKTOP-VIL058L" duration="00:00:00.0050711" startTime="2026-12-04T11:09:15.8226601+02:00" endTime="2026-12-04T11:09:15.8226603+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9b1c4d6a-3883-4503-b8c7-90d74097e33f" />
+    <UnitTestResult executionId="003170d4-bf01-48cf-a565-0f2da44600d7" testId="e7d906dd-0ffe-4b54-8a21-58b8b07036ad" testName="Sehatak.IntegrationTests.Chat.ChatHistoryServiceTests.Inbox_has_one_row_per_person_newest_first_with_unread_counts" computerName="DESKTOP-VIL058L" duration="00:00:00.9909063" startTime="2026-12-04T11:08:51.3593674+02:00" endTime="2026-12-04T11:08:51.3593678+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="003170d4-bf01-48cf-a565-0f2da44600d7" />
+    <UnitTestResult executionId="3ca91901-8a20-4436-b168-321c660a6e29" testId="f5b5e20a-e2f9-7dc2-434c-b3604a3e6c4f" testName="Sehatak.IntegrationTests.Chat.ChatHubTests.Online_and_offline_are_announced_only_for_the_first_and_last_connection" computerName="DESKTOP-VIL058L" duration="00:00:00.0073726" startTime="2026-12-04T11:09:30.9340582+02:00" endTime="2026-12-04T11:09:30.9340586+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3ca91901-8a20-4436-b168-321c660a6e29" />
+    <UnitTestResult executionId="6e9d58ff-8c1c-438e-93b0-2013ff247e5a" testId="1e112b74-3f83-e205-58b0-16f3d02d482e" testName="Sehatak.IntegrationTests.Chat.ChatHubTests.A_token_without_a_center_cannot_send" computerName="DESKTOP-VIL058L" duration="00:00:00.0065871" startTime="2026-12-04T11:09:45.5214892+02:00" endTime="2026-12-04T11:09:45.5214894+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6e9d58ff-8c1c-438e-93b0-2013ff247e5a" />
+    <UnitTestResult executionId="0d98c29f-8555-490d-8bb3-6ba77894b4bc" testId="e08ba8cc-93a5-8f98-614f-fc27d39d37ac" testName="Sehatak.IntegrationTests.Chat.ChatHubTests.Marking_an_unknown_message_fails" computerName="DESKTOP-VIL058L" duration="00:00:00.0104764" startTime="2026-12-04T11:09:38.0623387+02:00" endTime="2026-12-04T11:09:38.0623388+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0d98c29f-8555-490d-8bb3-6ba77894b4bc" />
+    <UnitTestResult executionId="ba39c7b0-6338-4776-ac9e-6b8cd72d3b1d" testId="eba971b6-9fc8-2d8d-ce51-71ef598c90d0" testName="Sehatak.IntegrationTests.Chat.ChatHistoryServiceTests.A_deleted_message_shows_a_placeholder_never_its_text" computerName="DESKTOP-VIL058L" duration="00:00:00.0660427" startTime="2026-12-04T11:08:54.1967600+02:00" endTime="2026-12-04T11:08:54.1967602+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ba39c7b0-6338-4776-ac9e-6b8cd72d3b1d" />
+    <UnitTestResult executionId="f41652f2-cfe0-4c9d-81cc-67af179d12e9" testId="39e52d70-7576-e3a3-885c-0b00f80bcdd6" testName="Sehatak.IntegrationTests.Chat.ChatHubTests.Only_the_receiver_can_mark_a_message_as_read" computerName="DESKTOP-VIL058L" duration="00:00:00.0463275" startTime="2026-12-04T11:09:43.0127816+02:00" endTime="2026-12-04T11:09:43.0127818+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f41652f2-cfe0-4c9d-81cc-67af179d12e9" />
+    <UnitTestResult executionId="31b8c9b9-c86c-473e-9e75-47eb318cb999" testId="4ffc5f5c-fde6-bb4a-b514-a0bd0e0260f4" testName="Sehatak.IntegrationTests.Chat.ChatHistoryServiceTests.Search_finds_active_people_by_name_or_email_and_never_the_searcher" computerName="DESKTOP-VIL058L" duration="00:00:00.1324735" startTime="2026-12-04T11:09:08.4872619+02:00" endTime="2026-12-04T11:09:08.4872621+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="31b8c9b9-c86c-473e-9e75-47eb318cb999" />
+    <UnitTestResult executionId="bad1f1fd-5fb5-49d2-8e0f-d33674838af3" testId="646bd8dc-73ac-a705-8bf0-8c62d60dbd76" testName="Sehatak.IntegrationTests.Chat.ChatHubTests.The_receiver_must_be_a_different_active_user_of_this_center" computerName="DESKTOP-VIL058L" duration="00:00:00.0318314" startTime="2026-12-04T11:09:40.6996945+02:00" endTime="2026-12-04T11:09:40.6996947+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bad1f1fd-5fb5-49d2-8e0f-d33674838af3" />
+    <UnitTestResult executionId="b40cc520-c1c2-4654-803f-b523973a7bdc" testId="3a7da82d-4e9c-8532-034b-38e22ef13263" testName="Sehatak.IntegrationTests.Chat.ChatHistoryServiceTests.A_conversation_has_both_directions_in_time_order_and_nobody_elses_messages" computerName="DESKTOP-VIL058L" duration="00:00:00.1144428" startTime="2026-12-04T11:08:59.8538971+02:00" endTime="2026-12-04T11:08:59.8538974+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b40cc520-c1c2-4654-803f-b523973a7bdc" />
+    <UnitTestResult executionId="66e08a7b-9cfe-4350-b3d1-96744ef0f2e7" testId="0be3f0fa-251e-99f0-3cbe-d0d718c99727" testName="Sehatak.IntegrationTests.Chat.OnlineUserTrackerTests.Many_devices_closing_at_once_end_with_the_user_offline_exactly_once" computerName="DESKTOP-VIL058L" duration="00:00:00.0032559" startTime="2026-12-04T11:07:34.9045480+02:00" endTime="2026-12-04T11:07:34.9045484+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="66e08a7b-9cfe-4350-b3d1-96744ef0f2e7" />
+    <UnitTestResult executionId="2b0776ae-efe1-4335-9647-2fb8f7f1351d" testId="fb74d289-9465-f8c0-6048-a1ec617379d8" testName="Sehatak.IntegrationTests.Chat.OnlineUserTrackerTests.Users_are_counted_separately" computerName="DESKTOP-VIL058L" duration="00:00:00.0001432" startTime="2026-12-04T11:07:34.9030178+02:00" endTime="2026-12-04T11:07:34.9030179+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2b0776ae-efe1-4335-9647-2fb8f7f1351d" />
+    <UnitTestResult executionId="dba1abbe-2dfc-4839-b9dc-b061f4005103" testId="0fde7052-22d0-77b0-a147-213f46497361" testName="Sehatak.IntegrationTests.Chat.ChatHubTests.The_receiver_marks_a_message_as_read_and_the_sender_is_told" computerName="DESKTOP-VIL058L" duration="00:00:00.0720749" startTime="2026-12-04T11:09:50.7258850+02:00" endTime="2026-12-04T11:09:50.7258851+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dba1abbe-2dfc-4839-b9dc-b061f4005103" />
+    <UnitTestResult executionId="31d2fb4f-0acd-4268-8a43-f3d08470edba" testId="8a174f1d-f7fb-f07b-a526-be49789e891c" testName="Sehatak.IntegrationTests.Chat.ChatHistoryServiceTests.Inbox_of_someone_with_no_messages_is_empty" computerName="DESKTOP-VIL058L" duration="00:00:00.0259838" startTime="2026-12-04T11:09:02.3500152+02:00" endTime="2026-12-04T11:09:02.3500154+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="31d2fb4f-0acd-4268-8a43-f3d08470edba" />
+    <UnitTestResult executionId="0c9fac89-7c29-464e-89d3-5bbe9e1390f7" testId="b9db1d06-0120-f2fb-1503-66b99b466199" testName="Sehatak.IntegrationTests.Chat.ChatHistoryServiceTests.A_searcher_who_does_not_exist_gets_nothing" computerName="DESKTOP-VIL058L" duration="00:00:00.0370866" startTime="2026-12-04T11:08:56.9691152+02:00" endTime="2026-12-04T11:08:56.9691154+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0c9fac89-7c29-464e-89d3-5bbe9e1390f7" />
+    <UnitTestResult executionId="3ff932f3-9a7f-4e2b-b38f-809e75682280" testId="35966690-cc91-5570-ff52-a9b25121b169" testName="Sehatak.IntegrationTests.Chat.OnlineUserTrackerTests.Many_devices_opening_at_once_come_online_exactly_once" computerName="DESKTOP-VIL058L" duration="00:00:00.0218886" startTime="2026-12-04T11:07:34.8993456+02:00" endTime="2026-12-04T11:07:34.8993698+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3ff932f3-9a7f-4e2b-b38f-809e75682280" />
+    <UnitTestResult executionId="bacd124f-5f84-4fcd-baad-86fd4bdecb92" testId="cffe935a-2cc3-38d6-7103-181dbb6048a9" testName="Sehatak.IntegrationTests.Chat.ChatHubTests.An_empty_message_is_refused(text: &quot;   &quot;)" computerName="DESKTOP-VIL058L" duration="00:00:00.0058459" startTime="2026-12-04T11:09:13.4487405+02:00" endTime="2026-12-04T11:09:13.4487406+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bacd124f-5f84-4fcd-baad-86fd4bdecb92" />
+    <UnitTestResult executionId="648f17cf-3223-4235-9c0a-1637b0fa9f64" testId="b542866a-340e-f2e8-cee1-421109495939" testName="Sehatak.IntegrationTests.Chat.OnlineUserTrackerTests.First_connection_means_online_and_last_disconnect_means_offline" computerName="DESKTOP-VIL058L" duration="00:00:00.0035177" startTime="2026-12-04T11:07:34.9026621+02:00" endTime="2026-12-04T11:07:34.9026622+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="648f17cf-3223-4235-9c0a-1637b0fa9f64" />
+    <UnitTestResult executionId="7e5c7d39-9927-4db2-b0b0-5e936b1d20d1" testId="558ea72f-ada0-f521-510a-51139dce31ab" testName="Sehatak.IntegrationTests.Chat.ChatHubTests.A_huge_message_is_refused" computerName="DESKTOP-VIL058L" duration="00:00:00.0911451" startTime="2026-12-04T11:09:23.3890352+02:00" endTime="2026-12-04T11:09:23.3890355+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7e5c7d39-9927-4db2-b0b0-5e936b1d20d1" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHubTests.The_receiver_marks_a_message_as_read_and_the_sender_is_told" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="0fde7052-22d0-77b0-a147-213f46497361">
+      <Execution id="dba1abbe-2dfc-4839-b9dc-b061f4005103" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHubTests" name="The_receiver_marks_a_message_as_read_and_the_sender_is_told" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHubTests.An_empty_message_is_refused(text: null)" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="5b68c6ca-60f4-25c2-0111-4e4b1c5dc2ef">
+      <Execution id="a2f419c3-c136-4989-bb3c-7c25f520dc65" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHubTests" name="An_empty_message_is_refused" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHubTests.Marking_an_unknown_message_fails" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="e08ba8cc-93a5-8f98-614f-fc27d39d37ac">
+      <Execution id="0d98c29f-8555-490d-8bb3-6ba77894b4bc" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHubTests" name="Marking_an_unknown_message_fails" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHistoryServiceTests.Search_finds_active_people_by_name_or_email_and_never_the_searcher" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="4ffc5f5c-fde6-bb4a-b514-a0bd0e0260f4">
+      <Execution id="31b8c9b9-c86c-473e-9e75-47eb318cb999" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHistoryServiceTests" name="Search_finds_active_people_by_name_or_email_and_never_the_searcher" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHubTests.A_token_without_a_center_cannot_send" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="1e112b74-3f83-e205-58b0-16f3d02d482e">
+      <Execution id="6e9d58ff-8c1c-438e-93b0-2013ff247e5a" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHubTests" name="A_token_without_a_center_cannot_send" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHistoryServiceTests.An_empty_search_lists_at_most_20_people" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="2e51892b-2304-d806-46e1-e9cc935038a2">
+      <Execution id="0621c728-b328-4fb8-b82d-6d6c042d9dff" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHistoryServiceTests" name="An_empty_search_lists_at_most_20_people" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHubTests.Deleting_an_unknown_message_fails" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="500b5fc5-6ff7-d1af-bd2c-87c34081b8dc">
+      <Execution id="a2163a34-8575-4340-ad7d-6f12bcb736c4" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHubTests" name="Deleting_an_unknown_message_fails" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHistoryServiceTests.A_conversation_has_both_directions_in_time_order_and_nobody_elses_messages" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="3a7da82d-4e9c-8532-034b-38e22ef13263">
+      <Execution id="b40cc520-c1c2-4654-803f-b523973a7bdc" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHistoryServiceTests" name="A_conversation_has_both_directions_in_time_order_and_nobody_elses_messages" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHubTests.Only_the_receiver_can_mark_a_message_as_read" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="39e52d70-7576-e3a3-885c-0b00f80bcdd6">
+      <Execution id="f41652f2-cfe0-4c9d-81cc-67af179d12e9" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHubTests" name="Only_the_receiver_can_mark_a_message_as_read" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.OnlineUserTrackerTests.First_connection_means_online_and_last_disconnect_means_offline" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="b542866a-340e-f2e8-cee1-421109495939">
+      <Execution id="648f17cf-3223-4235-9c0a-1637b0fa9f64" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.OnlineUserTrackerTests" name="First_connection_means_online_and_last_disconnect_means_offline" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHistoryServiceTests.A_deleted_message_shows_a_placeholder_never_its_text" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="eba971b6-9fc8-2d8d-ce51-71ef598c90d0">
+      <Execution id="ba39c7b0-6338-4776-ac9e-6b8cd72d3b1d" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHistoryServiceTests" name="A_deleted_message_shows_a_placeholder_never_its_text" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.OnlineUserTrackerTests.Users_are_counted_separately" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="fb74d289-9465-f8c0-6048-a1ec617379d8">
+      <Execution id="2b0776ae-efe1-4335-9647-2fb8f7f1351d" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.OnlineUserTrackerTests" name="Users_are_counted_separately" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHistoryServiceTests.Inbox_of_someone_with_no_messages_is_empty" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="8a174f1d-f7fb-f07b-a526-be49789e891c">
+      <Execution id="31d2fb4f-0acd-4268-8a43-f3d08470edba" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHistoryServiceTests" name="Inbox_of_someone_with_no_messages_is_empty" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHubTests.Sending_stores_the_message_and_tells_both_people" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="20bfe703-4dfd-dbd9-b768-934c6b8e4350">
+      <Execution id="f794c630-e6fd-44b9-9b9a-3a654b6bd0dd" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHubTests" name="Sending_stores_the_message_and_tells_both_people" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHubTests.The_receiver_must_be_a_different_active_user_of_this_center" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="646bd8dc-73ac-a705-8bf0-8c62d60dbd76">
+      <Execution id="bad1f1fd-5fb5-49d2-8e0f-d33674838af3" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHubTests" name="The_receiver_must_be_a_different_active_user_of_this_center" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHubTests.Presence_is_only_announced_inside_the_users_own_center" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="7ff5aec5-84d7-b812-3bd0-41fcdb6ed881">
+      <Execution id="1924c5b3-8626-4beb-91d1-b64af1fe8dfd" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHubTests" name="Presence_is_only_announced_inside_the_users_own_center" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.OnlineUserTrackerTests.Many_devices_opening_at_once_come_online_exactly_once" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="35966690-cc91-5570-ff52-a9b25121b169">
+      <Execution id="3ff932f3-9a7f-4e2b-b38f-809e75682280" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.OnlineUserTrackerTests" name="Many_devices_opening_at_once_come_online_exactly_once" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.OnlineUserTrackerTests.A_disconnect_without_a_connection_changes_nothing" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="b7d70777-dedc-8245-d52e-8e9e9e9d677c">
+      <Execution id="3875a63c-ac98-4dae-a314-09972d59c2ab" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.OnlineUserTrackerTests" name="A_disconnect_without_a_connection_changes_nothing" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHubTests.Online_and_offline_are_announced_only_for_the_first_and_last_connection" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="f5b5e20a-e2f9-7dc2-434c-b3604a3e6c4f">
+      <Execution id="3ca91901-8a20-4436-b168-321c660a6e29" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHubTests" name="Online_and_offline_are_announced_only_for_the_first_and_last_connection" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHubTests.Typing_signals_reach_only_the_other_person" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="8e528d51-8578-1649-b800-92e2123b5073">
+      <Execution id="e2fc3e25-88ea-4444-b190-c548628f5af7" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHubTests" name="Typing_signals_reach_only_the_other_person" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHubTests.The_sender_deletes_his_message_and_both_people_are_told" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="fc3e4913-4ec7-eb95-cd3a-a90ca2713595">
+      <Execution id="380d9da7-d5ee-4217-a2d2-a162bf391e83" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHubTests" name="The_sender_deletes_his_message_and_both_people_are_told" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHubTests.An_empty_message_is_refused(text: &quot;   &quot;)" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="cffe935a-2cc3-38d6-7103-181dbb6048a9">
+      <Execution id="bacd124f-5f84-4fcd-baad-86fd4bdecb92" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHubTests" name="An_empty_message_is_refused" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHistoryServiceTests.A_searcher_who_does_not_exist_gets_nothing" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="b9db1d06-0120-f2fb-1503-66b99b466199">
+      <Execution id="0c9fac89-7c29-464e-89d3-5bbe9e1390f7" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHistoryServiceTests" name="A_searcher_who_does_not_exist_gets_nothing" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHubTests.Messages_are_addressed_to_center_and_user_never_to_the_bare_id" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="9998162d-b7eb-89c6-d2e5-9a97ef95f5e8">
+      <Execution id="c3b03fc1-a2cd-4b56-b376-a8e6dcc08c9d" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHubTests" name="Messages_are_addressed_to_center_and_user_never_to_the_bare_id" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHistoryServiceTests.Inbox_has_one_row_per_person_newest_first_with_unread_counts" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="e7d906dd-0ffe-4b54-8a21-58b8b07036ad">
+      <Execution id="003170d4-bf01-48cf-a565-0f2da44600d7" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHistoryServiceTests" name="Inbox_has_one_row_per_person_newest_first_with_unread_counts" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHubTests.An_empty_message_is_refused(text: &quot;&quot;)" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="4a3beaec-7c2d-2a33-9c08-5ffcbf639616">
+      <Execution id="9b1c4d6a-3883-4503-b8c7-90d74097e33f" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHubTests" name="An_empty_message_is_refused" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHubTests.A_huge_message_is_refused" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="558ea72f-ada0-f521-510a-51139dce31ab">
+      <Execution id="7e5c7d39-9927-4db2-b0b0-5e936b1d20d1" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHubTests" name="A_huge_message_is_refused" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.ChatHubTests.Nobody_but_the_sender_can_delete_a_message" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="3c697a42-713b-0463-5954-7cd2c63b237b">
+      <Execution id="f4081348-0b24-4b46-8588-811b91fe3150" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.ChatHubTests" name="Nobody_but_the_sender_can_delete_a_message" />
+    </UnitTest>
+    <UnitTest name="Sehatak.IntegrationTests.Chat.OnlineUserTrackerTests.Many_devices_closing_at_once_end_with_the_user_offline_exactly_once" storage="c:\users\hebah\source\repos\sehatak_tenantclinic\sehatak.tests\bin\debug\net8.0\sehatak.tests.dll" id="0be3f0fa-251e-99f0-3cbe-d0d718c99727">
+      <Execution id="66e08a7b-9cfe-4350-b3d1-96744ef0f2e7" />
+      <TestMethod codeBase="C:\Users\hebah\source\repos\Sehatak_TenantClinic\Sehatak.Tests\bin\Debug\net8.0\Sehatak.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Sehatak.IntegrationTests.Chat.OnlineUserTrackerTests" name="Many_devices_closing_at_once_end_with_the_user_offline_exactly_once" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="b7d70777-dedc-8245-d52e-8e9e9e9d677c" executionId="3875a63c-ac98-4dae-a314-09972d59c2ab" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3c697a42-713b-0463-5954-7cd2c63b237b" executionId="f4081348-0b24-4b46-8588-811b91fe3150" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9998162d-b7eb-89c6-d2e5-9a97ef95f5e8" executionId="c3b03fc1-a2cd-4b56-b376-a8e6dcc08c9d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fc3e4913-4ec7-eb95-cd3a-a90ca2713595" executionId="380d9da7-d5ee-4217-a2d2-a162bf391e83" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7ff5aec5-84d7-b812-3bd0-41fcdb6ed881" executionId="1924c5b3-8626-4beb-91d1-b64af1fe8dfd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5b68c6ca-60f4-25c2-0111-4e4b1c5dc2ef" executionId="a2f419c3-c136-4989-bb3c-7c25f520dc65" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2e51892b-2304-d806-46e1-e9cc935038a2" executionId="0621c728-b328-4fb8-b82d-6d6c042d9dff" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="500b5fc5-6ff7-d1af-bd2c-87c34081b8dc" executionId="a2163a34-8575-4340-ad7d-6f12bcb736c4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="20bfe703-4dfd-dbd9-b768-934c6b8e4350" executionId="f794c630-e6fd-44b9-9b9a-3a654b6bd0dd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8e528d51-8578-1649-b800-92e2123b5073" executionId="e2fc3e25-88ea-4444-b190-c548628f5af7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4a3beaec-7c2d-2a33-9c08-5ffcbf639616" executionId="9b1c4d6a-3883-4503-b8c7-90d74097e33f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e7d906dd-0ffe-4b54-8a21-58b8b07036ad" executionId="003170d4-bf01-48cf-a565-0f2da44600d7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f5b5e20a-e2f9-7dc2-434c-b3604a3e6c4f" executionId="3ca91901-8a20-4436-b168-321c660a6e29" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1e112b74-3f83-e205-58b0-16f3d02d482e" executionId="6e9d58ff-8c1c-438e-93b0-2013ff247e5a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e08ba8cc-93a5-8f98-614f-fc27d39d37ac" executionId="0d98c29f-8555-490d-8bb3-6ba77894b4bc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="eba971b6-9fc8-2d8d-ce51-71ef598c90d0" executionId="ba39c7b0-6338-4776-ac9e-6b8cd72d3b1d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="39e52d70-7576-e3a3-885c-0b00f80bcdd6" executionId="f41652f2-cfe0-4c9d-81cc-67af179d12e9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4ffc5f5c-fde6-bb4a-b514-a0bd0e0260f4" executionId="31b8c9b9-c86c-473e-9e75-47eb318cb999" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="646bd8dc-73ac-a705-8bf0-8c62d60dbd76" executionId="bad1f1fd-5fb5-49d2-8e0f-d33674838af3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3a7da82d-4e9c-8532-034b-38e22ef13263" executionId="b40cc520-c1c2-4654-803f-b523973a7bdc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0be3f0fa-251e-99f0-3cbe-d0d718c99727" executionId="66e08a7b-9cfe-4350-b3d1-96744ef0f2e7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fb74d289-9465-f8c0-6048-a1ec617379d8" executionId="2b0776ae-efe1-4335-9647-2fb8f7f1351d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0fde7052-22d0-77b0-a147-213f46497361" executionId="dba1abbe-2dfc-4839-b9dc-b061f4005103" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8a174f1d-f7fb-f07b-a526-be49789e891c" executionId="31d2fb4f-0acd-4268-8a43-f3d08470edba" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b9db1d06-0120-f2fb-1503-66b99b466199" executionId="0c9fac89-7c29-464e-89d3-5bbe9e1390f7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="35966690-cc91-5570-ff52-a9b25121b169" executionId="3ff932f3-9a7f-4e2b-b38f-809e75682280" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cffe935a-2cc3-38d6-7103-181dbb6048a9" executionId="bacd124f-5f84-4fcd-baad-86fd4bdecb92" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b542866a-340e-f2e8-cee1-421109495939" executionId="648f17cf-3223-4235-9c0a-1637b0fa9f64" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="558ea72f-ada0-f521-510a-51139dce31ab" executionId="7e5c7d39-9927-4db2-b0b0-5e936b1d20d1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="29" executed="29" passed="29" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.32)&#xD;
+[xUnit.net 00:00:00.28]   Discovering: Sehatak.Tests&#xD;
+[xUnit.net 00:00:00.91]   Discovered:  Sehatak.Tests&#xD;
+[xUnit.net 00:00:00.95]   Starting:    Sehatak.Tests&#xD;
+[testcontainers.org 00:00:00.28] Connected to Docker:&#xD;
+  Host: npipe://./pipe/docker_engine&#xD;
+  Server Version: 29.9.3&#xD;
+  Kernel Version: 6.18.58.1-microsoft-standard-WSL2&#xD;
+  API Version: 1.56&#xD;
+  Operating System: Docker Desktop&#xD;
+  Total Memory: 3.83 GB&#xD;
+  Labels: &#xD;
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli&#xD;
+[testcontainers.org 00:00:00.82] Docker container 8e576d659ccf created&#xD;
+[testcontainers.org 00:00:01.01] Start Docker container 8e576d659ccf&#xD;
+[testcontainers.org 00:00:01.93] Wait for Docker container 8e576d659ccf to complete readiness checks&#xD;
+[testcontainers.org 00:00:01.94] Docker container 8e576d659ccf ready&#xD;
+[testcontainers.org 00:00:02.23] Docker container 3a643de390e7 created&#xD;
+[testcontainers.org 00:00:02.28] Start Docker container 3a643de390e7&#xD;
+[testcontainers.org 00:00:03.06] Wait for Docker container 3a643de390e7 to complete readiness checks&#xD;
+[testcontainers.org 00:00:03.11] Execute "/bin/sh -c find /opt/mssql-tools*/bin/sqlcmd -type f -print -quit" at Docker container 3a643de390e7&#xD;
+[testcontainers.org 00:00:03.35] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container 3a643de390e7&#xD;
+[testcontainers.org 00:00:12.75] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container 3a643de390e7&#xD;
+[testcontainers.org 00:00:22.03] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container 3a643de390e7&#xD;
+[testcontainers.org 00:00:32.30] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container 3a643de390e7&#xD;
+[testcontainers.org 00:00:42.22] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container 3a643de390e7&#xD;
+[testcontainers.org 00:00:51.80] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container 3a643de390e7&#xD;
+[testcontainers.org 00:00:53.94] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container 3a643de390e7&#xD;
+[testcontainers.org 00:00:55.25] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container 3a643de390e7&#xD;
+[testcontainers.org 00:00:56.59] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container 3a643de390e7&#xD;
+[testcontainers.org 00:00:57.92] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container 3a643de390e7&#xD;
+[testcontainers.org 00:00:59.14] Execute "/opt/mssql-tools18/bin/sqlcmd -C -Q SELECT 1;" at Docker container 3a643de390e7&#xD;
+[testcontainers.org 00:01:00.11] Docker container 3a643de390e7 ready&#xD;
+[testcontainers.org 00:02:15.64] Delete Docker container 3a643de390e7&#xD;
+[xUnit.net 00:02:18.89]   Finished:    Sehatak.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

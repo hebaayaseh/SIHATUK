@@ -1,3 +1,4 @@
+
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using Sehatak.Domain.Enums;
@@ -19,7 +20,7 @@ namespace Sehatak.IntegrationTests.DelayMonitor;
 public class DelayCompensationTests(SqlServerFixture fx) : DelayTestBase(fx)
 {
     private PatientInfo _w1 = null!, _w2 = null!;
-    private static readonly TimeOnly S0930 = new(9, 30), S1000 = new(10, 0), S1030 = new(10, 30);
+    private static readonly TimeOnly S0930 = new(9, 30), S1000 = new(10, 0);
 
     public override async Task InitializeAsync()
     {
@@ -251,9 +252,9 @@ public class DelayCompensationTests(SqlServerFixture fx) : DelayTestBase(fx)
         (await WaiterAsync(w2)).Status.ShouldBe(WaitlistStatus.Waiting);
         (await NewAppointmentsAsync(D.DoctorId, seed.ToArray())).Count.ShouldBe(1);
 
-        seed.Add(await AddCompletedAsync(minutes: 20, slot: S1030));        // +10 => 40 - 30 used = 10
-        seed.Add(await AddCompletedAsync(minutes: 20, slot: new TimeOnly(11, 0)));   // 20
-        seed.Add(await AddCompletedAsync(minutes: 20, slot: new TimeOnly(11, 30)));  // 30
+        seed.Add(await AddCompletedAsync(minutes: 20, slot: new TimeOnly(8, 30)));   // +10 => 40 - 30 used = 10
+        seed.Add(await AddCompletedAsync(minutes: 20, slot: new TimeOnly(8, 0)));    // 20
+        seed.Add(await AddCompletedAsync(minutes: 20, slot: new TimeOnly(7, 30)));   // 30 // 30
         await RunAsync(SlotPass);
         (await WaiterAsync(w2)).Status.ShouldBe(WaitlistStatus.Entered);
     }
