@@ -34,6 +34,9 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.Background
 
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
+            // Let the web server finish binding before this background job opens database connections.
+            await Task.Delay(TimeSpan.FromSeconds(20), stoppingToken);
+
             while (!stoppingToken.IsCancellationRequested)
             {
                 // Each pass has its own try/catch: a failure must never stop the job (in .NET 8 it would stop the whole API).
