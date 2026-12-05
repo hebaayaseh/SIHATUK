@@ -464,7 +464,9 @@ namespace Sehatak.API
 
             app.UseMiddleware<ExceptionMiddleware>();
 
-            if (app.Environment.IsDevelopment())
+            // Swagger can be enabled explicitly for a deployment environment (e.g. Render)
+            // by setting Swagger__Enabled=true. Keep it disabled by default in Production.
+            if (app.Environment.IsDevelopment() || builder.Configuration.GetValue<bool>("Swagger:Enabled"))
             {
                 app.UseSwagger();
                 app.UseSwaggerUI(c =>
