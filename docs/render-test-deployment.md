@@ -27,7 +27,7 @@ Other:
 - `PORT`: supplied by Render; defaults to 10000.
 - `ASPNETCORE_FORWARDEDHEADERS_ENABLED`: defaults to true for Render's TLS-terminating proxy.
 
-The API also needs its existing configuration values supplied securely through Render environment variables, including JWT, email/SMTP, and any required SuperAdmin setup settings. Firebase credentials are optional for startup in the current Program.cs; push notifications remain disabled if the credentials file is absent.
+The API also needs these configuration values supplied securely through Render environment variables:\n- `Jwt__SecretKey`: a strong random secret of at least 32 bytes. Use the same value for token creation and validation.\n- `Jwt__Issuer` and `Jwt__Audience`: stable values used consistently by token creation and validation.\n- `Email__Password`: the Gmail App Password used by the configured SMTP account, if email/OTP flows are being tested.\n- `SuperAdminSetup__SetupKey`: the setup key expected by the SuperAdmin registration flow, if that flow is being tested.\n- `Cors__AllowedOrigins__2`: add the exact deployed frontend origin if the frontend is hosted at a new URL. The existing appsettings already allows `http://localhost:3000` and `https://sehatak.ps`.\n\nFor temporary Swagger UI access on this test service, set `ASPNETCORE_ENVIRONMENT=Development` in Render. Remove it before treating the service as production. Firebase credentials are optional for startup in the current Program.cs; push notifications remain disabled if the credentials file is absent.
 
 ## Before deploying
 
