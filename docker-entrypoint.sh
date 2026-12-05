@@ -36,7 +36,7 @@ tailscale --socket=/var/run/tailscale/tailscaled.sock up \
   --accept-dns=false
 
 echo "[startup] Checking reachability of SQL Server Tailscale node..."
-if ! tailscale --socket=/var/run/tailscale/tailscaled.sock ping --timeout=20s "$SQL_SERVER_TAILSCALE_IP"; then
+if ! tailscale --socket=/var/run/tailscale/tailscaled.sock ping --until-direct=false --c=1 --timeout=20s "$SQL_SERVER_TAILSCALE_IP"; then
   echo "[startup] Cannot reach the SQL Server device through Tailscale."
   echo "[startup] Check that the laptop is online and the tailnet ACL allows TCP 1433."
   cat /tmp/tailscaled.log
