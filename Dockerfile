@@ -30,7 +30,9 @@ RUN curl -fsSL "https://github.com/go-gost/gost/releases/download/v${GOST_VERSIO
     && echo "f4c1255dc892a7014c0ad6e5f1c3573108f7bea4403f04f21873406ab58aa666  /tmp/gost.tar.gz" | sha256sum -c - \
     && mkdir -p /tmp/gost \
     && tar -xzf /tmp/gost.tar.gz -C /tmp/gost \
-    && install -m 0755 /tmp/gost/gost /usr/local/bin/gost \
+    && GOST_BIN="$(find /tmp/gost -type f -name gost -print -quit)" \
+    && test -n "$GOST_BIN" \
+    && install -m 0755 "$GOST_BIN" /usr/local/bin/gost \
     && rm -rf /tmp/gost /tmp/gost.tar.gz
 
 COPY docker-entrypoint.sh /app/docker-entrypoint.sh
