@@ -2,6 +2,7 @@
 using FluentValidation.AspNetCore;
 using Google.Apis.Auth.OAuth2;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.IdentityModel.Tokens;
@@ -458,7 +459,16 @@ namespace Sehatak.API
             builder.Services.AddSingleton<IPushNotification, FcmPushService>();
             builder.Services.AddScoped<IFeedback, FeedbackService>();
 
+            builder.Services.Configure<ForwardedHeadersOptions>(o =>
+            {
+                o.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+                o.KnownNetworks.Clear();
+                o.KnownProxies.Clear();
+            });
+
             var app = builder.Build();
+
+            app.UseForwardedHeaders();
 
             // MIDDLEWARE PIPELINE                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
 

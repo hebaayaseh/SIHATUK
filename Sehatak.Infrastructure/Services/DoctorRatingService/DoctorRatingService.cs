@@ -124,8 +124,9 @@ namespace Sehatak.Infrastructure.Services.DoctorRatingService
                 throw new BusinessException("Doctor.NotFound");
 
             var ratings = await db.DoctorRatings
+                .AsNoTracking()
                 .Include(p => p.Patient)
-                .ThenInclude(u=>u.user)
+                .ThenInclude(u => u.user)
                 .Where(p => p.DoctorId == doctor.Id)
                 .ToListAsync();
 
