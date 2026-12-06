@@ -39,20 +39,35 @@ namespace Sehatak.Infrastructure.Services
         {
             using var db = _tenantFactory.CreateForCenter(centerId);
 
-
-            var allMessages = await db.Chats
+            // التجميع بيصير في الـ DB: لكل محادثة آخر رسالة (Id) وعدد غير المقروء
+            var summaries = await db.Chats
+                .AsNoTracking()
                 .Where(c => c.SenderId == currentUserId || c.ReceiverId == currentUserId)
-                .OrderByDescending(c => c.SentAt)
-                .ToListAsync();
-
-
-            var grouped = allMessages
                 .GroupBy(c => c.SenderId == currentUserId ? c.ReceiverId : c.SenderId)
                 .Select(g => new
                 {
                     OtherUserId = g.Key,
-                    LastMessage = g.First(), 
+                    LastId = g.OrderByDescending(m => m.SentAt)
+                              .ThenByDescending(m => m.Id)
+                              .Select(m => m.Id)
+                              .First(),
                     UnreadCount = g.Count(m => m.ReceiverId == currentUserId && !m.IsRead && !m.IsDeleted)
+                })
+                .ToListAsync();
+
+            var lastIds = summaries.Select(s => s.LastId).ToList();
+
+            var lastMessages = await db.Chats
+                .AsNoTracking()
+                .Where(c => lastIds.Contains(c.Id))
+                .ToDictionaryAsync(c => c.Id);
+
+            var grouped = summaries
+                .Select(s => new
+                {
+                    s.OtherUserId,
+                    s.UnreadCount,
+                    LastMessage = lastMessages[s.LastId]
                 })
                 .OrderByDescending(x => x.LastMessage.SentAt)
                 .ToList();
@@ -60,6 +75,7 @@ namespace Sehatak.Infrastructure.Services
             var otherUserIds = grouped.Select(g => g.OtherUserId).ToList();
 
             var users = await db.Users
+                .AsNoTracking()
                 .Where(u => otherUserIds.Contains(u.Id))
                 .ToDictionaryAsync(u => u.Id, u => u);
 
@@ -68,7 +84,7 @@ namespace Sehatak.Infrastructure.Services
             foreach (var item in grouped)
             {
                 if (!users.TryGetValue(item.OtherUserId, out var otherUser))
-                    continue; 
+                    continue;
 
                 result.Add(new ConversationSummaryDto
                 {
