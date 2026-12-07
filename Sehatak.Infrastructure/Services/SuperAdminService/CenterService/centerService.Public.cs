@@ -44,7 +44,8 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
                     UniqueUrl = c.UniqueUrl,
                     Phone = c.Phone,
                     Address = c.Address,
-                    LogoUrl = c.LogoUrl
+                    LogoUrl = c.LogoUrl,
+                    Email = c.AdminEmail
                 });
 
             return await projected.ToPagedResultAsync(request.PageNumber, request.PageSize);
