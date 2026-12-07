@@ -19,6 +19,7 @@ namespace Sehatak.Application.DTOs.CentersDto
         public string? Phone { get; set; }
         public string? Address { get; set; }
         public string? LogoUrl { get; set; }
+        public string? Email { get; set; }
     }
 
     /// <summary>بيانات المركز كاملة للأدمن نفسه.</summary>
