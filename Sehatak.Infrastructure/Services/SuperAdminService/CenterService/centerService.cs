@@ -11,6 +11,7 @@ using Sehatak.Domain.Enums;
 using Sehatak.Domain.Enums.SharedEnums;
 using Sehatak.Infrastructure.Data;
 using System.Security.Cryptography;
+using Sehatak.Infrastructure.Storage;
 
 namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
 {
@@ -64,14 +65,7 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
                 if (request.Logo.Length > 5 * 1024 * 1024)
                     throw new BusinessException("Validation.FileTooLarge");
 
-                var fileName = Guid.NewGuid() + extension;
-                var path = Path.Combine("wwwroot/uploads/profileImage", fileName);
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-                using (var stream = new FileStream(path, FileMode.Create))
-                {
-                    await request.Logo.CopyToAsync(stream);
-                }
-                center.LogoUrl = $"/uploads/profileImage/{fileName}";
+                center.LogoUrl = await UploadStorage.SaveAsync(request.Logo, "profileImage");
             }
             // name of domain
             var centerUrl = $"{GenerateSlug(request.Name)}.sehatak.com";

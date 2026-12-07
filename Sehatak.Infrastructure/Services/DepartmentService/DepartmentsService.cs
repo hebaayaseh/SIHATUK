@@ -12,6 +12,7 @@ using Microsoft.Extensions.Caching.Memory;
 using System.Collections.Concurrent;
 using Sehatak.Domain.Enums.SharedEnums;
 using Sehatak.Application.Interfaces.AuditLog;
+using Sehatak.Infrastructure.Storage;
 
 namespace Sehatak.Infrastructure.Services.DepartmentService
 {
@@ -67,17 +68,7 @@ namespace Sehatak.Infrastructure.Services.DepartmentService
             string? imageUrl = null;
             if (request.logo != null)
             {
-                var fileName = Guid.NewGuid() + Path.GetExtension(request.logo.FileName);
-
-                var path = Path.Combine("wwwroot/uploads/receipts", fileName);
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-
-                using (var stream = new FileStream(path, FileMode.Create))
-                {
-                    await request.logo.CopyToAsync(stream);
-                }
-
-                imageUrl = $"/uploads/department/{fileName}";
+                imageUrl = await UploadStorage.SaveAsync(request.logo, "department");
             }
             var newDepartment = new Department
             { 
@@ -144,17 +135,7 @@ namespace Sehatak.Infrastructure.Services.DepartmentService
             if (request.departmentdiscription != null) department.Description = request.departmentdiscription;
             if (request.logo!=null)
             {
-                var fileName = Guid.NewGuid() + Path.GetExtension(request.logo.FileName);
-
-                var path = Path.Combine("wwwroot/uploads/department", fileName);
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-
-                using (var stream = new FileStream(path, FileMode.Create))
-                {
-                    await request.logo.CopyToAsync(stream);
-                }
-
-                department.ImageUrl = $"/uploads/receipts/{fileName}";
+                department.ImageUrl = await UploadStorage.SaveAsync(request.logo, "department");
             }
             var auditEntry = auditLog.Build(
                 action: "UpdateDepartment",
@@ -293,14 +274,7 @@ namespace Sehatak.Infrastructure.Services.DepartmentService
             }
             if (request.ProfileImage != null)
             {
-                var fileName = Guid.NewGuid() + Path.GetExtension(request.ProfileImage.FileName);
-                var path = Path.Combine("wwwroot/uploads/department", fileName);
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-                using (var stream = new FileStream(path, FileMode.Create))
-                {
-                    await request.ProfileImage.CopyToAsync(stream);
-                }
-                user.ProfileImageUrl = $"/uploads/department/{fileName}";
+                user.ProfileImageUrl = await UploadStorage.SaveAsync(request.ProfileImage, "department");
             }
             using var transaction = await db.Database.BeginTransactionAsync();
             try

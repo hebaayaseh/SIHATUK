@@ -13,6 +13,7 @@ using Sehatak.Domain.Enums.SharedEnums;
 using Sehatak.Infrastructure.Data;
 using System.Text;
 using System.Text.RegularExpressions;
+using Sehatak.Infrastructure.Storage;
 
 namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
 {
@@ -60,17 +61,7 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
                 if (request.LogoUrl.Length > 5 * 1024 * 1024)
                     throw new BusinessException("Validation.FileTooLarge");
 
-                var webRoot = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-                var uploadsFolder = Path.Combine(webRoot, "uploads", "receipts");
-                Directory.CreateDirectory(uploadsFolder);
-
-                var fileName = $"{Guid.NewGuid()}{Path.GetExtension(request.LogoUrl.FileName)}";
-                var filePath = Path.Combine(uploadsFolder, fileName);
-
-                using var stream = new FileStream(filePath, FileMode.Create);
-                await request.LogoUrl.CopyToAsync(stream);
-
-                receiptImageUrl = $"/uploads/receipts/{fileName}";
+                receiptImageUrl = await UploadStorage.SaveAsync(request.LogoUrl, "receipts");
 
             }
 
@@ -155,17 +146,7 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
                 if (request.ReceiptImage.Length > 5 * 1024 * 1024)
                     throw new BusinessException("Validation.FileTooLarge");
 
-                var webRoot = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-                var uploadsFolder = Path.Combine(webRoot, "uploads", "receipts");
-                Directory.CreateDirectory(uploadsFolder);
-
-                var fileName = $"{Guid.NewGuid()}{Path.GetExtension(request.ReceiptImage.FileName)}";
-                var filePath = Path.Combine(uploadsFolder, fileName);
-
-                using var stream = new FileStream(filePath, FileMode.Create);
-                await request.ReceiptImage.CopyToAsync(stream);
-
-                receiptImageUrl = $"/uploads/receipts/{fileName}";
+                receiptImageUrl = await UploadStorage.SaveAsync(request.ReceiptImage, "receipts");
             }
 
             var payment = new SubscriptionPayment

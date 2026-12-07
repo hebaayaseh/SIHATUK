@@ -10,6 +10,7 @@ using Sehatak.Domain.Enums;
 using Sehatak.Domain.Enums.PaymentEnums;
 using Sehatak.Domain.Enums.SharedEnums;
 using Sehatak.Infrastructure.Data;
+using Sehatak.Infrastructure.Storage;
 
 namespace Sehatak.Infrastructure.Services.LabService
 {
@@ -579,17 +580,7 @@ namespace Sehatak.Infrastructure.Services.LabService
                     if (item.ResultFileUrl.Length > 5 * 1024 * 1024)
                         throw new BusinessException("Validation.FileTooLarge");
 
-                    var webRoot = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-                    var uploadsFolder = Path.Combine(webRoot, "uploads", "labResult");
-                    Directory.CreateDirectory(uploadsFolder);
-
-                    var fileName = $"{Guid.NewGuid()}{extension}";
-                    var filePath = Path.Combine(uploadsFolder, fileName);
-
-                    using var stream = new FileStream(filePath, FileMode.Create);
-                    await item.ResultFileUrl.CopyToAsync(stream);
-
-                    result = $"/uploads/labResult/{fileName}";
+                    result = await UploadStorage.SaveAsync(item.ResultFileUrl, "labResult");
                 }
                 if (result != null)
                     Item.ResultFileUrl = result;

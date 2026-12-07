@@ -13,6 +13,7 @@ using Sehatak.Domain.Enums.SharedEnums;
 using Sehatak.Infrastructure.Data;
 using Sehatak.Infrastructure.Security;
 using System.Security.Cryptography;
+using Sehatak.Infrastructure.Storage;
 
 namespace Sehatak.Infrastructure.Services.AddStaff
 {
@@ -80,14 +81,7 @@ namespace Sehatak.Infrastructure.Services.AddStaff
             }
             if (request.ProfileImage != null)
             {
-                var fileName = Guid.NewGuid() + Path.GetExtension(request.ProfileImage.FileName);
-                var path = Path.Combine("wwwroot/uploads/profileImage", fileName);
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-                using (var stream = new FileStream(path, FileMode.Create))
-                {
-                    await request.ProfileImage.CopyToAsync(stream);
-                }
-                newStaff.ProfileImageUrl = $"/uploads/profileImage/{fileName}";
+                newStaff.ProfileImageUrl = await UploadStorage.SaveAsync(request.ProfileImage, "profileImage");
             }
             using var transaction = await db.Database.BeginTransactionAsync();
             try

@@ -10,6 +10,7 @@ using Sehatak.Application.Interfaces.ISubscriptionPaymentService;
 using Sehatak.Domain.Entities.SharedEntities;
 using Sehatak.Domain.Enums.SharedEnums;
 using Sehatak.Infrastructure.Data;
+using Sehatak.Infrastructure.Storage;
 
 namespace Sehatak.Infrastructure.Services.SuperAdminService.SubscriptionPaymentService
 {
@@ -198,17 +199,7 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.SubscriptionPaymentS
                 if (request.ReceiptImage.Length > 5 * 1024 * 1024)
                     throw new BusinessException("Validation.FileTooLarge");
 
-                var webRoot = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-                var uploadsFolder = Path.Combine(webRoot, "uploads", "receipts");
-                Directory.CreateDirectory(uploadsFolder);
-
-                var fileName = $"{Guid.NewGuid()}{Path.GetExtension(request.ReceiptImage.FileName)}";
-                var filePath = Path.Combine(uploadsFolder, fileName);
-
-                using var stream = new FileStream(filePath, FileMode.Create);
-                await request.ReceiptImage.CopyToAsync(stream);
-
-                receiptImageUrl = $"/uploads/receipts/{fileName}";
+                receiptImageUrl = await UploadStorage.SaveAsync(request.ReceiptImage, "receipts");
             }
 
             var payment = new SubscriptionPayment

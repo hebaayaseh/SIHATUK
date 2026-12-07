@@ -17,6 +17,7 @@ using Sehatak.Domain.Enums.SharedEnums;
 using Sehatak.Infrastructure.Data;
 using Sehatak.Infrastructure.Security;
 using System.Security.Cryptography;
+using Sehatak.Infrastructure.Storage;
 
 
 namespace Sehatak.Infrastructure.Services.PatientService.PatientRegisterAuth;
@@ -167,18 +168,8 @@ namespace Sehatak.Infrastructure.Services.PatientService.PatientRegisterAuth;
         Email = email
     };
 
-    private static async Task<string> SaveProfileImageAsync(IFormFile file)
-    {
-        var fileName = $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
-        var folder = Path.Combine(AppContext.BaseDirectory, "wwwroot", "uploads", "profileImage");
-        Directory.CreateDirectory(folder);
-
-        var path = Path.Combine(folder, fileName);
-        using var stream = new FileStream(path, FileMode.Create);
-        await file.CopyToAsync(stream);
-
-        return $"/uploads/profileImage/{fileName}";
-    }
+    private static Task<string> SaveProfileImageAsync(IFormFile file)
+        => UploadStorage.SaveAsync(file, "profileImage");
 
     public async Task<VerifyOtpResponseDto?> VerifyOtpAsync(int CenterId,VerifyOtpRequestDto request)
     {
