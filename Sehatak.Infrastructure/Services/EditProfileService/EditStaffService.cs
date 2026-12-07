@@ -11,6 +11,7 @@ using Sehatak.Domain.Enums.SharedEnums;
 using Sehatak.Infrastructure.Data;
 using Sehatak.Infrastructure.Security;
 using System.Security.Cryptography;
+using Sehatak.Infrastructure.Storage;
 
 namespace Sehatak.Infrastructure.Services.EditProfileService
 {
@@ -59,18 +60,9 @@ namespace Sehatak.Infrastructure.Services.EditProfileService
             if (request.LogoUrl != null)
             {
                 if (!string.IsNullOrEmpty(center.LogoUrl))
-                    DeleteImageFile(center.LogoUrl);
+                    await DeleteImageFile(center.LogoUrl);
 
-                var fileName = Guid.NewGuid() + Path.GetExtension(request.LogoUrl.FileName);
-                var path = Path.Combine("wwwroot/uploads/receipts", fileName);
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-
-                using (var stream = new FileStream(path, FileMode.Create))
-                {
-                    await request.LogoUrl.CopyToAsync(stream);
-                }
-
-                center.LogoUrl = $"/uploads/receipts/{fileName}";
+                center.LogoUrl = await UploadStorage.SaveAsync(request.LogoUrl, "receipts");
             }
             
 
@@ -91,19 +83,14 @@ namespace Sehatak.Infrastructure.Services.EditProfileService
             };
 
         }
-        private void DeleteImageFile(string relativeUrl)
+        private async Task DeleteImageFile(string relativeUrl)
         {
             try
             {
-                var webRoot = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-                var fullPath = Path.Combine(webRoot, relativeUrl.TrimStart('/').Replace("/", Path.DirectorySeparatorChar.ToString()));
-
-                if (File.Exists(fullPath))
-                    File.Delete(fullPath);
+                await UploadStorage.DeleteAsync(relativeUrl);
             }
             catch (Exception)
             {
-                
             }
         }
 
@@ -149,23 +136,14 @@ namespace Sehatak.Infrastructure.Services.EditProfileService
                     throw new BusinessException("Validation.FileTooLarge");
 
                 if (!string.IsNullOrEmpty(user.ProfileImageUrl))
-                    DeleteImageFile(user.ProfileImageUrl);
+                    await DeleteImageFile(user.ProfileImageUrl);
 
-                var fileName = Guid.NewGuid() + Path.GetExtension(request.profileImage.FileName);
-                var path = Path.Combine("wwwroot/uploads/profileImage", fileName);
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-
-                using (var stream = new FileStream(path, FileMode.Create))
-                {
-                    await request.profileImage.CopyToAsync(stream);
-                }
-
-                user.ProfileImageUrl = $"/uploads/profileImage/{fileName}";
+                user.ProfileImageUrl = await UploadStorage.SaveAsync(request.profileImage, "profileImage");
             }
             else if (request.RemoveProfileImage)
             {
                 if (!string.IsNullOrEmpty(user.ProfileImageUrl))
-                    DeleteImageFile(user.ProfileImageUrl);
+                    await DeleteImageFile(user.ProfileImageUrl);
 
                 user.ProfileImageUrl = null;
             }

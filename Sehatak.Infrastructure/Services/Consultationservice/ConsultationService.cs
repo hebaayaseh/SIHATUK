@@ -10,6 +10,7 @@ using Sehatak.Domain.Enums;
 using Sehatak.Domain.Enums.PaymentEnums;
 using Sehatak.Domain.Enums.SharedEnums;
 using Sehatak.Infrastructure.Data;
+using Sehatak.Infrastructure.Storage;
 
 namespace Sehatak.Infrastructure.Services.Consultationservice
 {
@@ -358,17 +359,7 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
                 if (request.ReceiptImageUrl.Length > 5 * 1024 * 1024)
                     throw new BusinessException("Validation.FileTooLarge");
 
-                var webRoot = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-                var uploadsFolder = Path.Combine(webRoot, "uploads", "receipts");
-                Directory.CreateDirectory(uploadsFolder);
-
-                var fileName = $"{Guid.NewGuid()}{Path.GetExtension(request.ReceiptImageUrl.FileName)}";
-                var filePath = Path.Combine(uploadsFolder, fileName);
-
-                using var stream = new FileStream(filePath, FileMode.Create);
-                await request.ReceiptImageUrl.CopyToAsync(stream);
-
-                receiptImageUrl = $"/uploads/receipts/{fileName}";
+                receiptImageUrl = await UploadStorage.SaveAsync(request.ReceiptImageUrl, "receipts");
             }
             Payment payment;
             if (existingPayment != null)           

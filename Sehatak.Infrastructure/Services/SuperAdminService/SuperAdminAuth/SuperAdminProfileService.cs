@@ -8,6 +8,7 @@ using Sehatak.Domain.Entities.SharedEntities;
 using Sehatak.Domain.Enums.SharedEnums;
 using Sehatak.Infrastructure.Data;
 using System.Security.Cryptography;
+using Sehatak.Infrastructure.Storage;
 
 namespace Sehatak.Infrastructure.Services.SuperAdminService.SuperAdminAuth
 {
@@ -55,17 +56,7 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.SuperAdminAuth
             if (request.ImageFile.Length > 5 * 1024 * 1024)
                 throw new BusinessException("Validation.FileTooLarge");
 
-            var fileName = Guid.NewGuid() + Path.GetExtension(request.ImageFile.FileName);
-
-            var path = Path.Combine("wwwroot/uploads/profileImage", fileName);
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-
-            using (var stream = new FileStream(path, FileMode.Create))
-            {
-                await request.ImageFile.CopyToAsync(stream);
-            }
-
-            superAdmin.ProfileImageUrl = $"/uploads/profileImage/{fileName}";
+            superAdmin.ProfileImageUrl = await UploadStorage.SaveAsync(request.ImageFile, "profileImage");
 
             
             await sharedDbContext.SaveChangesAsync();

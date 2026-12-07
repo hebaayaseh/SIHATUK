@@ -101,6 +101,7 @@ using Sehatak.Infrastructure.Services.SuperAdminService.SuperAdminAuth;
 using Sehatak.Infrastructure.Services.SupPatientService;
 using Sehatak.Infrastructure.Services.tokenService;
 using Sehatak.Infrastructure.Services.ViewProfileService;
+using Sehatak.Infrastructure.Storage;
 using Serilog;
 using System;
 using System.Text;
@@ -113,6 +114,9 @@ namespace Sehatak.API
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+            var cld = builder.Configuration.GetSection("Cloudinary");
+            if (!string.IsNullOrWhiteSpace(cld["CloudName"]))
+                UploadStorage.Use(new CloudinaryUploadStore(cld["CloudName"]!, cld["ApiKey"]!, cld["ApiSecret"]!));
 
             // 0. SERILOG — أول شي قبل أي خدمة
             builder.Host.UseSerilog((context, services, configuration) => configuration
