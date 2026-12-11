@@ -1487,6 +1487,8 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
                 AlternativeSlots = null
             };
         }
+
+        
     }
 
 }

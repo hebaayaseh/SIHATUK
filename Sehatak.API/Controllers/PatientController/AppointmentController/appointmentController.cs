@@ -65,6 +65,7 @@ namespace Sehatak.API.Controllers.PatientController.AppointmentController
             return Ok(result);
         }
 
+
         [Authorize(Policy = "ReceptionistOnly")]
         [HttpGet("receptionist-view-waitlist/{centerId}/{doctorId}")]
         public async Task<IActionResult> ViewPatientsWaitList(int centerId, int doctorId, DateOnly date, [FromQuery] PagedRequest request)
