@@ -10,5 +10,7 @@ namespace Sehatak.Application.DTOs.ConsultationDto
         public int patientId { get; set; }
         public string? VideoLink { get; set; }
         public DateTime? ScheduledAt { get; set; }
+        public int DoctorId { get; set; }
+        public string DoctorName { get; set; }
     }
 }

@@ -65,14 +65,6 @@ namespace Sehatak.API.Controllers.PatientController.AppointmentController
             return Ok(result);
         }
 
-        [Authorize(Policy = "PatientOnly")]
-        [HttpGet("patient-view-appointment/{centerId}/{appointmentId}")]
-        public async Task<IActionResult> ViewAppointment(int centerId, int appointmentId,int? subPatientId)
-        {
-            var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
-            var result = await slotService.GetPatientAppointmentAsync(centerId, userId,appointmentId, subPatientId);
-            return Ok(result);
-        }
 
         [Authorize(Policy = "ReceptionistOnly")]
         [HttpGet("receptionist-view-waitlist/{centerId}/{doctorId}")]

@@ -855,6 +855,8 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
                     patientId = p.PatientId,
                     VideoLink=p.VideoLink,
                     ScheduledAt = p.ScheduledAt,
+                    DoctorId = doctor.Id,
+                    DoctorName = $"{doctor.user.firstName} {doctor.user.lastName}",
                     Id = p.Id,
                     Status = p.Status,
                     PaymentStatus = p.Payment != null ? p.Payment.Status : (PaymentStatus?)null,
@@ -905,6 +907,8 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
                     patientId = p.PatientId,
                     VideoLink = p.VideoLink,
                     ScheduledAt = p.ScheduledAt,
+                    DoctorId = p.DoctorId,
+                    DoctorName = $"{p.Doctor.user.firstName} {p.Doctor.user.lastName}",
                     Status = p.Status,
                     PaymentStatus = p.Payment != null ? p.Payment.Status : (PaymentStatus?)null,
                 });

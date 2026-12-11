@@ -21,7 +21,6 @@ namespace Sehatak.Application.Interfaces.ApointmentInterface
         Task<BookAppointmentRespesponse> ReceptionistRescheduleAppointmentAsync(int centerId, int doctorId, int userId, ReceptionistRescheduleAppointmentRequest request);
         Task<ReceptionistEnterFromWaitlistResponse> ReceptionistEnterFromWaitlistAsync(int centerId, int doctorId, int userId, ReceptionistEnterFromWaitlistRequest request);
         Task<string> ReceptionistRemoveFromWaitlistAsync(int centerId, int doctorId, int userId, int waitListId);
-        Task<AppointmentResponseDto> GetPatientAppointmentAsync(int centerId, int userId, int appointmentId,int? subPatientId);
 
     }
 }
