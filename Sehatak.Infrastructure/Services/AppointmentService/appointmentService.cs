@@ -1542,6 +1542,11 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
                     AppointmentStatus = a.appointmentStatus.ToString()
                 })
                 .FirstOrDefaultAsync();
+
+            if (appointment == null)
+                throw new BusinessException("Appointment.NotFound");
+
+            return appointment;
         }
     }
 
