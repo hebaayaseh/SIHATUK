@@ -1487,6 +1487,62 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
                 AlternativeSlots = null
             };
         }
+
+        public async Task<AppointmentResponseDto> GetPatientAppointmentAsync(int centerId, int userId, int appointmentId,int? subPatientId)
+        {
+            var center = await sharedDbContext.MedicalCenters
+                .Where(c => c.Id == centerId && c.CenterStatus == CenterStatus.Active)
+                .FirstOrDefaultAsync();
+
+            if (center == null)
+                throw new BusinessException("Center.NotFound");
+
+            using var db = contextFactory.CreateForCenter(centerId);
+
+            var patient = await db.Patients
+                .Include(u => u.user)
+                .FirstOrDefaultAsync(u => u.userId == userId
+                                     && u.user.isActive);
+
+            if (patient == null)
+                throw new BusinessException("Patient.NotFound");
+
+            Patient actingPatient = patient;
+
+            if (subPatientId.HasValue)
+            {
+                var subPatient = await db.Patients
+                    .FirstOrDefaultAsync(s => s.ParentPatientId == actingPatient.patientId
+                                        && s.patientId == subPatientId);
+
+                if (subPatient == null)
+                    throw new BusinessException("SubPatient.NotFound");
+
+                actingPatient = subPatient;
+            }
+
+            var appointment = await db.Appointments
+                .Where(a => a.Id == appointmentId
+                       && a.patientId == actingPatient.patientId)
+                .Select(a => new AppointmentResponseDto
+                {
+                    AppointmentId = a.Id,
+                    PatientId = a.patientId,
+                    PatientName = actingPatient.userId != null
+                        ? actingPatient.user.firstName + " " + actingPatient.user.lastName
+                        : actingPatient.FirstName + " " + actingPatient.LastName,
+                    DoctorId = a.doctorId,
+                    DoctorName = a.Doctor.user.firstName + " " + a.Doctor.user.lastName,
+                    TimeSlot = a.timeSlot,
+                    CheckInTime = a.CheckInTime,
+                    CheckOutTime = a.CheckOutTime,
+                    IsFollowUp = a.IsFollowUp,
+                    ActualStart = a.actualStartTime,
+                    ActualEnd = a.actualEndTime,
+                    AppointmentStatus = a.appointmentStatus.ToString()
+                })
+                .FirstOrDefaultAsync();
+        }
     }
 
 }
