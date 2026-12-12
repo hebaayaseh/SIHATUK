@@ -41,10 +41,18 @@ public class ConsultationFlowTests(SqlServerFixture fx) : FlowTestBase(fx)
     private Task<HttpResponseMessage> Schedule(int id, string? at = null, string? token = null) =>
         SendAsync(HttpMethod.Post, $"/Consultation/doctor-confirm-request/{C.Id}/{id}?scheduledAt={at ?? InTwoDays}", token ?? DoctorToken);
 
-    private Task<HttpResponseMessage> PayProof(PatientInfo p, int id, object? body = null, int? subPatientId = null) =>
-        SendAsync(HttpMethod.Post, $"/Consultation/patient-record-payment/{C.Id}/{id}" + (subPatientId != null ? $"?subPatientId={subPatientId}" : ""), PatientToken(p),
-            body ?? new { method = 3, type = 3, referenceNumber = "TRX-1001" });
+    private Task<HttpResponseMessage> PayProof(PatientInfo p, int id, object? body = null, int? subPatientId = null)
+    {
+        body ??= new { method = 3, type = 3, referenceNumber = "TRX-1001" };
+        var form = new MultipartFormDataContent();
+        foreach (var prop in body.GetType().GetProperties())
+            form.Add(new StringContent(prop.GetValue(body)?.ToString() ?? ""), prop.Name);
 
+        var url = $"/Consultation/patient-record-payment/{C.Id}/{id}" + (subPatientId != null ? $"?subPatientId={subPatientId}" : "");
+        var req = new HttpRequestMessage(HttpMethod.Post, url) { Content = form };
+        req.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", PatientToken(p));
+        return Http.SendAsync(req);
+    }
     private Task<HttpResponseMessage> Confirm(int paymentId, string? link = Link, string? token = null) =>
         SendAsync(HttpMethod.Post, $"/Consultation/doctor-confirm-payment/{C.Id}/{paymentId}", token ?? DoctorToken, new { videoLink = link });
 

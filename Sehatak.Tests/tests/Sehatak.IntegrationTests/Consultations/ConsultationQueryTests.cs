@@ -222,6 +222,25 @@ public class ConsultationQueryTests(SqlServerFixture fx) : ConsultationTestBase(
         (await NewConsultService().ViewConsultation(C.Id, Doc.DoctorId, Pat.UserId, theirs, null)).ShouldBeNull();
         (await NewConsultService().ViewConsultation(C.Id, doc2.DoctorId, Pat.UserId, mine, null)).ShouldBeNull();
     }
+    [Fact]
+    public async Task Directory_returns_the_active_consultation_price()
+    {
+        // ??? base ????? ??? 60 ??????
+        var r = await NewConsultService().GetDoctorEnableConsultation(C.Id, Page());
+
+        r.Items.Single().AmountPaid.ShouldBe(60m);
+    }
+
+    [Fact]
+    public async Task Directory_price_is_null_when_no_active_consultation_price()
+    {
+        await DeactivateConsultationPricesAsync();   // ????? ???? base
+
+        var r = await NewConsultService().GetDoctorEnableConsultation(C.Id, Page());
+
+        r.Items.Single().doctorId.ShouldBe(Doc.DoctorId);
+        r.Items.Single().AmountPaid.ShouldBeNull();
+    }
 
     [Fact]
     public async Task View_for_a_child()

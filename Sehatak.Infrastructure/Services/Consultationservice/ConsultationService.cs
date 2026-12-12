@@ -564,8 +564,6 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
             var amountPaid = await db.ServicePrices
                 .FirstOrDefaultAsync(p=>p.Type == ServiceType.ConsultationCost && p.IsActive);
 
-            if (amountPaid == null)
-                throw new BusinessException("ServicePrice.NotFound");
 
             var query =  db.Doctors
                 .Where(d => d.user.isActive
@@ -578,7 +576,7 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
                     depatrmentName = r.department.Name,
                     Specialization = r.Specialization,
                     profileImage = r.user.ProfileImageUrl != null ? r.user.ProfileImageUrl :  null,
-                    AmountPaid = amountPaid.Price,
+                    AmountPaid = amountPaid != null ? amountPaid.Price : (decimal?)null,
                 });
                 
             return await query.ToPagedResultAsync(request.PageNumber, request.PageSize);
@@ -727,7 +725,7 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
                 IsRead = false,
                 CreatedAt = DateTime.UtcNow,
                 Message = $"تم رفض إيصال الدفع، يرجى التأكد من البيانات وإعادة الإرسال." +
-                $"{rejectionReason}"
+                $"السبب : {rejectionReason}"
             });
 
             var auditEntry = auditLog.Build
@@ -791,7 +789,7 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
                 IsRead = false,
                 CreatedAt = DateTime.UtcNow,
                 Message = "نأسف، تم رفض طلب الاستشارة من قبل الطبيب." +
-                $"{rejectionReason}"
+                $"السبب : {rejectionReason}"
             });
 
             var auditEntry = auditLog.Build
