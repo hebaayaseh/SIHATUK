@@ -70,7 +70,17 @@ internal sealed partial class TenantSeeder
     private T Pick<T>(IReadOnlyList<T> list) => list[rnd.Next(list.Count)];
     private string NextPhone(string prefix) => prefix + (100000 + ++phoneSeq);
     private string Email(string slug) => $"{slug}.c{c.Index}@sehatak-demo.com";
+    private static readonly HashSet<string> FemaleStaff = new() { "هبة", "منى", "إسراء", "نادين" };
 
+    private void GiveStaffPhotos(IEnumerable<User> staff)
+    {
+        int n = 90 + (c.Index - 1) * 4;   // 90..97 بدون تكرار مع الدكاترة والمرضى
+        foreach (var u in staff)
+        {
+            var g = FemaleStaff.Contains(u.firstName) ? "women" : "men";
+            u.ProfileImageUrl = $"https://randomuser.me/api/portraits/{g}/{n++}.jpg";
+        }
+    }
     private User MakeUser(string first, string last, string email, userRole role)
         => new()
         {
@@ -152,7 +162,13 @@ internal sealed partial class TenantSeeder
 
         db.ServicePrices.AddRange(new[] { appt, follow, consult, other }.Concat(labServices).Concat(supplies));
 
-        depts = DeptDefs.Select(d => new Department { Name = d.Name, Description = d.Desc }).ToList();
+        var deptImgText = new[] { "Internal+Medicine", "Pediatrics", "Gynecology", "Orthopedics", "Dermatology", "Ophthalmology" };
+        depts = DeptDefs.Select((d, i) => new Department
+        {
+            Name = d.Name,
+            Description = d.Desc,
+            ImageUrl = $"https://placehold.co/600x400/0D9488/ffffff/png?text={deptImgText[i]}"
+        }).ToList();
         db.Departments.AddRange(depts);
         await db.SaveChangesAsync();
     }
@@ -185,9 +201,12 @@ internal sealed partial class TenantSeeder
         for (int i = 0; i < 12; i++)
         {
             var def = DoctorDefs[(i + 4 * (c.Index - 1)) % 12];
-            docUsers.Add(MakeUser(def.First, def.Last, Email(def.Slug), userRole.Doctor));
+            var docUser = MakeUser(def.First, def.Last, Email(def.Slug), userRole.Doctor);
+            var isFemale = def.First is "ليلى" or "سارة" or "رنا" or "هدى" or "دينا" or "مريم";
+            docUser.ProfileImageUrl = $"https://randomuser.me/api/portraits/{(isFemale ? "women" : "men")}/{10 + i * 3 + c.Index}.jpg";
+            docUsers.Add(docUser);
         }
-
+        GiveStaffPhotos(new[] { admin }.Concat(receptionists).Concat(labTechs).Concat(nurses).Append(generalDoctor));
         db.Users.Add(admin);
         db.Users.AddRange(receptionists);
         db.Users.AddRange(labTechs);
@@ -317,6 +336,7 @@ internal sealed partial class TenantSeeder
             var last = LastNames[(k * 7) % LastNames.Length];
             var u = MakeUser(first, last, $"patient{k + 1:00}@sehatak-demo.com", userRole.Patient);
             u.phoneNumber = NextPhone("0569");
+            u.ProfileImageUrl = $"https://randomuser.me/api/portraits/{(male ? "men" : "women")}/{50 + k}.jpg";
             patientUsers.Add(u);
         }
         db.Users.AddRange(patientUsers);
