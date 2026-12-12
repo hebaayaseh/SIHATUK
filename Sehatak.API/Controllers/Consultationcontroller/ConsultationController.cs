@@ -57,7 +57,7 @@ namespace Sehatak.API.Controllers.Consultationcontroller
 
         [Authorize(Policy = "PatientOnly")]
         [HttpPost("patient-record-payment/{centerId}/{consultationId}")]
-        public async Task<IActionResult> ConsultationRecordPaymentAsync(int centerId, int consultationId, [FromBody] PaymentRequestDto request,int? subPatientId)
+        public async Task<IActionResult> ConsultationRecordPaymentAsync(int centerId, int consultationId, [FromForm] PaymentRequestDto request,int? subPatientId)
         {
             var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
             var result = await consultation.ConsultationRecordPayment(centerId, consultationId, userId, request, subPatientId);

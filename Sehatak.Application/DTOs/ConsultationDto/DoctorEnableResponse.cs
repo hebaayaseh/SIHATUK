@@ -10,5 +10,6 @@ namespace Sehatak.Application.DTOs.ConsultationDto
         public string depatrmentName { get; set; }
         public string Bio {  get; set; }
         public string Specialization { get; set; }
+        public decimal AmountPaid {  get; set; }
     }
 }
