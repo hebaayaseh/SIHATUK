@@ -55,32 +55,46 @@ namespace Sehatak.Infrastructure.Services.BillPaymentService
                 actingPatient = subPatient;
             }
 
+            var centerName = center.Name;
+            var patientName = actingPatient.userId != null
+                ? $"{actingPatient.user.firstName} {actingPatient.user.lastName}"
+                : $"{actingPatient.FirstName} {actingPatient.LastName}";
+
             var query = db.Payments
                 .Where(p => p.PatientId == actingPatient.patientId
                        && p.Type == PaymentType.Appointment)
-                .Include(a=>a.Appointment)
                 .OrderByDescending(p => p.PaidAt)
                 .Select(a => new AppointmentBillPaymentResponseDto
                 {
                     PaymentId = a.Id,
                     PatientId = actingPatient.patientId,
-                    PatientName = actingPatient.userId!=null 
-                    ? $"{actingPatient.user.firstName} {actingPatient.user.lastName}"
-                    : $"{actingPatient.FirstName} {actingPatient.LastName}",
+                    PatientName = patientName,
                     AppointmentId = a.AppointmentId,
+                    DoctorName = a.Appointment != null
+                        ? a.Appointment.Doctor.user.firstName + " " + a.Appointment.Doctor.user.lastName
+                        : null,
+                    DepartmentName = a.Appointment != null ? a.Appointment.Doctor.department.Name : null,
+                    CenterName = centerName,
+                    AppointmentDate = a.Appointment != null ? a.Appointment.appointmentDate : (DateOnly?)null,
+                    TimeSlot = a.Appointment != null ? a.Appointment.timeSlot : null,
+                    QueueNumber = a.Appointment != null ? a.Appointment.queueNumber : null,
+                    AppointmentStatus = a.Appointment != null ? a.Appointment.appointmentStatus : (AppointmentStatus?)null,
+                    IsFollowUp = a.Appointment != null && a.Appointment.IsFollowUp,
+                    ConsultationCost = a.Appointment != null ? a.Appointment.ConsultationCost : 0m,
+                    ItemsTotal = a.Appointment != null ? a.Appointment.ItemsTotal : 0m,
                     BillPaymentStatus = a.Status.ToString(),
                     BillPaymentType = a.Type.ToString(),
                     Method = a.Method.ToString(),
                     PaidAt = a.PaidAt,
-                    Items = a.Appointment.Items.Select(n=>new MedicalRecordItemResponseDto
+                    BillDate = a.PaidAt,
+                    Items = a.Appointment.Items.Select(n => new MedicalRecordItemResponseDto
                     {
-                       Id = n.Id,
-                       ServiceName = n.ServicePrice.ServiceName,
-                       ServicePriceId = n.ServicePriceId,
-                       Quantity = n.Quantity,
-                       UnitPrice = n.UnitPrice,
-                       TotalPrice = n.TotalPrice
-                       
+                        Id = n.Id,
+                        ServiceName = n.ServicePrice.ServiceName,
+                        ServicePriceId = n.ServicePriceId,
+                        Quantity = n.Quantity,
+                        UnitPrice = n.UnitPrice,
+                        TotalPrice = n.TotalPrice
                     }).ToList(),
                     Amount = a.Amount
                 });
@@ -232,34 +246,92 @@ namespace Sehatak.Infrastructure.Services.BillPaymentService
                 actingPatient = subPatient;
             }
 
-            var query = db.Payments
+            var centerName = center.Name;
+            var patientName = actingPatient.userId != null
+                ? $"{actingPatient.user.firstName} {actingPatient.user.lastName}"
+                : $"{actingPatient.FirstName} {actingPatient.LastName}";
+
+            // 1) فواتير مدفوعة (فيها صف Payment)
+            var recorded = await db.Payments
                 .Where(p => p.PatientId == actingPatient.patientId
                        && p.Type == PaymentType.Lab)
-                .Include(a => a.LabRequest)
-                .OrderByDescending(p => p.PaidAt)
                 .Select(a => new LabBillPaymentResponseDto
                 {
                     PaymentId = a.Id,
                     PatientId = actingPatient.patientId,
-                    PatientName = actingPatient.userId != null
-                    ? $"{actingPatient.user.firstName} {actingPatient.user.lastName}"
-                    : $"{actingPatient.FirstName} {actingPatient.LastName}",
+                    PatientName = patientName,
                     LabId = a.LabRequestId,
+                    DoctorName = a.LabRequest != null && a.LabRequest.DoctorId != null
+                        ? a.LabRequest.Doctor.user.firstName + " " + a.LabRequest.Doctor.user.lastName
+                        : null,
+                    CenterName = centerName,
+                    LabStatus = a.LabRequest != null ? a.LabRequest.Status.ToString() : null,
+                    RequestedAt = a.LabRequest != null ? a.LabRequest.RequstedAt : (DateTime?)null,
                     BillPaymentStatus = a.Status.ToString(),
                     BillPaymentType = a.Type.ToString(),
                     Method = a.Method.ToString(),
                     PaidAt = a.PaidAt,
+                    BillDate = a.PaidAt,
                     Items = a.LabRequest.Items.Select(n => new LabItemResponseDto
                     {
                         ItemId = n.Id,
                         ServiceName = n.ServicePrice.ServiceName,
                         UnitPrice = n.UnitPrice,
-                        ServicePriceId = n.ServicePriceId
+                        ServicePriceId = n.ServicePriceId,
+                        IsAvailable = n.IsAvailable
                     }).ToList(),
                     Amount = a.Amount
-                });
+                })
+                .ToListAsync();
 
-            return await query.ToPagedResultAsync(request.PageNumber, request.PageSize);
+            // 2) طلبات انسحبت عينتها ولسا ما انجمع دفعها عند الاستقبال
+            var unpaid = await db.LabRequests
+                .Where(l => l.PatientId == actingPatient.patientId
+                       && l.Status == LabRequestStatus.Collected
+                       && !db.Payments.Any(p => p.LabRequestId == l.Id))
+                .Select(l => new LabBillPaymentResponseDto
+                {
+                    PaymentId = 0,
+                    PatientId = actingPatient.patientId,
+                    PatientName = patientName,
+                    LabId = l.Id,
+                    DoctorName = l.DoctorId != null
+                        ? l.Doctor.user.firstName + " " + l.Doctor.user.lastName
+                        : null,
+                    CenterName = centerName,
+                    LabStatus = l.Status.ToString(),
+                    RequestedAt = l.RequstedAt,
+                    BillPaymentStatus = "Unpaid",
+                    BillPaymentType = PaymentType.Lab.ToString(),
+                    Method = null,
+                    PaidAt = null,
+                    BillDate = l.RequstedAt,
+                    Items = l.Items.Select(n => new LabItemResponseDto
+                    {
+                        ItemId = n.Id,
+                        ServiceName = n.ServicePrice.ServiceName,
+                        UnitPrice = n.UnitPrice,
+                        ServicePriceId = n.ServicePriceId,
+                        IsAvailable = n.IsAvailable
+                    }).ToList(),
+                    Amount = l.Items.Where(i => i.IsAvailable).Sum(i => i.UnitPrice)
+                })
+                .ToListAsync();
+
+            var all = recorded.Concat(unpaid)
+                .OrderByDescending(b => b.BillDate)
+                .ToList();
+
+            foreach (var b in all)
+                b.Title = string.Join(", ", (b.Items ?? new()).Select(i => i.ServiceName));
+
+            return new PagedResult<LabBillPaymentResponseDto>
+            {
+                Items = all.Skip((request.PageNumber - 1) * request.PageSize).Take(request.PageSize).ToList(),
+                TotalCount = all.Count,
+                PageNumber = request.PageNumber,
+                PageSize = request.PageSize
+            };
         }
     }
 }

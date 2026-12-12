@@ -129,6 +129,7 @@ public class BillPaymentTests(SqlServerFixture fx) : PaymentTestBase(fx)
         bill.Items!.Select(i => (i.ServiceName, i.UnitPrice)).ShouldBe(new[] { ("CBC", 30m), ("Vitamin D", 20m) }, ignoreOrder: true);
     }
 
+
     [Fact]
     public async Task Lab_bills_ignore_other_types_and_other_patients()
     {
