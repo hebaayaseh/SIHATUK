@@ -93,7 +93,9 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
                 Message = "تم إلغاء طلبك للاستشارة.",
                 Type = NotificationType.Cancellation,
                 IsRead = false,
-                CreatedAt = DateTime.UtcNow
+                CreatedAt = DateTime.UtcNow,
+                ConsultationId = consultation.Id,
+                EventDate = consultation.ScheduledAt
             });
 
             db.Notifications.Add(new Notification
@@ -102,7 +104,9 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
                 Message = "قام المريض بإلغاء طلب الاستشارة.",
                 Type = NotificationType.Cancellation,
                 IsRead = false,
-                CreatedAt = DateTime.UtcNow
+                CreatedAt = DateTime.UtcNow,
+                ConsultationId = consultation.Id,
+                EventDate = consultation.ScheduledAt
             });
 
             var auditEntry =  auditLog.Build
@@ -169,8 +173,9 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
                 IsRead = false,
                 CreatedAt = DateTime.UtcNow,
                 Message = "تم انهاء استشارتك , يمكنك مراجعة ملفك الطبي لمتابعة التفاصيل.",
-                Type = NotificationType.Appointment
-
+                Type = NotificationType.Appointment,
+                ConsultationId = consultation.Id,
+                EventDate = consultation.ScheduledAt
             });
 
             var auditEntry =  auditLog.Build
@@ -267,7 +272,9 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
                 IsRead = false,
                 CreatedAt = DateTime.UtcNow,
                 Message = $"تم تأكيد استشارتك عند الطبيب {doctor.user.firstName} {doctor.user.lastName} " +
-                          $"في الموعد {payment.Consultation.ScheduledAt}.{linkText}"
+                          $"في الموعد {payment.Consultation.ScheduledAt}.{linkText}",
+                ConsultationId = payment.Consultation.Id,
+                EventDate = payment.Consultation.ScheduledAt
             });
 
 
@@ -482,6 +489,8 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
             using var transaction = await db.Database.BeginTransactionAsync();
             await db.AddAsync(consultaion);
 
+            await db.SaveChangesAsync();
+
             await db.Notifications
                 .AddAsync(new Notification
                 {
@@ -489,10 +498,9 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
                     Message = "تم ارسال طلب الاستشارة الى الطبيب , سيصلك الموعد من قبل الطبيب عند الموافقة على الطلب" ,
                     IsRead = false,
                     CreatedAt = DateTime.UtcNow,
-                    Type = NotificationType.Appointment
-                   
+                    Type = NotificationType.Appointment,
+                    ConsultationId = consultaion.Id
                 });
-            await db.SaveChangesAsync();
 
             var auditEntry = auditLog.Build
                 (
@@ -725,7 +733,9 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
                 IsRead = false,
                 CreatedAt = DateTime.UtcNow,
                 Message = $"تم رفض إيصال الدفع، يرجى التأكد من البيانات وإعادة الإرسال." +
-                $"السبب : {rejectionReason}"
+                $"السبب : {rejectionReason}",
+                ConsultationId = payment.Consultation.Id,
+                EventDate = payment.Consultation.ScheduledAt
             });
 
             var auditEntry = auditLog.Build
@@ -789,7 +799,8 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
                 IsRead = false,
                 CreatedAt = DateTime.UtcNow,
                 Message = "نأسف، تم رفض طلب الاستشارة من قبل الطبيب." +
-                $"السبب : {rejectionReason}"
+                $"السبب : {rejectionReason}",
+                ConsultationId = consultation.Id
             });
 
             var auditEntry = auditLog.Build
@@ -965,7 +976,9 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
                 Type = NotificationType.Appointment,
                 IsRead = false,
                 CreatedAt = DateTime.UtcNow,
-                Message = $"تم قبول طلب الاستشارة، الموعد المقترح بتاريخ {scheduledAt}. الرجاء إتمام الدفع لتأكيد الحجز."
+                Message = $"تم قبول طلب الاستشارة، الموعد المقترح بتاريخ {scheduledAt}. الرجاء إتمام الدفع لتأكيد الحجز.",
+                ConsultationId = consultation.Id,
+                EventDate = scheduledAt
             });
 
 

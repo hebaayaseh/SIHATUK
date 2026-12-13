@@ -42,6 +42,7 @@ public class ReceptionistBookAppointmentTests(SqlServerFixture fx) : Appointment
         appt.appointmentStatus.ShouldBe(AppointmentStatus.Confirmed);
         appt.ReceptionistId.ShouldBe(_rec);
         (await db.Notifications.CountAsync(n => n.UserId == Pat.UserId && n.Type == NotificationType.Appointment)).ShouldBe(1);
+        (await db.Notifications.SingleAsync(n => n.UserId == Pat.UserId)).AppointmentId.ShouldBe(appt.Id);
         (await db.AuditLogs.CountAsync(a => a.Action == "BookAppointment" && a.EntityId == appt.Id)).ShouldBe(1);
     }
 

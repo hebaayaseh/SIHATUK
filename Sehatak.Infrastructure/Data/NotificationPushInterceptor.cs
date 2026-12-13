@@ -44,15 +44,25 @@ namespace Sehatak.Infrastructure.Data
                 {
                     if (tokens.TryGetValue(notification.UserId, out var token))
                     {
+                        var data = new Dictionary<string, string>
+                        {
+                            ["notificationId"] = notification.Id.ToString(),
+                            ["type"] = notification.Type.ToString()
+                        };
+                        if (notification.AppointmentId != null)
+                            data["appointmentId"] = notification.AppointmentId.Value.ToString();
+                        if (notification.ConsultationId != null)
+                            data["consultationId"] = notification.ConsultationId.Value.ToString();
+                        if (notification.LabRequestId != null)
+                            data["labRequestId"] = notification.LabRequestId.Value.ToString();
+                        if (notification.EventDate != null)
+                            data["eventDate"] = notification.EventDate.Value.ToString("o");
+
                         var ok = await pushSender.SendAsync(
                             token,
                             notification.Type.ToString(),
                             notification.Message,
-                            new Dictionary<string, string>
-                            {
-                                ["notificationId"] = notification.Id.ToString(),
-                                ["type"] = notification.Type.ToString()
-                            });
+                            data);
 
                         if (!ok)
                         {

@@ -47,7 +47,11 @@ namespace Sehatak.Infrastructure.Services.NotificationService
                     Message = n.Message,
                     CreatedAt = n.CreatedAt,
                     isRead = n.IsRead,
-                    NotificationId = n.Id
+                    NotificationId = n.Id,
+                    AppointmentId = n.AppointmentId,
+                    ConsultationId = n.ConsultationId,
+                    LabRequestId = n.LabRequestId,
+                    EventDate = n.EventDate
                     
                 });
             return await query.ToPagedResultAsync(request.PageNumber, request.PageSize);
@@ -86,7 +90,11 @@ namespace Sehatak.Infrastructure.Services.NotificationService
                 CreatedAt = notification.CreatedAt,
                 isRead = notification.IsRead,
                 Message = notification.Message,
-                Type = notification.Type.ToString()
+                Type = notification.Type.ToString(),
+                AppointmentId = notification.AppointmentId,
+                ConsultationId = notification.ConsultationId,
+                LabRequestId = notification.LabRequestId,
+                EventDate = notification.EventDate
             };
         }
 

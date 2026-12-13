@@ -7,7 +7,7 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
 {
     public partial class appointmentService
     {
-        private readonly record struct PromotedWaiting(Appointment Appointment, int WaitListId);
+        private readonly record struct PromotedWaiting(Appointment Appointment, int WaitListId, Notification Notification);
 
         
         private static async Task<PromotedWaiting?> PromoteNextWaitingAsync(
@@ -49,16 +49,17 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
                 };
                 db.Appointments.Add(appointment);
 
-                db.Notifications.Add(new Notification
+                // الإشعار بيتضاف من المنادي بعد الحفظ (لما يصير للموعد Id)
+                var notification = new Notification
                 {
                     UserId = candidate.Patient.NotifiableUserId,
                     Type = NotificationType.Appointment,
                     IsRead = false,
                     CreatedAt = DateTime.UtcNow,
-                    Message = $"توفر لك موعد في تاريخ {date} في الوقت {slot}"
-                });
-
-                return new PromotedWaiting(appointment, candidate.Id);
+                    Message = $"توفر لك موعد في تاريخ {date} في الوقت {slot}",
+                    EventDate = NotificationLink.At(date, slot)
+                };
+                return new PromotedWaiting(appointment, candidate.Id, notification);
             }
 
             return null;

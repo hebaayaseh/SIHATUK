@@ -71,6 +71,10 @@ public class BookAppointmentTests(SqlServerFixture fx) : IAsyncLifetime
 
         var note = await db.Notifications.SingleAsync(n => n.UserId == _pat.UserId);
         note.Type.ShouldBe(NotificationType.Appointment);
+        note.AppointmentId.ShouldBe(appt.Id);
+        note.EventDate.ShouldBe(_date.ToDateTime(S0930));
+        note.ConsultationId.ShouldBeNull();
+        note.LabRequestId.ShouldBeNull();
 
         (await db.AuditLogs.CountAsync(a => a.Action == "BookAppointment" && a.EntityId == appt.Id)).ShouldBe(1);
     }

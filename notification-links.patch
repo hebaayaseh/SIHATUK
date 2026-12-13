@@ -1,0 +1,535 @@
+diff --git a/Sehatak.Application/DTOs/NotificatiionDto/GetNotificatioResponseDto.cs b/Sehatak.Application/DTOs/NotificatiionDto/GetNotificatioResponseDto.cs
+index 838a414..89d0bd3 100644
+--- a/Sehatak.Application/DTOs/NotificatiionDto/GetNotificatioResponseDto.cs
++++ b/Sehatak.Application/DTOs/NotificatiionDto/GetNotificatioResponseDto.cs
+@@ -9,5 +9,10 @@ namespace Sehatak.Application.DTOs.NotificatiionDto
+         public string Message { get; set; }
+         public bool isRead { get; set; }
+         public DateTime CreatedAt { get; set; }
++
++        public int? AppointmentId { get; set; }
++        public int? ConsultationId { get; set; }
++        public int? LabRequestId { get; set; }
++        public DateTime? EventDate { get; set; }
+     }
+ }
+diff --git a/Sehatak.Application/DTOs/NotificatiionDto/NotificationSummaryDto.cs b/Sehatak.Application/DTOs/NotificatiionDto/NotificationSummaryDto.cs
+index fea30d2..f1f4b25 100644
+--- a/Sehatak.Application/DTOs/NotificatiionDto/NotificationSummaryDto.cs
++++ b/Sehatak.Application/DTOs/NotificatiionDto/NotificationSummaryDto.cs
+@@ -9,5 +9,10 @@ namespace Sehatak.Application.DTOs.NotificatiionDto
+         public string Message {  get; set; }
+         public bool isRead { get; set; }
+         public DateTime CreatedAt { get; set; }
++
++        public int? AppointmentId { get; set; }
++        public int? ConsultationId { get; set; }
++        public int? LabRequestId { get; set; }
++        public DateTime? EventDate { get; set; }
+     }
+ }
+diff --git a/Sehatak.Domain/Entities/TenantEntities/Notification.cs b/Sehatak.Domain/Entities/TenantEntities/Notification.cs
+index 29efd13..e470405 100644
+--- a/Sehatak.Domain/Entities/TenantEntities/Notification.cs
++++ b/Sehatak.Domain/Entities/TenantEntities/Notification.cs
+@@ -18,6 +18,11 @@ namespace Sehatak.Domain.Entities.TenantEntities
+ 
+         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+ 
++        public int? AppointmentId { get; set; }
++        public int? ConsultationId { get; set; }
++        public int? LabRequestId { get; set; }
++        public DateTime? EventDate { get; set; }
++
+         //  Navigation Properties :
+         public User User { get; set; } = null!;
+     }
+diff --git a/Sehatak.Infrastructure/Data/NotificationLink.cs b/Sehatak.Infrastructure/Data/NotificationLink.cs
+new file mode 100644
+index 0000000..f81ecee
+--- /dev/null
++++ b/Sehatak.Infrastructure/Data/NotificationLink.cs
+@@ -0,0 +1,11 @@
++namespace Sehatak.Infrastructure.Data
++{
++    /// <summary>
++    /// يبني قيمة EventDate للإشعارات (تاريخ ووقت الموعد بتوقيت المركز).
++    /// </summary>
++    public static class NotificationLink
++    {
++        public static DateTime At(DateOnly date, TimeOnly? time = null)
++            => date.ToDateTime(time ?? TimeOnly.MinValue);
++    }
++}
+diff --git a/Sehatak.Infrastructure/Data/NotificationPushInterceptor.cs b/Sehatak.Infrastructure/Data/NotificationPushInterceptor.cs
+index 3a3ad66..f9863dc 100644
+--- a/Sehatak.Infrastructure/Data/NotificationPushInterceptor.cs
++++ b/Sehatak.Infrastructure/Data/NotificationPushInterceptor.cs
+@@ -44,15 +44,25 @@ namespace Sehatak.Infrastructure.Data
+                 {
+                     if (tokens.TryGetValue(notification.UserId, out var token))
+                     {
++                        var data = new Dictionary<string, string>
++                        {
++                            ["notificationId"] = notification.Id.ToString(),
++                            ["type"] = notification.Type.ToString()
++                        };
++                        if (notification.AppointmentId != null)
++                            data["appointmentId"] = notification.AppointmentId.Value.ToString();
++                        if (notification.ConsultationId != null)
++                            data["consultationId"] = notification.ConsultationId.Value.ToString();
++                        if (notification.LabRequestId != null)
++                            data["labRequestId"] = notification.LabRequestId.Value.ToString();
++                        if (notification.EventDate != null)
++                            data["eventDate"] = notification.EventDate.Value.ToString("o");
++
+                         var ok = await pushSender.SendAsync(
+                             token,
+                             notification.Type.ToString(),
+                             notification.Message,
+-                            new Dictionary<string, string>
+-                            {
+-                                ["notificationId"] = notification.Id.ToString(),
+-                                ["type"] = notification.Type.ToString()
+-                            });
++                            data);
+ 
+                         if (!ok)
+                         {
+diff --git a/Sehatak.Infrastructure/Services/AddStaffService/DoctorDailyHoursService.cs b/Sehatak.Infrastructure/Services/AddStaffService/DoctorDailyHoursService.cs
+index e0dbe22..afffb57 100644
+--- a/Sehatak.Infrastructure/Services/AddStaffService/DoctorDailyHoursService.cs
++++ b/Sehatak.Infrastructure/Services/AddStaffService/DoctorDailyHoursService.cs
+@@ -209,6 +209,8 @@ namespace Sehatak.Infrastructure.Services.AddStaff
+                 {
+                     UserId = appointment.Patient.NotifiableUserId,
+                     Message = "نحيطكم علمًا بأنه تم إلغاء موعدكم اليوم. يرجى حجز موعد جديد.",
++                    AppointmentId = appointment.Id,
++                    EventDate = NotificationLink.At(appointment.appointmentDate, appointment.timeSlot),
+                     CreatedAt = DateTime.UtcNow,
+                     Type = NotificationType.Cancellation,
+                     IsRead = false
+@@ -416,6 +418,8 @@ namespace Sehatak.Infrastructure.Services.AddStaff
+                 {
+                     UserId = appointment.Patient.NotifiableUserId,
+                     Message = "تم تغيير مواعيد دوام الطبيب، يرجى إعادة جدولة الموعد في أقرب وقت",
++                    AppointmentId = appointment.Id,
++                    EventDate = NotificationLink.At(appointment.appointmentDate, appointment.timeSlot),
+                     CreatedAt = DateTime.UtcNow,
+                     Type = NotificationType.Cancellation,
+                     IsRead = false
+diff --git a/Sehatak.Infrastructure/Services/AppointmentService/AppointmentService.Waitlist.cs b/Sehatak.Infrastructure/Services/AppointmentService/AppointmentService.Waitlist.cs
+index 6f91520..c4c2d17 100644
+--- a/Sehatak.Infrastructure/Services/AppointmentService/AppointmentService.Waitlist.cs
++++ b/Sehatak.Infrastructure/Services/AppointmentService/AppointmentService.Waitlist.cs
+@@ -5,6 +5,7 @@ using Sehatak.Application.DTOs.AppointmentDto;
+ using Sehatak.Domain.Entities.TenantEntities;
+ using Sehatak.Domain.Enums;
+ using Sehatak.Domain.Enums.SharedEnums;
++using Sehatak.Infrastructure.Data;
+ 
+ namespace Sehatak.Infrastructure.Services.AppointmentService
+ {
+@@ -181,7 +182,9 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
+                 Type = NotificationType.Appointment,
+                 IsRead = false,
+                 CreatedAt = DateTime.UtcNow,
+-                Message = $"تم إدخالك من قائمة الانتظار: موعدك بتاريخ {date} الساعة {slot}."
++                Message = $"تم إدخالك من قائمة الانتظار: موعدك بتاريخ {date} الساعة {slot}.",
++                AppointmentId = appointment.Id,
++                EventDate = NotificationLink.At(date, slot)
+             });
+ 
+             var auditEntry = auditLog.Build("EnterFromWaitlist", "Appointment", appointment.Id,
+diff --git a/Sehatak.Infrastructure/Services/AppointmentService/AppointmentService.WaitlistPromotion.cs b/Sehatak.Infrastructure/Services/AppointmentService/AppointmentService.WaitlistPromotion.cs
+index b22677f..ce6aa6f 100644
+--- a/Sehatak.Infrastructure/Services/AppointmentService/AppointmentService.WaitlistPromotion.cs
++++ b/Sehatak.Infrastructure/Services/AppointmentService/AppointmentService.WaitlistPromotion.cs
+@@ -7,7 +7,7 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
+ {
+     public partial class appointmentService
+     {
+-        private readonly record struct PromotedWaiting(Appointment Appointment, int WaitListId);
++        private readonly record struct PromotedWaiting(Appointment Appointment, int WaitListId, Notification Notification);
+ 
+         
+         private static async Task<PromotedWaiting?> PromoteNextWaitingAsync(
+@@ -49,16 +49,17 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
+                 };
+                 db.Appointments.Add(appointment);
+ 
+-                db.Notifications.Add(new Notification
++                // الإشعار بيتضاف من المنادي بعد الحفظ (لما يصير للموعد Id)
++                var notification = new Notification
+                 {
+                     UserId = candidate.Patient.NotifiableUserId,
+                     Type = NotificationType.Appointment,
+                     IsRead = false,
+                     CreatedAt = DateTime.UtcNow,
+-                    Message = $"توفر لك موعد في تاريخ {date} في الوقت {slot}"
+-                });
+-
+-                return new PromotedWaiting(appointment, candidate.Id);
++                    Message = $"توفر لك موعد في تاريخ {date} في الوقت {slot}",
++                    EventDate = NotificationLink.At(date, slot)
++                };
++                return new PromotedWaiting(appointment, candidate.Id, notification);
+             }
+ 
+             return null;
+diff --git a/Sehatak.Infrastructure/Services/AppointmentService/appointmentService.cs b/Sehatak.Infrastructure/Services/AppointmentService/appointmentService.cs
+index a53536a..23d805b 100644
+--- a/Sehatak.Infrastructure/Services/AppointmentService/appointmentService.cs
++++ b/Sehatak.Infrastructure/Services/AppointmentService/appointmentService.cs
+@@ -299,17 +299,19 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
+                 newAppointment.IsFollowUp = true;
+             }
+ 
++            await db.SaveChangesAsync();
++
+             await db.Notifications.AddAsync(new Notification
+             {
+                 UserId = patient.userId!.Value,
+                 Type = NotificationType.Appointment,
+                 IsRead = false,
+                 CreatedAt = DateTime.UtcNow,
+-                Message = $"تم حجز موعد لك بتاريخ {request.dateOnly} الساعة {request.timeSlot} بنجاح."
++                Message = $"تم حجز موعد لك بتاريخ {request.dateOnly} الساعة {request.timeSlot} بنجاح.",
++                AppointmentId = newAppointment.Id,
++                EventDate = NotificationLink.At(request.dateOnly, request.timeSlot)
+             });
+ 
+-            await db.SaveChangesAsync();
+-
+             var auditEntry = auditLog.Build("BookAppointment", "Appointment", newAppointment.Id,
+                 newValue: new { newAppointment.doctorId, newAppointment.patientId, newAppointment.appointmentDate, newAppointment.timeSlot });
+ 
+@@ -411,6 +413,8 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
+                 {
+                     UserId = bookedSlot.Patient.NotifiableUserId,
+                     Message = "نأسف لإبلاغكم بإلغاء موعدكم من قبل الطبيب. يرجى حجز موعد جديد.",
++                    AppointmentId = bookedSlot.Id,
++                    EventDate = NotificationLink.At(bookedSlot.appointmentDate, bookedSlot.timeSlot),
+                     CreatedAt = DateTime.UtcNow,
+                     Type = NotificationType.Cancellation,
+                     IsRead = false
+@@ -512,7 +516,9 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
+                 Type = NotificationType.Cancellation,
+                 IsRead = false,
+                 CreatedAt = DateTime.UtcNow,
+-                Message = "الغاء موعد."
++                Message = "الغاء موعد.",
++                AppointmentId = appointment.Id,
++                EventDate = NotificationLink.At(appointment.appointmentDate, appointment.timeSlot)
+             });
+ 
+             using var promotionTx = await db.Database.BeginTransactionAsync();
+@@ -541,6 +547,9 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
+                 await db.Waitlists
+                     .Where(w => w.Id == promoted.Value.WaitListId)
+                     .ExecuteUpdateAsync(s => s.SetProperty(w => w.PromotedAppointmentId, (int?)promoted.Value.Appointment.Id));
++                promoted.Value.Notification.AppointmentId = promoted.Value.Appointment.Id;
++                db.Notifications.Add(promoted.Value.Notification);
++                await db.SaveChangesAsync();
+             }
+ 
+             await promotionTx.CommitAsync();
+@@ -699,7 +708,9 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
+                 IsRead = false,
+                 CreatedAt = DateTime.UtcNow,
+                 Message = "تم اعادة جدولة موعدك بنجاح.",
+-                Type = NotificationType.Appointment
++                Type = NotificationType.Appointment,
++                AppointmentId = appintment.Id,
++                EventDate = NotificationLink.At(request.date, request.timeSlot)
+             });
+ 
+             var auditEntry = auditLog.Build("RescheduleAppointment", "Appointment", appintment.Id,
+@@ -1164,17 +1175,19 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
+                 newAppointment.IsFollowUp = true;
+             }
+ 
++            await db.SaveChangesAsync();
++
+             await db.Notifications.AddAsync(new Notification
+             {
+                 UserId = patient.userId!.Value,
+                 Type = NotificationType.Appointment,
+                 IsRead = false,
+                 CreatedAt = DateTime.UtcNow,
+-                Message = $"تم حجز موعد لك بتاريخ {request.dateOnly} الساعة {request.timeSlot} من قبل الاستقبال."
++                Message = $"تم حجز موعد لك بتاريخ {request.dateOnly} الساعة {request.timeSlot} من قبل الاستقبال.",
++                AppointmentId = newAppointment.Id,
++                EventDate = NotificationLink.At(request.dateOnly, request.timeSlot)
+             });
+ 
+-            await db.SaveChangesAsync();
+-
+             var auditEntry = auditLog.Build("BookAppointment", "Appointment", newAppointment.Id,
+                 newValue: new { newAppointment.doctorId, newAppointment.patientId, newAppointment.appointmentDate, newAppointment.timeSlot });
+ 
+@@ -1274,7 +1287,9 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
+                 Type = NotificationType.Cancellation,
+                 IsRead = false,
+                 CreatedAt = DateTime.UtcNow,
+-                Message = "الغاء موعد."
++                Message = "الغاء موعد.",
++                AppointmentId = appointment.Id,
++                EventDate = NotificationLink.At(appointment.appointmentDate, appointment.timeSlot)
+             });
+ 
+             using var promotionTx = await db.Database.BeginTransactionAsync();
+@@ -1302,6 +1317,9 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
+                 await db.Waitlists
+                     .Where(w => w.Id == promoted.Value.WaitListId)
+                     .ExecuteUpdateAsync(s => s.SetProperty(w => w.PromotedAppointmentId, (int?)promoted.Value.Appointment.Id));
++                promoted.Value.Notification.AppointmentId = promoted.Value.Appointment.Id;
++                db.Notifications.Add(promoted.Value.Notification);
++                await db.SaveChangesAsync();
+             }
+ 
+             await promotionTx.CommitAsync();
+@@ -1467,7 +1485,9 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
+                 IsRead = false,
+                 CreatedAt = DateTime.UtcNow,
+                 Message = "تم اعادة جدولة موعدك بنجاح.",
+-                Type = NotificationType.Appointment
++                Type = NotificationType.Appointment,
++                AppointmentId = appintment.Id,
++                EventDate = NotificationLink.At(request.date, request.timeSlot)
+             });
+ 
+ 
+diff --git a/Sehatak.Infrastructure/Services/Consultationservice/ConsultationService.cs b/Sehatak.Infrastructure/Services/Consultationservice/ConsultationService.cs
+index 4242e7a..0a349f2 100644
+--- a/Sehatak.Infrastructure/Services/Consultationservice/ConsultationService.cs
++++ b/Sehatak.Infrastructure/Services/Consultationservice/ConsultationService.cs
+@@ -93,7 +93,9 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
+                 Message = "تم إلغاء طلبك للاستشارة.",
+                 Type = NotificationType.Cancellation,
+                 IsRead = false,
+-                CreatedAt = DateTime.UtcNow
++                CreatedAt = DateTime.UtcNow,
++                ConsultationId = consultation.Id,
++                EventDate = consultation.ScheduledAt
+             });
+ 
+             db.Notifications.Add(new Notification
+@@ -102,7 +104,9 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
+                 Message = "قام المريض بإلغاء طلب الاستشارة.",
+                 Type = NotificationType.Cancellation,
+                 IsRead = false,
+-                CreatedAt = DateTime.UtcNow
++                CreatedAt = DateTime.UtcNow,
++                ConsultationId = consultation.Id,
++                EventDate = consultation.ScheduledAt
+             });
+ 
+             var auditEntry =  auditLog.Build
+@@ -169,8 +173,9 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
+                 IsRead = false,
+                 CreatedAt = DateTime.UtcNow,
+                 Message = "تم انهاء استشارتك , يمكنك مراجعة ملفك الطبي لمتابعة التفاصيل.",
+-                Type = NotificationType.Appointment
+-
++                Type = NotificationType.Appointment,
++                ConsultationId = consultation.Id,
++                EventDate = consultation.ScheduledAt
+             });
+ 
+             var auditEntry =  auditLog.Build
+@@ -267,7 +272,9 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
+                 IsRead = false,
+                 CreatedAt = DateTime.UtcNow,
+                 Message = $"تم تأكيد استشارتك عند الطبيب {doctor.user.firstName} {doctor.user.lastName} " +
+-                          $"في الموعد {payment.Consultation.ScheduledAt}.{linkText}"
++                          $"في الموعد {payment.Consultation.ScheduledAt}.{linkText}",
++                ConsultationId = payment.Consultation.Id,
++                EventDate = payment.Consultation.ScheduledAt
+             });
+ 
+ 
+@@ -482,6 +489,8 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
+             using var transaction = await db.Database.BeginTransactionAsync();
+             await db.AddAsync(consultaion);
+ 
++            await db.SaveChangesAsync();
++
+             await db.Notifications
+                 .AddAsync(new Notification
+                 {
+@@ -489,10 +498,9 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
+                     Message = "تم ارسال طلب الاستشارة الى الطبيب , سيصلك الموعد من قبل الطبيب عند الموافقة على الطلب" ,
+                     IsRead = false,
+                     CreatedAt = DateTime.UtcNow,
+-                    Type = NotificationType.Appointment
+-                   
++                    Type = NotificationType.Appointment,
++                    ConsultationId = consultaion.Id
+                 });
+-            await db.SaveChangesAsync();
+ 
+             var auditEntry = auditLog.Build
+                 (
+@@ -725,7 +733,9 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
+                 IsRead = false,
+                 CreatedAt = DateTime.UtcNow,
+                 Message = $"تم رفض إيصال الدفع، يرجى التأكد من البيانات وإعادة الإرسال." +
+-                $"السبب : {rejectionReason}"
++                $"السبب : {rejectionReason}",
++                ConsultationId = payment.Consultation.Id,
++                EventDate = payment.Consultation.ScheduledAt
+             });
+ 
+             var auditEntry = auditLog.Build
+@@ -789,7 +799,8 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
+                 IsRead = false,
+                 CreatedAt = DateTime.UtcNow,
+                 Message = "نأسف، تم رفض طلب الاستشارة من قبل الطبيب." +
+-                $"السبب : {rejectionReason}"
++                $"السبب : {rejectionReason}",
++                ConsultationId = consultation.Id
+             });
+ 
+             var auditEntry = auditLog.Build
+@@ -965,7 +976,9 @@ namespace Sehatak.Infrastructure.Services.Consultationservice
+                 Type = NotificationType.Appointment,
+                 IsRead = false,
+                 CreatedAt = DateTime.UtcNow,
+-                Message = $"تم قبول طلب الاستشارة، الموعد المقترح بتاريخ {scheduledAt}. الرجاء إتمام الدفع لتأكيد الحجز."
++                Message = $"تم قبول طلب الاستشارة، الموعد المقترح بتاريخ {scheduledAt}. الرجاء إتمام الدفع لتأكيد الحجز.",
++                ConsultationId = consultation.Id,
++                EventDate = scheduledAt
+             });
+ 
+ 
+diff --git a/Sehatak.Infrastructure/Services/FollowUpService/FollowUpService.cs b/Sehatak.Infrastructure/Services/FollowUpService/FollowUpService.cs
+index 7bff8b5..3c2ecd2 100644
+--- a/Sehatak.Infrastructure/Services/FollowUpService/FollowUpService.cs
++++ b/Sehatak.Infrastructure/Services/FollowUpService/FollowUpService.cs
+@@ -101,6 +101,10 @@ namespace Sehatak.Infrastructure.Services.FollowUpService
+                 {
+                     UserId = patientInfo.NotifiableUserId,
+                     Message = $"تم تحديد موعد للمتابعة بتاريخ {request.AllowFollowUpDate}.",
++                    AppointmentId = followUp.OriginalAppointmentId,
++                    EventDate = followUp.AllowFollowUpDate != null
++                        ? NotificationLink.At(followUp.AllowFollowUpDate.Value)
++                        : (DateTime?)null,
+                     Type = NotificationType.Appointment,
+                     CreatedAt = now,
+                 });
+@@ -250,6 +254,10 @@ namespace Sehatak.Infrastructure.Services.FollowUpService
+                 {
+                     UserId = patientInfo.NotifiableUserId,
+                     Message = $"تم تعديل موعد المتابعة إلى {request.AllowFollowUpDate}.",
++                    AppointmentId = followUp.OriginalAppointmentId,
++                    EventDate = followUp.AllowFollowUpDate != null
++                        ? NotificationLink.At(followUp.AllowFollowUpDate.Value)
++                        : (DateTime?)null,
+                     CreatedAt = now,
+                     Type = NotificationType.Appointment,
+                 });
+@@ -409,6 +417,10 @@ namespace Sehatak.Infrastructure.Services.FollowUpService
+                 {
+                     UserId = appointment.Patient.NotifiableUserId,
+                     Message = $"تم تحديد موعد للمتابعة بتاريخ {request.AllowFollowUpDate}.",
++                    AppointmentId = followUp.OriginalAppointmentId,
++                    EventDate = followUp.AllowFollowUpDate != null
++                        ? NotificationLink.At(followUp.AllowFollowUpDate.Value)
++                        : (DateTime?)null,
+                     Type = NotificationType.Appointment,
+                     CreatedAt = now,
+                 });
+@@ -563,6 +575,10 @@ namespace Sehatak.Infrastructure.Services.FollowUpService
+                 {
+                     UserId = info.NotifiableUserId,
+                     Message = $"تم تعديل موعد المتابعة إلى {request.AllowFollowUpDate}.",
++                    AppointmentId = followUp.OriginalAppointmentId,
++                    EventDate = followUp.AllowFollowUpDate != null
++                        ? NotificationLink.At(followUp.AllowFollowUpDate.Value)
++                        : (DateTime?)null,
+                     CreatedAt = DateTime.UtcNow,
+                     Type = NotificationType.Appointment,
+                 });
+diff --git a/Sehatak.Infrastructure/Services/LabService/LabService.cs b/Sehatak.Infrastructure/Services/LabService/LabService.cs
+index 15ec4f6..14d11f1 100644
+--- a/Sehatak.Infrastructure/Services/LabService/LabService.cs
++++ b/Sehatak.Infrastructure/Services/LabService/LabService.cs
+@@ -611,6 +611,7 @@ namespace Sehatak.Infrastructure.Services.LabService
+                 {
+                     UserId = labRequest.Patient.NotifiableUserId,
+                     Message = "تم رفع نتائج التحليل بالكامل.",
++                    LabRequestId = labRequest.Id,
+                     Type = NotificationType.LabResult,
+                     CreatedAt = DateTime.UtcNow,
+                     IsRead = false
+diff --git a/Sehatak.Infrastructure/Services/NotificationService/NotificationService.cs b/Sehatak.Infrastructure/Services/NotificationService/NotificationService.cs
+index 5dcfc74..5f2b45e 100644
+--- a/Sehatak.Infrastructure/Services/NotificationService/NotificationService.cs
++++ b/Sehatak.Infrastructure/Services/NotificationService/NotificationService.cs
+@@ -47,7 +47,11 @@ namespace Sehatak.Infrastructure.Services.NotificationService
+                     Message = n.Message,
+                     CreatedAt = n.CreatedAt,
+                     isRead = n.IsRead,
+-                    NotificationId = n.Id
++                    NotificationId = n.Id,
++                    AppointmentId = n.AppointmentId,
++                    ConsultationId = n.ConsultationId,
++                    LabRequestId = n.LabRequestId,
++                    EventDate = n.EventDate
+                     
+                 });
+             return await query.ToPagedResultAsync(request.PageNumber, request.PageSize);
+@@ -86,7 +90,11 @@ namespace Sehatak.Infrastructure.Services.NotificationService
+                 CreatedAt = notification.CreatedAt,
+                 isRead = notification.IsRead,
+                 Message = notification.Message,
+-                Type = notification.Type.ToString()
++                Type = notification.Type.ToString(),
++                AppointmentId = notification.AppointmentId,
++                ConsultationId = notification.ConsultationId,
++                LabRequestId = notification.LabRequestId,
++                EventDate = notification.EventDate
+             };
+         }
+ 
+diff --git a/Sehatak.Infrastructure/Services/SuperAdminService/Background/AppointmentReminderJob.cs b/Sehatak.Infrastructure/Services/SuperAdminService/Background/AppointmentReminderJob.cs
+index bd9d51e..d09ee7a 100644
+--- a/Sehatak.Infrastructure/Services/SuperAdminService/Background/AppointmentReminderJob.cs
++++ b/Sehatak.Infrastructure/Services/SuperAdminService/Background/AppointmentReminderJob.cs
+@@ -128,6 +128,8 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.Background
+                         {
+                             UserId = appointment.Patient.NotifiableUserId,
+                             Message = $"تذكير: عندك موعد اليوم الساعة {slot:HH:mm}.",
++                            AppointmentId = appointment.Id,
++                            EventDate = NotificationLink.At(appointment.appointmentDate, slot),
+                             CreatedAt = DateTime.UtcNow,
+                             Type = NotificationType.Reminder,
+                             IsRead = false
+diff --git a/Sehatak.Tests/tests/Sehatak.IntegrationTests/Appointments/BookAppointmentTests.cs b/Sehatak.Tests/tests/Sehatak.IntegrationTests/Appointments/BookAppointmentTests.cs
+index a89b7a7..7f31843 100644
+--- a/Sehatak.Tests/tests/Sehatak.IntegrationTests/Appointments/BookAppointmentTests.cs
++++ b/Sehatak.Tests/tests/Sehatak.IntegrationTests/Appointments/BookAppointmentTests.cs
+@@ -71,6 +71,10 @@ public class BookAppointmentTests(SqlServerFixture fx) : IAsyncLifetime
+ 
+         var note = await db.Notifications.SingleAsync(n => n.UserId == _pat.UserId);
+         note.Type.ShouldBe(NotificationType.Appointment);
++        note.AppointmentId.ShouldBe(appt.Id);
++        note.EventDate.ShouldBe(_date.ToDateTime(S0930));
++        note.ConsultationId.ShouldBeNull();
++        note.LabRequestId.ShouldBeNull();
+ 
+         (await db.AuditLogs.CountAsync(a => a.Action == "BookAppointment" && a.EntityId == appt.Id)).ShouldBe(1);
+     }
+diff --git a/Sehatak.Tests/tests/Sehatak.IntegrationTests/Appointments/ReceptionistBookAppointmentTests.cs b/Sehatak.Tests/tests/Sehatak.IntegrationTests/Appointments/ReceptionistBookAppointmentTests.cs
+index 5b6ce28..cec92db 100644
+--- a/Sehatak.Tests/tests/Sehatak.IntegrationTests/Appointments/ReceptionistBookAppointmentTests.cs
++++ b/Sehatak.Tests/tests/Sehatak.IntegrationTests/Appointments/ReceptionistBookAppointmentTests.cs
+@@ -42,6 +42,7 @@ public class ReceptionistBookAppointmentTests(SqlServerFixture fx) : Appointment
+         appt.appointmentStatus.ShouldBe(AppointmentStatus.Confirmed);
+         appt.ReceptionistId.ShouldBe(_rec);
+         (await db.Notifications.CountAsync(n => n.UserId == Pat.UserId && n.Type == NotificationType.Appointment)).ShouldBe(1);
++        (await db.Notifications.SingleAsync(n => n.UserId == Pat.UserId)).AppointmentId.ShouldBe(appt.Id);
+         (await db.AuditLogs.CountAsync(a => a.Action == "BookAppointment" && a.EntityId == appt.Id)).ShouldBe(1);
+     }
+ 

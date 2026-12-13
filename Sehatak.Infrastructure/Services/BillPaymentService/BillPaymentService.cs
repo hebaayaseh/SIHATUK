@@ -73,6 +73,7 @@ namespace Sehatak.Infrastructure.Services.BillPaymentService
                     DoctorName = a.Appointment != null
                         ? a.Appointment.Doctor.user.firstName + " " + a.Appointment.Doctor.user.lastName
                         : null,
+                    DoctorId = a.Appointment != null ? a.Appointment.Doctor.Id : null,
                     DepartmentName = a.Appointment != null ? a.Appointment.Doctor.department.Name : null,
                     CenterName = centerName,
                     AppointmentDate = a.Appointment != null ? a.Appointment.appointmentDate : (DateOnly?)null,
@@ -157,6 +158,7 @@ namespace Sehatak.Infrastructure.Services.BillPaymentService
                     DoctorName = a.Consultation != null
                         ? a.Consultation.Doctor.user.firstName + " " + a.Consultation.Doctor.user.lastName
                         : null,
+                    DoctorId = a.Consultation != null ? a.Consultation.DoctorId : null,
                     CenterName = centerName,
                     Title = title,
                     ConsultationStatus = a.Consultation != null ? a.Consultation.Status : (ConsultationStatus?)null,
@@ -264,6 +266,7 @@ namespace Sehatak.Infrastructure.Services.BillPaymentService
                     DoctorName = a.LabRequest != null && a.LabRequest.DoctorId != null
                         ? a.LabRequest.Doctor.user.firstName + " " + a.LabRequest.Doctor.user.lastName
                         : null,
+                    DoctorId = a.LabRequest != null ? a.LabRequest.DoctorId : null,
                     CenterName = centerName,
                     LabStatus = a.LabRequest != null ? a.LabRequest.Status.ToString() : null,
                     RequestedAt = a.LabRequest != null ? a.LabRequest.RequstedAt : (DateTime?)null,
@@ -298,6 +301,7 @@ namespace Sehatak.Infrastructure.Services.BillPaymentService
                     DoctorName = l.DoctorId != null
                         ? l.Doctor.user.firstName + " " + l.Doctor.user.lastName
                         : null,
+                    DoctorId = l.DoctorId != null ? l.DoctorId : null,
                     CenterName = centerName,
                     LabStatus = l.Status.ToString(),
                     RequestedAt = l.RequstedAt,

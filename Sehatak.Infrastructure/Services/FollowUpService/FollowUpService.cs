@@ -101,6 +101,10 @@ namespace Sehatak.Infrastructure.Services.FollowUpService
                 {
                     UserId = patientInfo.NotifiableUserId,
                     Message = $"تم تحديد موعد للمتابعة بتاريخ {request.AllowFollowUpDate}.",
+                    AppointmentId = followUp.OriginalAppointmentId,
+                    EventDate = followUp.AllowFollowUpDate != null
+                        ? NotificationLink.At(followUp.AllowFollowUpDate.Value)
+                        : (DateTime?)null,
                     Type = NotificationType.Appointment,
                     CreatedAt = now,
                 });
@@ -250,6 +254,10 @@ namespace Sehatak.Infrastructure.Services.FollowUpService
                 {
                     UserId = patientInfo.NotifiableUserId,
                     Message = $"تم تعديل موعد المتابعة إلى {request.AllowFollowUpDate}.",
+                    AppointmentId = followUp.OriginalAppointmentId,
+                    EventDate = followUp.AllowFollowUpDate != null
+                        ? NotificationLink.At(followUp.AllowFollowUpDate.Value)
+                        : (DateTime?)null,
                     CreatedAt = now,
                     Type = NotificationType.Appointment,
                 });
@@ -409,6 +417,10 @@ namespace Sehatak.Infrastructure.Services.FollowUpService
                 {
                     UserId = appointment.Patient.NotifiableUserId,
                     Message = $"تم تحديد موعد للمتابعة بتاريخ {request.AllowFollowUpDate}.",
+                    AppointmentId = followUp.OriginalAppointmentId,
+                    EventDate = followUp.AllowFollowUpDate != null
+                        ? NotificationLink.At(followUp.AllowFollowUpDate.Value)
+                        : (DateTime?)null,
                     Type = NotificationType.Appointment,
                     CreatedAt = now,
                 });
@@ -563,6 +575,10 @@ namespace Sehatak.Infrastructure.Services.FollowUpService
                 {
                     UserId = info.NotifiableUserId,
                     Message = $"تم تعديل موعد المتابعة إلى {request.AllowFollowUpDate}.",
+                    AppointmentId = followUp.OriginalAppointmentId,
+                    EventDate = followUp.AllowFollowUpDate != null
+                        ? NotificationLink.At(followUp.AllowFollowUpDate.Value)
+                        : (DateTime?)null,
                     CreatedAt = DateTime.UtcNow,
                     Type = NotificationType.Appointment,
                 });

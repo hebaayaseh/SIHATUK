@@ -131,6 +131,8 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.Background
                         {
                             UserId = appointment.Patient.NotifiableUserId,
                             Message = $"تذكير: عندك موعد اليوم الساعة {slot:HH:mm}.",
+                            AppointmentId = appointment.Id,
+                            EventDate = NotificationLink.At(appointment.appointmentDate, slot),
                             CreatedAt = DateTime.UtcNow,
                             Type = NotificationType.Reminder,
                             IsRead = false

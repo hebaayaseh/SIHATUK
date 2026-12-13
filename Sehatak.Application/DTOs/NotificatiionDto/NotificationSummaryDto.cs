@@ -9,5 +9,10 @@ namespace Sehatak.Application.DTOs.NotificatiionDto
         public string Message {  get; set; }
         public bool isRead { get; set; }
         public DateTime CreatedAt { get; set; }
+
+        public int? AppointmentId { get; set; }
+        public int? ConsultationId { get; set; }
+        public int? LabRequestId { get; set; }
+        public DateTime? EventDate { get; set; }
     }
 }

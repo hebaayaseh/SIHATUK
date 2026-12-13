@@ -209,6 +209,8 @@ namespace Sehatak.Infrastructure.Services.AddStaff
                 {
                     UserId = appointment.Patient.NotifiableUserId,
                     Message = "نحيطكم علمًا بأنه تم إلغاء موعدكم اليوم. يرجى حجز موعد جديد.",
+                    AppointmentId = appointment.Id,
+                    EventDate = NotificationLink.At(appointment.appointmentDate, appointment.timeSlot),
                     CreatedAt = DateTime.UtcNow,
                     Type = NotificationType.Cancellation,
                     IsRead = false
@@ -416,6 +418,8 @@ namespace Sehatak.Infrastructure.Services.AddStaff
                 {
                     UserId = appointment.Patient.NotifiableUserId,
                     Message = "تم تغيير مواعيد دوام الطبيب، يرجى إعادة جدولة الموعد في أقرب وقت",
+                    AppointmentId = appointment.Id,
+                    EventDate = NotificationLink.At(appointment.appointmentDate, appointment.timeSlot),
                     CreatedAt = DateTime.UtcNow,
                     Type = NotificationType.Cancellation,
                     IsRead = false

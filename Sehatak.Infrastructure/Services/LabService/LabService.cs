@@ -611,6 +611,7 @@ namespace Sehatak.Infrastructure.Services.LabService
                 {
                     UserId = labRequest.Patient.NotifiableUserId,
                     Message = "تم رفع نتائج التحليل بالكامل.",
+                    LabRequestId = labRequest.Id,
                     Type = NotificationType.LabResult,
                     CreatedAt = DateTime.UtcNow,
                     IsRead = false

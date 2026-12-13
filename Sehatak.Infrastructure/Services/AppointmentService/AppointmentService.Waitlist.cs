@@ -5,6 +5,7 @@ using Sehatak.Application.DTOs.AppointmentDto;
 using Sehatak.Domain.Entities.TenantEntities;
 using Sehatak.Domain.Enums;
 using Sehatak.Domain.Enums.SharedEnums;
+using Sehatak.Infrastructure.Data;
 
 namespace Sehatak.Infrastructure.Services.AppointmentService
 {
@@ -181,7 +182,9 @@ namespace Sehatak.Infrastructure.Services.AppointmentService
                 Type = NotificationType.Appointment,
                 IsRead = false,
                 CreatedAt = DateTime.UtcNow,
-                Message = $"تم إدخالك من قائمة الانتظار: موعدك بتاريخ {date} الساعة {slot}."
+                Message = $"تم إدخالك من قائمة الانتظار: موعدك بتاريخ {date} الساعة {slot}.",
+                AppointmentId = appointment.Id,
+                EventDate = NotificationLink.At(date, slot)
             });
 
             var auditEntry = auditLog.Build("EnterFromWaitlist", "Appointment", appointment.Id,
