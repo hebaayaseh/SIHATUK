@@ -36,10 +36,10 @@ namespace Sehatak.API.Controllers.CenterRegistration
         }
 
         [AllowAnonymous]
-        [HttpGet("get-center-request-status/{requsetId}")]
-        public async Task<IActionResult> GetCenterRequestStatus(int requsetId)
+        [HttpGet("get-center-request-status/{requestId}")]
+        public async Task<IActionResult> GetCenterRequestStatus(int requestId)
         {
-            var result = await _registrationService.GetCenterRequestStatusAsync(requsetId);
+            var result = await _registrationService.GetCenterRequestStatusAsync(requestId);
             return Ok(result);
         }
 
