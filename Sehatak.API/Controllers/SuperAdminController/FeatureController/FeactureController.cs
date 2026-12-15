@@ -43,7 +43,7 @@ namespace Sehatak.API.Controllers.SuperAdminController.FeatureOperation
             return Ok(result);
         }
 
-        [Authorize(Policy = "AdminOrAbove")]
+        [AllowAnonymous]
         [CenterAgnostic]
         [HttpGet("superAdminOrAdmin-get-all-feature")]
         public async Task<IActionResult> GetAllFeature([FromQuery] PagedRequest request)

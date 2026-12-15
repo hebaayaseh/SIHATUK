@@ -20,7 +20,7 @@ namespace Sehatak.API.Controllers.SuperAdminAndAdmin.SupscriptionPlans
             this.listOfPlan = listOfPlan;
         }
 
-        [Authorize(Policy = "AdminOrAbove")]
+        [AllowAnonymous]
         [CenterAgnostic]
         [HttpGet("list-of-plan")]
         public async Task<IActionResult> ListOfPlan([FromQuery] PagedRequest request)

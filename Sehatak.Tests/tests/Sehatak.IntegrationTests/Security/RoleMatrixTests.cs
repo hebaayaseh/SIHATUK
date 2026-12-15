@@ -148,7 +148,7 @@ public class RoleMatrixTests
         ("ExpenseController.UpdateExpense", "Admin"),   // PUT admin-update-expense/{centerId}/{expenseId}
         ("FeactureController.ActiveFeature", "SuperAdmin"),   // POST superAdmin-active-feature/{centerId}
         ("FeactureController.AddFeatureToCenter", "SuperAdmin"),   // POST add-feature-to-center/{centerId}
-        ("FeactureController.GetAllFeature", "SuperAdmin|Admin"),   // GET superAdminOrAdmin-get-all-feature
+        ("FeactureController.GetAllFeature", "ANON"),   // GET superAdminOrAdmin-get-all-feature
         ("FeactureController.RemoveFeatureFromCenter", "SuperAdmin"),   // DELETE superAdmin-remove-feature-from-center/{centerId}
         ("FeedbackController.GetFeedbacks", "SuperAdmin"),   // GET superAdmin-get-feedbacks
         ("FeedbackController.GetMyFeedbacks", "AUTH"),   // GET get-my-feedbacks/{centerId}
@@ -204,7 +204,7 @@ public class RoleMatrixTests
         ("PlanController.AssignFeature", "SuperAdmin"),   // POST superAdmin-assign-feature/{planId}
         ("PlanController.EditPlan", "SuperAdmin"),   // POST superAdmin-edit-plan/{planId}
         ("PlanController.GetFeatures", "SuperAdmin|Admin"),   // GET superAdminOrAdmin-get-features/{planId}
-        ("PlanController.ListOfPlan", "SuperAdmin|Admin"),   // GET list-of-plan
+        ("PlanController.ListOfPlan", "ANON"),   // GET list-of-plan
         ("PlanController.SupscriptionPlan", "SuperAdmin"),   // POST superAdmin-supscription-plan
         ("RenewSubscriptionController.CancleSubscription", "Admin"),   // POST cancle-subscription/{centerId}
         ("RenewSubscriptionController.RenewActiveSubscription", "SuperAdmin|Admin"),   // POST renew-active-subscription/{centerId}

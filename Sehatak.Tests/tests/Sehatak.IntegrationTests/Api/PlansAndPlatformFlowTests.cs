@@ -195,8 +195,8 @@ public class PlansAndPlatformFlowTests(SqlServerFixture fx) : OnboardingFlowBase
         var (planId, _) = await NewPlanAsync(super);
         var p = await RegisterVerifyLoginAsync();
 
-        (await GetAsync("/Plan/list-of-plan")).StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
-        (await GetAsync("/Plan/list-of-plan", p.Token)).StatusCode.ShouldBe(HttpStatusCode.Forbidden);
+        (await GetAsync("/Plan/list-of-plan")).StatusCode.ShouldBe(HttpStatusCode.OK);
+        (await GetAsync("/Plan/list-of-plan", p.Token)).StatusCode.ShouldBe(HttpStatusCode.OK);
         (await GetAsync("/Plan/list-of-plan", AdminToken)).StatusCode.ShouldBe(HttpStatusCode.OK);
 
         (await PostAsync("/Plan/superAdmin-supscription-plan", new { Name = "x", Price = 1m, DurationDays = 1 }, AdminToken)).StatusCode.ShouldBe(HttpStatusCode.Forbidden);

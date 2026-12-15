@@ -135,8 +135,8 @@ public class PlatformGapsFlowTests(SqlServerFixture fx) : OnboardingFlowBase(fx)
         (await PostAsync(FeatureUrl(AddTail), body)).StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
 
         (await GetAsync($"{FeatureUrl(ListTail)}?PageNumber=1&PageSize=10", AdminToken)).StatusCode.ShouldBe(HttpStatusCode.OK);
-        (await GetAsync($"{FeatureUrl(ListTail)}?PageNumber=1&PageSize=10", DoctorToken)).StatusCode.ShouldBe(HttpStatusCode.Forbidden);
-        (await GetAsync($"{FeatureUrl(ListTail)}?PageNumber=1&PageSize=10")).StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
+        (await GetAsync($"{FeatureUrl(ListTail)}?PageNumber=1&PageSize=10", DoctorToken)).StatusCode.ShouldBe(HttpStatusCode.OK);
+        (await GetAsync($"{FeatureUrl(ListTail)}?PageNumber=1&PageSize=10")).StatusCode.ShouldBe(HttpStatusCode.OK);
     }
 
     // ---------- pictures ----------
