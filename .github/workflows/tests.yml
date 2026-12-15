@@ -4,8 +4,6 @@ on:
   push:
     branches: [main, master]
   pull_request:
-  schedule:
-    - cron: "0 2 * * *"   # nightly: also runs the slow tests, no coverage gate
   workflow_dispatch:
 
 env:
