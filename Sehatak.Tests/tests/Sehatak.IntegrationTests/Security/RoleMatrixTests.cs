@@ -73,6 +73,7 @@ public class RoleMatrixTests
         ("CenterController.SuspendedCenter", "SuperAdmin"),   // PATCH superAdmin-suspened-center/{centerId}
         ("CenterRegistrationController.ApproveCenterRequest", "SuperAdmin"),   // POST superAdmin-approve-requests/{requestId}
         ("CenterRegistrationController.CenterRequest", "ANON"),   // POST center-registration
+        ("CenterRegistrationController.GetCenterRequestStatus", "ANON"),   // GET get-center-request-status/{requsetId})
         ("CenterRegistrationController.ConfirmRegistrationPayment", "SuperAdmin"),   // POST superAdmin-confirm-payments/{paymentId}
         ("CenterRegistrationController.GetCenterRegistration", "SuperAdmin"),   // GET superAdmin-get-request/{requestId}
         ("CenterRegistrationController.GetCentersRegisteration", "SuperAdmin"),   // GET superAdmin-get-requests

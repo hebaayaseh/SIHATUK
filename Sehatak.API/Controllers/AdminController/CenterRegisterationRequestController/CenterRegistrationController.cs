@@ -35,6 +35,14 @@ namespace Sehatak.API.Controllers.CenterRegistration
             return Ok(new { success = result });
         }
 
+        [AllowAnonymous]
+        [HttpGet("get-center-request-status/{requsetId}")]
+        public async Task<IActionResult> GetCenterRequestStatus(int requsetId)
+        {
+            var result = await _registrationService.GetCenterRequestStatusAsync(requsetId);
+            return Ok(result);
+        }
+
         [Authorize(Policy = "SuperAdminOnly")]
         [HttpGet("superAdmin-get-pending-payments")]
         public async Task<IActionResult> GetPendingRegistrationPayments([FromQuery] PagedRequest request)

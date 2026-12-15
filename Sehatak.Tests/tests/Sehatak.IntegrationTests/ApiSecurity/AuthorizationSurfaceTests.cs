@@ -125,7 +125,8 @@ public class AuthorizationSurfaceTests
     "Login","PatientLogin","Register","PatientActiveProfile","SubmitGuestFeedback",
     // الأربعة الي ضفتلهم AllowAnonymous
     "patient-get-doctors","patient-get-doctor","patient-get-available-doctor-slot",
-    "center-registration","patient-search-centers","superAdminOrAdmin-get-all-feature","list-of-plan"
+    "center-registration","patient-search-centers","superAdminOrAdmin-get-all-feature","list-of-plan","get-center-request-status"
+
 };
         var unexpected = AllActions()
             .Where(a => a.Anonymous)

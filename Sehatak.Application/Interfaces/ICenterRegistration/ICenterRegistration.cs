@@ -16,5 +16,6 @@ namespace Sehatak.Application.Interfaces.CenterRegistrationRequest
         Task<bool> RecordRegistrationPaymentAsync(int requestId, recordPaymentRequestDto request);
         Task<PagedResult<PaymentResponseDto>> GetPendingRegistrationPaymentsAsync(PagedRequest request);
         Task<bool> ConfirmRegistrationPaymentAsync(int paymentId, int superAdminId);
+        Task<CenterRequestStatusResponseDto> GetCenterRequestStatusAsync(int requestId);
     }
 }
