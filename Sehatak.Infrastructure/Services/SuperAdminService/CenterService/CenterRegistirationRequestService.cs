@@ -469,7 +469,8 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
                 Status = registrationRequest.Status.ToString(),
                 RejectionReason = registrationRequest.RejectionReason,
                 CenterName = registrationRequest.CenterName,
-                PaymentStatus = paymentStatus
+                PaymentStatus = paymentStatus,
+                PlanId = registrationRequest.PlanId
             };
         }
     }
