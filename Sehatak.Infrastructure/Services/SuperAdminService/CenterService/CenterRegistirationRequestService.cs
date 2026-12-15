@@ -452,12 +452,24 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
             if (registrationRequest == null)
                 throw new BusinessException("CenterRegistration.NotFound");
 
+            var paymentStatus = await sharedDbContext.subscriptionPayments
+               .Where(p => p.RequestId == requestId)
+               .Select(p => p.RecordedBySuperAdminId != null ? "Confirmed" : "Pending")
+               .FirstOrDefaultAsync();
+
+            if(registrationRequest.Status == CenterRegistrationStatus.Rejected)
+                paymentStatus = "Not Applicable";
+
+            if (paymentStatus == null)
+                paymentStatus = "Not Paid";
+
             return new CenterRequestStatusResponseDto
             { 
                 RequestId = registrationRequest.Id,
                 Status = registrationRequest.Status.ToString(),
                 RejectionReason = registrationRequest.RejectionReason,
                 CenterName = registrationRequest.CenterName,
+                PaymentStatus = paymentStatus
             };
         }
     }

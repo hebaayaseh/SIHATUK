@@ -8,6 +8,7 @@ namespace Sehatak.Application.DTOs.CreateCenterRequestDto
         public string Status { get; set; } = string.Empty;
         public string? RejectionReason { get; set; }
         public string CenterName { get; set; } = string.Empty;
+        public string? PaymentStatus { get; set; }
         
     }
 }
