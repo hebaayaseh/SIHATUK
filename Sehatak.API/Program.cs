@@ -428,6 +428,7 @@ namespace Sehatak.API
             builder.Services.AddScoped<IAdminBulkEmailService, AdminBulkEmailService>();
             builder.Services.AddScoped<IStaffLogin, StaffAuthService>();
             builder.Services.AddScoped<IFinancialReport, FinancialReportService>();
+            builder.Services.AddScoped<ISuperAdminFinancialSummary, SuperAdminFinancialSummaryService>();
             builder.Services.AddScoped<ICenterRegistration, CenterRegistirationRequestService>();
             builder.Services.AddScoped<IDepartmentService, DepartmentsService>();
             builder.Services.AddScoped<IPlan, ListOfPlanService>();

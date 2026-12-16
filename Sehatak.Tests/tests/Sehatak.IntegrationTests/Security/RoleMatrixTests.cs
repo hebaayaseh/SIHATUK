@@ -162,6 +162,7 @@ public class RoleMatrixTests
         ("FeedbackController.SubmitGuestFeedback", "ANON"),   // POST submit-guest-feedback
         ("FeedbackController.UpdateFeedbackStatus", "SuperAdmin"),   // PATCH superAdmin-update-feedback-status/{feedbackId}
         ("FinancialReportController.ExportReport", "SuperAdmin"),   // GET superAdmin-financial-report
+        ("FinancialReportController.FinancialSummary", "SuperAdmin"),   // GET superAdmin-financial-summary
         ("FinancialReportController.FinancialReport", "Admin"),   // GET admin/{centerId}
         ("FinancialReportController.NetProfit", "Admin"),   // GET admin-net-profit/{centerId}
         ("FollowUpController.DoctorAddFollowUpAsync", "Doctor"),   // POST doctor-add-followup/{centerId}

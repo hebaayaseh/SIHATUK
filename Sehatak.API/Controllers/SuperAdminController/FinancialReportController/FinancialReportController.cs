@@ -10,9 +10,11 @@ namespace Sehatak.API.Controllers.SuperAdminController.FinancialReport
     public class FinancialReportController : ControllerBase
     {
         private readonly IFinancialReport financialReport;
-        public FinancialReportController(IFinancialReport financialReport)
+        private readonly ISuperAdminFinancialSummary summary;
+        public FinancialReportController(IFinancialReport financialReport, ISuperAdminFinancialSummary summary)
         {
             this.financialReport = financialReport;
+            this.summary = summary;
         }
         [Authorize(Policy = "SuperAdminOnly")]
         [HttpGet("superAdmin-financial-report")]
@@ -31,6 +33,15 @@ namespace Sehatak.API.Controllers.SuperAdminController.FinancialReport
                 fileName
             );
 
+        }
+
+        /// <summary>Dashboard version of the Excel report. Without month = the whole year, with a per-month breakdown.</summary>
+        [Authorize(Policy = "SuperAdminOnly")]
+        [HttpGet("superAdmin-financial-summary")]
+        public async Task<IActionResult> FinancialSummary([FromQuery] int year, [FromQuery] int? month)
+        {
+            var result = await summary.GetAsync(year, month);
+            return Ok(result);
         }
     }
 }

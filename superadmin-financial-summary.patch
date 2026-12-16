@@ -1,0 +1,195 @@
+diff --git a/Sehatak.API/Controllers/SuperAdminController/FinancialReportController/FinancialReportController.cs b/Sehatak.API/Controllers/SuperAdminController/FinancialReportController/FinancialReportController.cs
+index ec6d279..3dcfed5 100644
+--- a/Sehatak.API/Controllers/SuperAdminController/FinancialReportController/FinancialReportController.cs
++++ b/Sehatak.API/Controllers/SuperAdminController/FinancialReportController/FinancialReportController.cs
+@@ -10,9 +10,11 @@ namespace Sehatak.API.Controllers.SuperAdminController.FinancialReport
+     public class FinancialReportController : ControllerBase
+     {
+         private readonly IFinancialReport financialReport;
+-        public FinancialReportController(IFinancialReport financialReport)
++        private readonly ISuperAdminFinancialSummary summary;
++        public FinancialReportController(IFinancialReport financialReport, ISuperAdminFinancialSummary summary)
+         {
+             this.financialReport = financialReport;
++            this.summary = summary;
+         }
+         [Authorize(Policy = "SuperAdminOnly")]
+         [HttpGet("superAdmin-financial-report")]
+@@ -32,5 +34,14 @@ namespace Sehatak.API.Controllers.SuperAdminController.FinancialReport
+             );
+ 
+         }
++
++        /// <summary>Dashboard version of the Excel report. Without month = the whole year, with a per-month breakdown.</summary>
++        [Authorize(Policy = "SuperAdminOnly")]
++        [HttpGet("superAdmin-financial-summary")]
++        public async Task<IActionResult> FinancialSummary([FromQuery] int year, [FromQuery] int? month)
++        {
++            var result = await summary.GetAsync(year, month);
++            return Ok(result);
++        }
+     }
+ }
+diff --git a/Sehatak.API/Program.cs b/Sehatak.API/Program.cs
+index 34cef81..01bc2c9 100644
+--- a/Sehatak.API/Program.cs
++++ b/Sehatak.API/Program.cs
+@@ -428,6 +428,7 @@ namespace Sehatak.API
+             builder.Services.AddScoped<IAdminBulkEmailService, AdminBulkEmailService>();
+             builder.Services.AddScoped<IStaffLogin, StaffAuthService>();
+             builder.Services.AddScoped<IFinancialReport, FinancialReportService>();
++            builder.Services.AddScoped<ISuperAdminFinancialSummary, SuperAdminFinancialSummaryService>();
+             builder.Services.AddScoped<ICenterRegistration, CenterRegistirationRequestService>();
+             builder.Services.AddScoped<IDepartmentService, DepartmentsService>();
+             builder.Services.AddScoped<IPlan, ListOfPlanService>();
+diff --git a/Sehatak.Application/DTOs/FinancialReportDto/SuperAdminFinancialSummaryDto.cs b/Sehatak.Application/DTOs/FinancialReportDto/SuperAdminFinancialSummaryDto.cs
+new file mode 100644
+index 0000000..3b9a4cb
+--- /dev/null
++++ b/Sehatak.Application/DTOs/FinancialReportDto/SuperAdminFinancialSummaryDto.cs
+@@ -0,0 +1,38 @@
++namespace Sehatak.Application.DTOs.FinancialReport
++{
++    /// <summary>Dashboard version of the super-admin Excel report (monthly or yearly).</summary>
++    public class SuperAdminFinancialSummaryDto
++    {
++        public int Year { get; set; }
++        public int? Month { get; set; }
++
++        /// <summary>Sheet "Payment confirmed": payments confirmed by a super admin.</summary>
++        public CenterAmountsDto ConfirmedPayments { get; set; } = new();
++
++        /// <summary>Sheet "Active Subscription": amounts of subscriptions that started in the period.</summary>
++        public CenterAmountsDto ActiveSubscriptions { get; set; } = new();
++
++        /// <summary>Filled only for a yearly request: one entry per month 1..12.</summary>
++        public List<MonthAmountsDto> Months { get; set; } = new();
++    }
++
++    public class CenterAmountsDto
++    {
++        public decimal Total { get; set; }
++        public int Count { get; set; }
++        public List<CenterAmountItemDto> ByCenter { get; set; } = new();
++    }
++
++    public class CenterAmountItemDto
++    {
++        public string CenterName { get; set; } = string.Empty;
++        public decimal Total { get; set; }
++    }
++
++    public class MonthAmountsDto
++    {
++        public int Month { get; set; }
++        public decimal ConfirmedPayments { get; set; }
++        public decimal ActiveSubscriptions { get; set; }
++    }
++}
+diff --git a/Sehatak.Application/Interfaces/IFinancialReports/ISuperAdminFinancialSummary.cs b/Sehatak.Application/Interfaces/IFinancialReports/ISuperAdminFinancialSummary.cs
+new file mode 100644
+index 0000000..5a7ee0e
+--- /dev/null
++++ b/Sehatak.Application/Interfaces/IFinancialReports/ISuperAdminFinancialSummary.cs
+@@ -0,0 +1,9 @@
++using Sehatak.Application.DTOs.FinancialReport;
++
++namespace Sehatak.Application.Interfaces.IFinancialReports
++{
++    public interface ISuperAdminFinancialSummary
++    {
++        Task<SuperAdminFinancialSummaryDto> GetAsync(int year, int? month);
++    }
++}
+diff --git a/Sehatak.Infrastructure/Services/FinancialReportServices/SuperAdminFinancialSummaryService.cs b/Sehatak.Infrastructure/Services/FinancialReportServices/SuperAdminFinancialSummaryService.cs
+new file mode 100644
+index 0000000..6d47acc
+--- /dev/null
++++ b/Sehatak.Infrastructure/Services/FinancialReportServices/SuperAdminFinancialSummaryService.cs
+@@ -0,0 +1,86 @@
++using Microsoft.EntityFrameworkCore;
++using Sehatak.Application.Common;
++using Sehatak.Application.DTOs.Exceptions;
++using Sehatak.Application.DTOs.FinancialReport;
++using Sehatak.Application.Interfaces.IFinancialReports;
++using Sehatak.Domain.Enums.SharedEnums;
++using Sehatak.Infrastructure.Data;
++
++namespace Sehatak.Infrastructure.Services.FinancialReportServices
++{
++    public class SuperAdminFinancialSummaryService : ISuperAdminFinancialSummary
++    {
++        private readonly SharedDbContext sharedDbContext;
++        public SuperAdminFinancialSummaryService(SharedDbContext sharedDbContext)
++        {
++            this.sharedDbContext = sharedDbContext;
++        }
++
++        public async Task<SuperAdminFinancialSummaryDto> GetAsync(int year, int? month)
++        {
++            // same validation and same period/queries as the Excel report, so the numbers match
++            if (year < 1 || year > 9998)
++                throw new BusinessException("Validation.InvalidYear");
++
++            if (month.HasValue && (month.Value < 1 || month.Value > 12))
++                throw new BusinessException("Validation.InvalidMonth");
++
++            var periodStart = month.HasValue ? new DateTime(year, month.Value, 1) : new DateTime(year, 1, 1);
++            var periodEnd = month.HasValue ? periodStart.AddMonths(1) : periodStart.AddYears(1);
++
++            var fromUtc = ClinicClock.ToUtc(periodStart);
++            var toUtc = ClinicClock.ToUtc(periodEnd);
++            var fromDate = DateOnly.FromDateTime(periodStart);
++            var toDate = DateOnly.FromDateTime(periodEnd);
++
++            var payments = await sharedDbContext.subscriptionPayments
++                .Where(p => p.RecordedBySuperAdminId != null
++                         && p.PaidAt >= fromUtc
++                         && p.PaidAt < toUtc)
++                .Select(p => new { CenterName = p.Center!.Name, p.Amount, p.PaidAt })
++                .ToListAsync();
++
++            var subs = await sharedDbContext.CenterSubscriptions
++                .Where(c => c.Status == SubscriptionStatus.Active
++                         && c.StartDate >= fromDate
++                         && c.StartDate < toDate)
++                .Select(c => new { CenterName = c.Center.Name, c.AmountPaid, c.StartDate })
++                .ToListAsync();
++
++            var result = new SuperAdminFinancialSummaryDto { Year = year, Month = month };
++
++            result.ConfirmedPayments = Build(payments.Select(x => (x.CenterName, x.Amount)));
++            result.ActiveSubscriptions = Build(subs.Select(x => (x.CenterName, x.AmountPaid)));
++
++            if (!month.HasValue)
++            {
++                for (var m = 1; m <= 12; m++)
++                {
++                    result.Months.Add(new MonthAmountsDto
++                    {
++                        Month = m,
++                        ConfirmedPayments = payments.Where(p => ClinicClock.FromUtc(p.PaidAt).Month == m).Sum(p => p.Amount),
++                        ActiveSubscriptions = subs.Where(s => s.StartDate.Month == m).Sum(s => s.AmountPaid)
++                    });
++                }
++            }
++
++            return result;
++        }
++
++        private static CenterAmountsDto Build(IEnumerable<(string CenterName, decimal Amount)> rows)
++        {
++            var list = rows.ToList();
++            return new CenterAmountsDto
++            {
++                Total = list.Sum(x => x.Amount),
++                Count = list.Count,
++                ByCenter = list
++                    .GroupBy(x => x.CenterName)
++                    .Select(g => new CenterAmountItemDto { CenterName = g.Key, Total = g.Sum(x => x.Amount) })
++                    .OrderByDescending(x => x.Total)
++                    .ToList()
++            };
++        }
++    }
++}
