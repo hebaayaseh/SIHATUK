@@ -173,7 +173,11 @@ namespace Sehatak.Infrastructure.Services.FeedbackService
                     FeedbackId = n.FeedbackId,
                     Message = n.Message,
                     IsRead = n.IsRead,
-                    CreatedAt = n.CreatedAt
+                    CreatedAt = n.CreatedAt,
+                    FeedbackType = n.Feedback != null ? n.Feedback.Type.ToString() : null,
+                    FeedbackStatus = n.Feedback != null ? n.Feedback.Status.ToString() : null,
+                    FeedbackSubject = n.Feedback != null ? n.Feedback.Subject : null,
+                    FromUserName = n.Feedback != null ? n.Feedback.SenderName : null
                 });
 
             return await query.ToPagedResultAsync(request.PageNumber, request.PageSize);

@@ -75,5 +75,9 @@ namespace Sehatak.Application.DTOs.FeedbackDto
         public string Message { get; set; } = string.Empty;
         public bool IsRead { get; set; }
         public DateTime CreatedAt { get; set; }
+        public string ?  FeedbackType { get; set; }
+        public string ? FeedbackStatus { get; set; }
+        public string ? FeedbackSubject { get; set; }
+        public string ?FromUserName { get; set; }
     }
 }
