@@ -400,8 +400,8 @@ public class ProfileFlowTests(SqlServerFixture fx) : FlowTestBase(fx)
     [Fact]
     public async Task Super_admin_views_and_renames_his_profile()
     {
-        var (id, email, token) = await SuperAsync();
-        var view = await OkJsonAsync(await GetAsync($"/EditSuperAdminProfile/superAdmin--view-profile/{id}", token));
+        var (_, email, token) = await SuperAsync();
+        var view = await OkJsonAsync(await GetAsync("/EditSuperAdminProfile/superAdmin--view-profile", token));
         view.GetProperty("email").GetString().ShouldBe(email);
         view.GetProperty("name").GetString().ShouldBe("Super Profile");
 
@@ -461,12 +461,12 @@ public class ProfileFlowTests(SqlServerFixture fx) : FlowTestBase(fx)
     [Fact]
     public async Task Super_admin_image_upload_refuses_a_non_image_and_all_super_endpoints_are_for_super_admins_only()
     {
-        var (id, _, token) = await SuperAsync();
+        var (_, _, token) = await SuperAsync();
         var form = new MultipartFormDataContent();
         var file = new ByteArrayContent("this is not an image"u8.ToArray());
         file.Headers.ContentType = new MediaTypeHeaderValue("text/plain");
         form.Add(file, "ImageFile", "note.txt");
-        var req = new HttpRequestMessage(HttpMethod.Put, $"/EditSuperAdminProfile/superAdmin--edit-profile-image/{id}") { Content = form };
+        var req = new HttpRequestMessage(HttpMethod.Put, "/EditSuperAdminProfile/superAdmin--edit-profile-image") { Content = form };
         req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
         (await Http.SendAsync(req)).StatusCode.ShouldBe(HttpStatusCode.BadRequest);
 
