@@ -418,6 +418,7 @@ namespace Sehatak.API
             builder.Services.AddScoped<IAuth, AuthService>();
             builder.Services.AddScoped<IFeature, featureService>();
             builder.Services.AddScoped<ICenter, centerService>();
+            builder.Services.AddScoped<Sehatak.Application.Interfaces.ISuperAdminDashboard.ISuperAdminDashboard, Sehatak.Infrastructure.Services.SuperAdminService.DashboardService.SuperAdminDashboardService>();
             builder.Services.AddScoped<IRenewSubscription, RenewSubscriptionService>();
             builder.Services.AddScoped<IProfile, SuperAdminProfileService>();
             builder.Services.AddScoped<ISubscriptionPayment, SubscriptionPaymentService>();

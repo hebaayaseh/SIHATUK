@@ -1,0 +1,165 @@
+diff --git a/Sehatak.API/Controllers/SuperAdminController/DashboardController/SuperAdminDashboardController.cs b/Sehatak.API/Controllers/SuperAdminController/DashboardController/SuperAdminDashboardController.cs
+new file mode 100644
+index 0000000..032da6f
+--- /dev/null
++++ b/Sehatak.API/Controllers/SuperAdminController/DashboardController/SuperAdminDashboardController.cs
+@@ -0,0 +1,25 @@
++using Microsoft.AspNetCore.Authorization;
++using Microsoft.AspNetCore.Mvc;
++using Sehatak.Application.Interfaces.ISuperAdminDashboard;
++
++namespace Sehatak.API.Controllers.SuperAdminController.Dashboard
++{
++    [ApiController]
++    [Route("[Controller]")]
++    public class SuperAdminDashboardController : ControllerBase
++    {
++        private readonly ISuperAdminDashboard dashboard;
++        public SuperAdminDashboardController(ISuperAdminDashboard dashboard)
++        {
++            this.dashboard = dashboard;
++        }
++
++        [Authorize(Policy = "SuperAdminOnly")]
++        [HttpGet("superAdmin-dashboard")]
++        public async Task<IActionResult> GetDashboard([FromQuery] int centersCount = 5)
++        {
++            var result = await dashboard.GetAsync(centersCount);
++            return Ok(result);
++        }
++    }
++}
+diff --git a/Sehatak.API/Program.cs b/Sehatak.API/Program.cs
+index 01bc2c9..aa32ad5 100644
+--- a/Sehatak.API/Program.cs
++++ b/Sehatak.API/Program.cs
+@@ -418,6 +418,7 @@ namespace Sehatak.API
+             builder.Services.AddScoped<IAuth, AuthService>();
+             builder.Services.AddScoped<IFeature, featureService>();
+             builder.Services.AddScoped<ICenter, centerService>();
++            builder.Services.AddScoped<Sehatak.Application.Interfaces.ISuperAdminDashboard.ISuperAdminDashboard, Sehatak.Infrastructure.Services.SuperAdminService.DashboardService.SuperAdminDashboardService>();
+             builder.Services.AddScoped<IRenewSubscription, RenewSubscriptionService>();
+             builder.Services.AddScoped<IProfile, SuperAdminProfileService>();
+             builder.Services.AddScoped<ISubscriptionPayment, SubscriptionPaymentService>();
+diff --git a/Sehatak.Application/DTOs/SuperAdminDashboardDto/SuperAdminDashboardResponseDto.cs b/Sehatak.Application/DTOs/SuperAdminDashboardDto/SuperAdminDashboardResponseDto.cs
+new file mode 100644
+index 0000000..65707ae
+--- /dev/null
++++ b/Sehatak.Application/DTOs/SuperAdminDashboardDto/SuperAdminDashboardResponseDto.cs
+@@ -0,0 +1,28 @@
++namespace Sehatak.Application.DTOs.SuperAdminDashboardDto
++{
++    public class SuperAdminDashboardResponseDto
++    {
++        public int TotalMedicalCenters { get; set; }
++        public int ActiveMedicalCenters { get; set; }
++        public int SuspendedMedicalCenters { get; set; }
++
++        public int PendingRegistrationRequests { get; set; }
++
++        /// <summary>Payments of registration requests that are still waiting for confirmation.</summary>
++        public int PendingRegistrationPayments { get; set; }
++
++        /// <summary>Payments of existing centers' subscriptions that are still waiting for confirmation.</summary>
++        public int PendingSubscriptionPayments { get; set; }
++
++        /// <summary>The newest centers (default 5).</summary>
++        public List<DashboardCenterItemDto> MedicalCenters { get; set; } = new();
++    }
++
++    public class DashboardCenterItemDto
++    {
++        public int CenterId { get; set; }
++        public string CenterName { get; set; } = string.Empty;
++        public string? LogoUrl { get; set; }
++        public string Status { get; set; } = string.Empty;
++    }
++}
+diff --git a/Sehatak.Application/Interfaces/ISuperAdminDashboard/ISuperAdminDashboard.cs b/Sehatak.Application/Interfaces/ISuperAdminDashboard/ISuperAdminDashboard.cs
+new file mode 100644
+index 0000000..8654dae
+--- /dev/null
++++ b/Sehatak.Application/Interfaces/ISuperAdminDashboard/ISuperAdminDashboard.cs
+@@ -0,0 +1,9 @@
++using Sehatak.Application.DTOs.SuperAdminDashboardDto;
++
++namespace Sehatak.Application.Interfaces.ISuperAdminDashboard
++{
++    public interface ISuperAdminDashboard
++    {
++        Task<SuperAdminDashboardResponseDto> GetAsync(int centersCount);
++    }
++}
+diff --git a/Sehatak.Infrastructure/Services/SuperAdminService/DashboardService/SuperAdminDashboardService.cs b/Sehatak.Infrastructure/Services/SuperAdminService/DashboardService/SuperAdminDashboardService.cs
+new file mode 100644
+index 0000000..741c655
+--- /dev/null
++++ b/Sehatak.Infrastructure/Services/SuperAdminService/DashboardService/SuperAdminDashboardService.cs
+@@ -0,0 +1,67 @@
++using Microsoft.EntityFrameworkCore;
++using Sehatak.Application.DTOs.SuperAdminDashboardDto;
++using Sehatak.Application.Interfaces.ISuperAdminDashboard;
++using Sehatak.Domain.Enums;
++using Sehatak.Domain.Enums.SharedEnums;
++using Sehatak.Infrastructure.Data;
++
++namespace Sehatak.Infrastructure.Services.SuperAdminService.DashboardService
++{
++    public class SuperAdminDashboardService : ISuperAdminDashboard
++    {
++        private readonly SharedDbContext sharedDbContext;
++        public SuperAdminDashboardService(SharedDbContext sharedDbContext)
++        {
++            this.sharedDbContext = sharedDbContext;
++        }
++
++        public async Task<SuperAdminDashboardResponseDto> GetAsync(int centersCount)
++        {
++            centersCount = Math.Clamp(centersCount, 1, 20);
++
++            // one grouped query for the three center counters
++            var byStatus = await sharedDbContext.MedicalCenters
++                .GroupBy(c => c.CenterStatus)
++                .Select(g => new { Status = g.Key, Count = g.Count() })
++                .ToListAsync();
++
++            int Count(CenterStatus s) => byStatus.Where(x => x.Status == s).Sum(x => x.Count);
++
++            var pendingRequests = await sharedDbContext.centerRegistrationRequests
++                .CountAsync(r => r.Status == CenterRegistrationStatus.Pending);
++
++            // same filters as the "pending registration payments" and "pending payments" screens
++            var pendingRegistrationPayments = await sharedDbContext.subscriptionPayments
++                .CountAsync(p => p.RequestId != null
++                              && p.RecordedBySuperAdminId == null
++                              && p.Request!.Status == CenterRegistrationStatus.Pending);
++
++            var pendingSubscriptionPayments = await sharedDbContext.subscriptionPayments
++                .CountAsync(p => p.RecordedBySuperAdminId == null && p.RequestId == null);
++
++            var latest = await sharedDbContext.MedicalCenters
++                .OrderByDescending(c => c.CreatedAt)
++                .ThenByDescending(c => c.Id)
++                .Take(centersCount)
++                .Select(c => new { c.Id, c.Name, c.LogoUrl, c.CenterStatus })
++                .ToListAsync();
++
++            return new SuperAdminDashboardResponseDto
++            {
++                TotalMedicalCenters = byStatus.Sum(x => x.Count),
++                ActiveMedicalCenters = Count(CenterStatus.Active),
++                SuspendedMedicalCenters = Count(CenterStatus.Suspended),
++                PendingRegistrationRequests = pendingRequests,
++                PendingRegistrationPayments = pendingRegistrationPayments,
++                PendingSubscriptionPayments = pendingSubscriptionPayments,
++                MedicalCenters = latest.Select(c => new DashboardCenterItemDto
++                {
++                    CenterId = c.Id,
++                    CenterName = c.Name,
++                    LogoUrl = c.LogoUrl,
++                    Status = c.CenterStatus.ToString()
++                }).ToList()
++            };
++        }
++    }
++}

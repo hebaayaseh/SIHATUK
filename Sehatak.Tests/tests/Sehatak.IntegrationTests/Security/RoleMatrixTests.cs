@@ -164,6 +164,7 @@ public class RoleMatrixTests
         ("FinancialReportController.ExportReport", "SuperAdmin"),   // GET superAdmin-financial-report
         ("FinancialReportController.FinancialSummary", "SuperAdmin"),   // GET superAdmin-financial-summary
         ("FinancialReportController.FinancialReport", "Admin"),   // GET admin/{centerId}
+        ("SuperAdminDashboardController.GetDashboard", "SuperAdmin"),
         ("FinancialReportController.NetProfit", "Admin"),   // GET admin-net-profit/{centerId}
         ("FollowUpController.DoctorAddFollowUpAsync", "Doctor"),   // POST doctor-add-followup/{centerId}
         ("FollowUpController.DoctorGetAllFollowUpAsync", "Doctor"),   // GET doctor-get-followups/{centerId}
