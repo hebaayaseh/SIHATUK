@@ -5,6 +5,7 @@ using Sehatak.Application.Common;
 using Sehatak.Application.DTOs.CentersDto;
 using Sehatak.Application.DTOs.CreateCenterRequestDto;
 using Sehatak.Application.Interfaces.MedicalCenter;
+using Sehatak.Domain.Enums.SharedEnums;
 
 namespace Sehatak.API.Controllers.SuperAdminController.Centers
 {
@@ -43,9 +44,9 @@ namespace Sehatak.API.Controllers.SuperAdminController.Centers
 
         [Authorize(Policy = "SuperAdminOnly")]
         [HttpGet("superAdmin-get-all-centers")]
-        public async Task<IActionResult> GetAllCenters([FromQuery] PagedRequest request)
+        public async Task<IActionResult> GetAllCenters([FromQuery] PagedRequest request, [FromQuery] CenterStatus? status)
         {
-            var result = await centerService.GetListOfCenters(request);
+            var result = await centerService.GetListOfCenters(request, status);
             return Ok(result);
         }
 

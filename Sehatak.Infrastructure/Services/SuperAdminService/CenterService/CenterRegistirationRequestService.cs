@@ -176,14 +176,15 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
             return true;
         }
 
-        public async Task<Application.Common.PagedResult<PaymentResponseDto>> GetPendingRegistrationPaymentsAsync(PagedRequest request)
+        public async Task<Application.Common.PagedResult<PaymentResponseDto>> GetPendingRegistrationPaymentsAsync(PagedRequest request, int? requestId = null)
         {
             var query = sharedDbContext.subscriptionPayments
                 .Where(p => p.RequestId != null
                          && p.RecordedBySuperAdminId == null
-                         && p.Request!.Status == CenterRegistrationStatus.Pending)
+                         && p.Request!.Status == CenterRegistrationStatus.Pending
+                         && (requestId == null || p.RequestId == requestId))
                 .OrderByDescending(p => p.PaidAt)
-                .Select(p => new PaymentResponseDto
+                        .Select(p => new PaymentResponseDto
                 {
                     Id = p.Id,
                     RequestId = p.RequestId,

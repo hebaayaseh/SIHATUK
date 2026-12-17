@@ -45,9 +45,9 @@ namespace Sehatak.API.Controllers.CenterRegistration
 
         [Authorize(Policy = "SuperAdminOnly")]
         [HttpGet("superAdmin-get-pending-payments")]
-        public async Task<IActionResult> GetPendingRegistrationPayments([FromQuery] PagedRequest request)
+        public async Task<IActionResult> GetPendingRegistrationPayments([FromQuery] PagedRequest request, [FromQuery] int? requestId = null)
         {
-            var result = await _registrationService.GetPendingRegistrationPaymentsAsync(request);
+            var result = await _registrationService.GetPendingRegistrationPaymentsAsync(request, requestId);
             return Ok(result);
         }
 

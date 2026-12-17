@@ -235,10 +235,15 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
             };
 
         }
-        public async Task<Application.Common.PagedResult<ListOfCentersResponseDto>> GetListOfCenters(PagedRequest request)
+        public async Task<Application.Common.PagedResult<ListOfCentersResponseDto>> GetListOfCenters(PagedRequest request, CenterStatus? status)
         {
-            var query = sharedDbContext.MedicalCenters
-                .OrderByDescending(c=>c.CreatedAt)
+            var query = sharedDbContext.MedicalCenters.AsQueryable();
+
+            if (status.HasValue)
+                query = query.Where(c => c.CenterStatus == status.Value);
+
+            var projectedQuery = query
+                .OrderByDescending(c => c.CreatedAt)
                 .Select(c => new ListOfCentersResponseDto
                 {
                     Id = c.Id,
@@ -250,11 +255,9 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
                     AddedBySuperAdminId = c.AddedBySuperAdminId,
                     AdminWhatsappNumber = c.AdminWhatsappNumber,
                     Status = c.CenterStatus,
-
                 });
 
-            return await query.ToPagedResultAsync(request.PageNumber, request.PageSize);
-
+            return await projectedQuery.ToPagedResultAsync(request.PageNumber, request.PageSize);
         }
         public async Task<bool> SuspendedCenter(int centerId)
         {

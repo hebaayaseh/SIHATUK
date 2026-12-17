@@ -405,9 +405,9 @@ public class ProfileFlowTests(SqlServerFixture fx) : FlowTestBase(fx)
         view.GetProperty("email").GetString().ShouldBe(email);
         view.GetProperty("name").GetString().ShouldBe("Super Profile");
 
-        var url = $"/EditSuperAdminProfile/superAdmin--edit-name/{id}";
+        var url = $"/EditSuperAdminProfile/superAdmin--edit-name";
         (await SendAsync(HttpMethod.Put, url, token, new { Name = "Super Renamed" })).StatusCode.ShouldBe(HttpStatusCode.OK);
-        (await OkJsonAsync(await GetAsync($"/EditSuperAdminProfile/superAdmin--view-profile/{id}", token))).GetProperty("name").GetString().ShouldBe("Super Renamed");
+        (await OkJsonAsync(await GetAsync($"/EditSuperAdminProfile/superAdmin--view-profile", token))).GetProperty("name").GetString().ShouldBe("Super Renamed");
 
         // same name again and an empty name are refused
         (await SendAsync(HttpMethod.Put, url, token, new { Name = "Super Renamed" })).StatusCode.ShouldBe(HttpStatusCode.BadRequest);
@@ -420,13 +420,13 @@ public class ProfileFlowTests(SqlServerFixture fx) : FlowTestBase(fx)
         var (id, email, token) = await SuperAsync();
         var other = await SuperAsync();
         var newEmail = $"super.new.{Guid.NewGuid():N}@test.local";
-        var req = $"/EditSuperAdminProfile/superAdmin--edit-email/{id}";
+        var req = $"/EditSuperAdminProfile/superAdmin--edit-email";
 
         (await PostAsync(req, new { Email = other.Email }, token)).StatusCode.ShouldBe(HttpStatusCode.BadRequest);
         (await PostAsync(req, new { Email = newEmail }, token)).StatusCode.ShouldBe(HttpStatusCode.OK);
         var code = await SuperCodeAsync(id, "change-email");
 
-        var confirm = $"/EditSuperAdminProfile/superAdmin--confirm-edit-email/{id}";
+        var confirm = $"/EditSuperAdminProfile/superAdmin--confirm-edit-email";
         (await PostAsync(confirm, new { Code = WrongCode(code) }, token)).StatusCode.ShouldBe(HttpStatusCode.BadRequest);
         (await PostAsync(confirm, new { Code = code }, token)).StatusCode.ShouldBe(HttpStatusCode.OK);
 
@@ -440,13 +440,13 @@ public class ProfileFlowTests(SqlServerFixture fx) : FlowTestBase(fx)
         var (id, email, token) = await SuperAsync();
         var refresh = (await OkJsonAsync(await PostAsync("/Auth/superAdmin_login", new { email, password = Pwd }))).GetProperty("refreshToken").GetString()!;
 
-        var req = $"/EditSuperAdminProfile/superAdmin--edit-password/{id}";
+        var req = "/EditSuperAdminProfile/superAdmin--edit-password";
         (await PostAsync(req, new { PasswordHash = NewPwd, ConfirmPassword = "Mismatch1!" }, token)).StatusCode.ShouldBe(HttpStatusCode.BadRequest);
         (await PostAsync(req, new { PasswordHash = Pwd, ConfirmPassword = Pwd }, token)).StatusCode.ShouldBe(HttpStatusCode.BadRequest);
         (await PostAsync(req, new { PasswordHash = NewPwd, ConfirmPassword = NewPwd }, token)).StatusCode.ShouldBe(HttpStatusCode.OK);
         var code = await SuperCodeAsync(id, "change-password");
 
-        var confirm = $"/EditSuperAdminProfile/superAdmin--confirm-edit-password/{id}";
+        var confirm = $"/EditSuperAdminProfile/superAdmin--confirm-edit-password";
         (await PostAsync(confirm, new { Code = WrongCode(code) }, token)).StatusCode.ShouldBe(HttpStatusCode.BadRequest);
         (await RefreshWorksAsync(refresh)).ShouldBeTrue();   // nothing closed yet (this rotates the token)
         var live = (await OkJsonAsync(await PostAsync("/Auth/superAdmin_login", new { email, password = Pwd }))).GetProperty("refreshToken").GetString()!;
@@ -470,9 +470,9 @@ public class ProfileFlowTests(SqlServerFixture fx) : FlowTestBase(fx)
         req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
         (await Http.SendAsync(req)).StatusCode.ShouldBe(HttpStatusCode.BadRequest);
 
-        var view = $"/EditSuperAdminProfile/superAdmin--view-profile/{id}";
+        var view = $"/EditSuperAdminProfile/superAdmin--view-profile";
         (await GetAsync(view)).StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
         (await GetAsync(view, AdminToken)).StatusCode.ShouldBe(HttpStatusCode.Forbidden);
-        (await PostAsync($"/EditSuperAdminProfile/superAdmin--edit-email/{id}", new { Email = "a@test.local" }, DoctorToken)).StatusCode.ShouldBe(HttpStatusCode.Forbidden);
+        (await PostAsync($"/EditSuperAdminProfile/superAdmin--edit-email", new { Email = "a@test.local" }, DoctorToken)).StatusCode.ShouldBe(HttpStatusCode.Forbidden);
     }
 }
