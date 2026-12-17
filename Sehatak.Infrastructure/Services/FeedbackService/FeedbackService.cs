@@ -94,11 +94,14 @@ namespace Sehatak.Infrastructure.Services.FeedbackService
 
 
 
-        public async Task<PagedResult<AdminFeedbackResponseDto>> GetFeedbacksAsync(PagedRequest request, FeedbackStatus? status, FeedbackType? type, int? centerId)
+        public async Task<PagedResult<AdminFeedbackResponseDto>> GetFeedbacksAsync(PagedRequest request, FeedbackStatus? status, FeedbackType? type, int? centerId, int? feedbackId = null)
         {
             IQueryable<Feedback> query = sharedDbContext.Feedbacks
                 .AsNoTracking()
                 .Include(f => f.Center);
+
+            if (feedbackId.HasValue)
+                query = query.Where(f => f.Id == feedbackId.Value);
 
             if (status.HasValue)
                 query = query.Where(f => f.Status == status.Value);

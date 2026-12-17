@@ -53,12 +53,13 @@ namespace Sehatak.API.Controllers.FeedbackController
         [Authorize(Policy = "SuperAdminOnly")]
         [HttpGet("superAdmin-get-feedbacks")]
         public async Task<IActionResult> GetFeedbacks(
-            [FromQuery] PagedRequest request,
-            [FromQuery] FeedbackStatus? status,
-            [FromQuery] FeedbackType? type,
-            [FromQuery] int? centerId)
+              [FromQuery] PagedRequest request,
+              [FromQuery] FeedbackStatus? status,
+              [FromQuery] FeedbackType? type,
+              [FromQuery] int? centerId,
+              [FromQuery] int? feedbackId)
         {
-            var result = await feedback.GetFeedbacksAsync(request, status, type, centerId);
+            var result = await feedback.GetFeedbacksAsync(request, status, type, centerId, feedbackId);
             return Ok(result);
         }
 

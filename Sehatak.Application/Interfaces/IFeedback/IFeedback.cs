@@ -12,7 +12,7 @@ namespace Sehatak.Application.Interfaces.IFeedback
         Task<PagedResult<FeedbackResponseDto>> GetMyFeedbacksAsync(int centerId, int userId, PagedRequest request);
 
         // ---- SuperAdmin side ----
-        Task<PagedResult<AdminFeedbackResponseDto>> GetFeedbacksAsync(PagedRequest request, FeedbackStatus? status, FeedbackType? type, int? centerId);
+        Task<PagedResult<AdminFeedbackResponseDto>> GetFeedbacksAsync(PagedRequest request, FeedbackStatus? status, FeedbackType? type, int? centerId, int? feedbackId = null);
         Task<AdminFeedbackResponseDto> UpdateStatusAsync(int feedbackId, FeedbackStatus status);
         Task<AdminFeedbackResponseDto> ReplyAsync(int feedbackId, int superAdminId, ReplyFeedbackRequestDto request);
 
