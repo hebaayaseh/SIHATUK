@@ -44,7 +44,7 @@ namespace Sehatak.API.Controllers.SuperAdminController.Centers
 
         [Authorize(Policy = "SuperAdminOnly")]
         [HttpGet("superAdmin-get-all-centers")]
-        public async Task<IActionResult> GetAllCenters([FromQuery] PagedRequest request, [FromQuery] CenterStatus? status)
+        public async Task<IActionResult> GetAllCenters([FromQuery] PagedRequest request, [FromQuery] CenterStatus? status = null)
         {
             var result = await centerService.GetListOfCenters(request, status);
             return Ok(result);

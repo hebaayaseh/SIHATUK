@@ -10,7 +10,7 @@ namespace Sehatak.Application.Interfaces.MedicalCenter
         Task<CenterResponseDto> CreateCenterAsync(createCenterRequestDto request);
         Task<CreateAdminResponseDto> CreateAdminAsync(int centerId, CreateAdminRequestDto request);
         Task<SpasificCenterResponseDto> GetSpasificCenterById(int centerId);
-        Task<PagedResult<ListOfCentersResponseDto>> GetListOfCenters(PagedRequest request, CenterStatus? status);
+        Task<PagedResult<ListOfCentersResponseDto>> GetListOfCenters(PagedRequest request, CenterStatus? status = null);
         Task<bool> SuspendedCenter(int centerId);
         Task<bool> ActiveCenter(int centerId);
         Task<PagedResult<PublicCenterDto>> SearchActiveCentersAsync(SearchCentersRequest request);

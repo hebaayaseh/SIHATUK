@@ -235,7 +235,7 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
             };
 
         }
-        public async Task<Application.Common.PagedResult<ListOfCentersResponseDto>> GetListOfCenters(PagedRequest request, CenterStatus? status)
+        public async Task<Application.Common.PagedResult<ListOfCentersResponseDto>> GetListOfCenters(PagedRequest request, CenterStatus? status = null)
         {
             var query = sharedDbContext.MedicalCenters.AsQueryable();
 
