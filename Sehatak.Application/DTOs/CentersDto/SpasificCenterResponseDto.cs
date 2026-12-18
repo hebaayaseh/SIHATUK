@@ -1,4 +1,6 @@
 ﻿
+using Sehatak.Domain.Enums.SharedEnums;
+
 namespace Sehatak.Application.DTOs.CentersDto
 {
     public class SpasificCenterResponseDto
@@ -17,8 +19,19 @@ namespace Sehatak.Application.DTOs.CentersDto
         public int? AddedBySuperAdminId { get; set; }
 
         public string? AdminWhatsappNumber { get; set; }
-        public string? PlanName { get; set; } 
+        public string? PlanName { get; set; }
+        public string? AdminEmail { get; set; }
+        public CenterStatus Status { get; set; }
+
         public List<string> FeatureNames { get; set; } = new List<string>();
 
+        public List<CenterFeatureItemDto> Features { get; set; } = new();
+
+    }
+    public class CenterFeatureItemDto
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public bool IsEnabled { get; set; }
     }
 }

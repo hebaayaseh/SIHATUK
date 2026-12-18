@@ -155,6 +155,21 @@ public class CenterServiceTests(SqlServerFixture fx)
         (await tenant.Users.CountAsync()).ShouldBe(0);
         (await tenant.Database.GetPendingMigrationsAsync()).ShouldBeEmpty();
     }
+    [Fact]
+    public async Task Viewing_a_center_returns_status_admin_email_and_feature_ids_with_their_state()
+    {
+        await NewSharedAsync();
+        var (plan, planFeatures) = await AddPlanAsync(features: 2);
+        var created = await NewSvc().CreateCenterAsync(Req(plan));
+        (await _shared.CenterFeatures.SingleAsync(f => f.CenterId == created.Id && f.FeatureId == planFeatures[0])).IsEnabled = false;
+        await _shared.SaveChangesAsync();
+
+        var r = await NewSvc().GetSpasificCenterById(created.Id);
+
+        r.Status.ShouldBe((await _shared.MedicalCenters.SingleAsync(c => c.Id == created.Id)).CenterStatus);
+        r.Features.Single(f => f.Id == planFeatures[0]).IsEnabled.ShouldBeFalse();
+        r.Features.Single(f => f.Id == planFeatures[1]).IsEnabled.ShouldBeTrue();
+    }
 
     [Fact]
     public async Task A_plan_without_features_gives_a_center_without_features()

@@ -215,10 +215,26 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
                 .ThenByDescending(c => c.EndDate)
                 .FirstOrDefaultAsync();
 
-            var features = await sharedDbContext.CenterFeatures
-                .Where(f => f.CenterId == centerId && f.IsEnabled)
-                .Select(f => f.Feature.NameOfFeature)
-                .ToListAsync();
+            var allFeatures = await sharedDbContext.PlatformFeatures
+    .AsNoTracking()
+    .OrderBy(f => f.Id)
+    .Select(f => new { f.Id, f.NameOfFeature })
+    .ToListAsync();
+
+            var enabledIds = (await sharedDbContext.CenterFeatures
+                    .Where(f => f.CenterId == centerId && f.IsEnabled)
+                    .Select(f => f.FeatureId)
+                    .ToListAsync())
+                .ToHashSet();
+
+            var featureItems = allFeatures
+                .Select(f => new CenterFeatureItemDto
+                {
+                    Id = f.Id,
+                    Name = f.NameOfFeature,
+                    IsEnabled = enabledIds.Contains(f.Id)
+                })
+                .ToList();
 
             return new SpasificCenterResponseDto
             {
@@ -230,8 +246,11 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
                 LogoUrl = center.LogoUrl,
                 AddedBySuperAdminId = center.AddedBySuperAdminId,
                 AdminWhatsappNumber = center.AdminWhatsappNumber,
+                AdminEmail = center.AdminEmail,
+                Status = center.CenterStatus,
                 PlanName = subscription?.Plan.Name,
-                FeatureNames = features
+                FeatureNames = featureItems.Where(f => f.IsEnabled).Select(f => f.Name).ToList(),
+                Features = featureItems
             };
 
         }
