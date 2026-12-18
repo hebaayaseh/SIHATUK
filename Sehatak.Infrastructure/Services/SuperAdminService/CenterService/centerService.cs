@@ -215,26 +215,41 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
                 .ThenByDescending(c => c.EndDate)
                 .FirstOrDefaultAsync();
 
-            var allFeatures = await sharedDbContext.PlatformFeatures
-    .AsNoTracking()
-    .OrderBy(f => f.Id)
-    .Select(f => new { f.Id, f.NameOfFeature })
-    .ToListAsync();
-
-            var enabledIds = (await sharedDbContext.CenterFeatures
-                    .Where(f => f.CenterId == centerId && f.IsEnabled)
-                    .Select(f => f.FeatureId)
-                    .ToListAsync())
-                .ToHashSet();
-
-            var featureItems = allFeatures
+            var featureItems = await sharedDbContext.CenterFeatures
+                .AsNoTracking()
+                .Where(f => f.CenterId == centerId)
+                .OrderBy(f => f.FeatureId)
                 .Select(f => new CenterFeatureItemDto
                 {
-                    Id = f.Id,
-                    Name = f.NameOfFeature,
-                    IsEnabled = enabledIds.Contains(f.Id)
+                    Id = f.FeatureId,
+                    Name = f.Feature.NameOfFeature,
+                    IsEnabled = f.IsEnabled
                 })
-                .ToList();
+                .ToListAsync();
+
+            var admins = new List<CenterAdminItemDto>();
+            try
+            {
+                using var db = tenantDbContextFactory.CreateForCenter(centerId);
+                var rows = await db.Users
+                    .AsNoTracking()
+                    .Where(u => u.role == userRole.Admin)
+                    .OrderBy(u => u.Id)
+                    .Select(u => new { u.Id, u.firstName, u.lastName, u.phoneNumber, u.email, u.isActive })
+                    .ToListAsync();
+
+                admins = rows.Select(u => new CenterAdminItemDto
+                {
+                    Id = u.Id,
+                    Name = $"{u.firstName} {u.lastName}",
+                    Phone = u.phoneNumber,
+                    Email = u.email,
+                    IsActive = u.isActive
+                }).ToList();
+            }
+            catch (Exception)
+            {
+            }
 
             return new SpasificCenterResponseDto
             {
@@ -250,7 +265,8 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
                 Status = center.CenterStatus,
                 PlanName = subscription?.Plan.Name,
                 FeatureNames = featureItems.Where(f => f.IsEnabled).Select(f => f.Name).ToList(),
-                Features = featureItems
+                Features = featureItems,
+                Admins = admins
             };
 
         }
