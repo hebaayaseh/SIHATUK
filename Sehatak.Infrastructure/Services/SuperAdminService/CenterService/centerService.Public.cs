@@ -3,6 +3,7 @@ using Sehatak.Application.Common;
 using Sehatak.Application.DTOs.CentersDto;
 using Sehatak.Application.DTOs.Exceptions;
 using Sehatak.Domain.Enums.SharedEnums;
+using Sehatak.Infrastructure.Data;
 
 namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
 {
@@ -82,7 +83,7 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
             {
                 Id = center.Id,
                 Name = center.Name,
-                UniqueUrl = center.UniqueUrl,
+                UniqueUrl = CenterLinks.StaffLogin(center.Id),
                 Phone = center.Phone,
                 Address = center.Address,
                 LogoUrl = center.LogoUrl,

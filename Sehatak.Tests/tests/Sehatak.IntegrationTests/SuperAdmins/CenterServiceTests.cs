@@ -320,7 +320,7 @@ public class CenterServiceTests(SqlServerFixture fx)
         await NewSharedAsync();
         var (center, centerName) = await CenterWithDatabaseAsync();
         string? sentPassword = null;
-        _mail.When(m => m.SendTempPasswordAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>()))
+        _mail.When(m => m.SendTempPasswordAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>()))
              .Do(ci => sentPassword = ci.ArgAt<string>(2));
         var req = AdminReq();
 
@@ -340,7 +340,8 @@ public class CenterServiceTests(SqlServerFixture fx)
         sentPassword.ShouldAllBe(ch => "ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789".Contains(ch));
         BCrypt.Net.BCrypt.Verify(sentPassword, u.passwordHash).ShouldBeTrue();
         u.passwordHash.ShouldNotBe(sentPassword);
-        await _mail.Received(1).SendTempPasswordAsync(req.Email, "Dina Owner", sentPassword, centerName);
+        await _mail.Received(1).SendTempPasswordAsync(req.Email, "Dina Owner", sentPassword, centerName,
+            Arg.Is<string>(u => u.Contains("/staff/login")));
     }
 
     [Fact]
@@ -349,7 +350,7 @@ public class CenterServiceTests(SqlServerFixture fx)
         await NewSharedAsync();
         var (center, _) = await CenterWithDatabaseAsync();
         var sent = new List<string>();
-        _mail.When(m => m.SendTempPasswordAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>()))
+        _mail.When(m => m.SendTempPasswordAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>()))
              .Do(ci => sent.Add(ci.ArgAt<string>(2)));
 
         await NewSvc().CreateAdminAsync(center, AdminReq());
@@ -370,7 +371,7 @@ public class CenterServiceTests(SqlServerFixture fx)
 
         await ShouldFailWith("Auth.EmailExists", () => NewSvc().CreateAdminAsync(center, AdminReq(email: req.Email)));
 
-        await _mail.DidNotReceive().SendTempPasswordAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>());
+        await _mail.DidNotReceive().SendTempPasswordAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>());
         await using var db = fx.Harness.Tenant(center);
         (await db.Users.CountAsync(u => u.email == req.Email)).ShouldBe(1);
     }
@@ -397,7 +398,7 @@ public class CenterServiceTests(SqlServerFixture fx)
 
         await ShouldFailWith("Center.NotFound", () => NewSvc().CreateAdminAsync(987654, AdminReq()));
 
-        await _mail.DidNotReceive().SendTempPasswordAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>());
+        await _mail.DidNotReceive().SendTempPasswordAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>());
     }
 
     /// <summary>users.phoneNumber has a unique index and nothing checks it first: raw DbUpdateException (HTTP 500).</summary>
@@ -420,7 +421,7 @@ public class CenterServiceTests(SqlServerFixture fx)
     {
         await NewSharedAsync();
         var (center, _) = await CenterWithDatabaseAsync();
-        _mail.SendTempPasswordAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>())
+        _mail.SendTempPasswordAsync(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>())
              .Returns(Task.FromException(new InvalidOperationException("smtp down")));
         var req = AdminReq();
 
