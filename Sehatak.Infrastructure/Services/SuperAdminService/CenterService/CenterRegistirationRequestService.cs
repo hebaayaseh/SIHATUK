@@ -305,7 +305,6 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
 
             await using var transaction = await sharedDbContext.Database.BeginTransactionAsync();
 
-
             var claimed = await sharedDbContext.centerRegistrationRequests
                 .Where(r => r.Id == requestId && r.Status == CenterRegistrationStatus.Pending)
                 .ExecuteUpdateAsync(s => s
@@ -394,13 +393,14 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
                 throw new BusinessException("CenterRegistration.TenantDatabaseCreationFailed");
             }
 
-            
             try
             {
+                var loginUrl = CenterLinks.StaffLogin(newCenter.Id);
                 await emailService.SendCustomMessageAsync(
-                    request.AdminEmail, "Approve Request / SIHATUAK ", "تم تفعيل حسابك بنجاح !");
+                    request.AdminEmail, "Approve Request / SIHATUAK ",
+                    $"تم تفعيل حسابك بنجاح !<br/><br/>رابط تسجيل الدخول لمركزك:<br/><a href=\"{loginUrl}\">{loginUrl}</a>");
             }
-            catch {  }
+            catch { }
 
             return true;
         }

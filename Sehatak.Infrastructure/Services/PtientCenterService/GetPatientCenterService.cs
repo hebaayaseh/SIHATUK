@@ -85,6 +85,8 @@ namespace Sehatak.Infrastructure.Services.PtientCenterService
                     pateintName = u.userId != null
                     ? u.user.firstName + " " + u.user.lastName
                     : u.FirstName + " " + u.LastName,
+                    phone = u.userId != null ? u.user.phoneNumber : u.ParentPatient.user.phoneNumber,
+                    email = u.userId != null ? u.user.email : u.ParentPatient.user.email,                                                                                                                               
                     appointments = db.Appointments
                         .Where(p => p.patientId == u.patientId
                                && p.appointmentStatus == status)

@@ -125,7 +125,7 @@ public class CenterServiceTests(SqlServerFixture fx)
         var r = await NewSvc().CreateCenterAsync(req);
 
         r.Name.ShouldBe("Al Amal Clinic");
-        r.UniqueUrl.ShouldBe("al-amal-clinic.sehatak.com");
+        r.UniqueUrl.ShouldBe(CenterLinks.StaffLogin(r.Id));
         r.Status.ShouldBe("Active");
         r.EnabledFeatures.Count.ShouldBe(2);
 
@@ -229,7 +229,7 @@ public class CenterServiceTests(SqlServerFixture fx)
 
         var r = await NewSvc().CreateCenterAsync(Req(plan, "Al   Amal"));
 
-        r.UniqueUrl.ShouldBe("al-amal.sehatak.com");
+        r.UniqueUrl.ShouldBe(CenterLinks.StaffLogin(r.Id));
     }
 
     /// <summary>The center row is saved first (Pending), the database is created afterwards. If that step fails, the Pending row stays,
@@ -444,7 +444,7 @@ public class CenterServiceTests(SqlServerFixture fx)
 
         r.Id.ShouldBe(created.Id);
         r.Name.ShouldBe("View Me");
-        r.UniqueUrl.ShouldBe("view-me.sehatak.com");
+        r.UniqueUrl.ShouldBe(CenterLinks.StaffLogin(r.Id));
         r.Phone.ShouldBe("0591234567");
         r.Address.ShouldBe("Hebron");
         r.AdminWhatsappNumber.ShouldBe("0597654321");

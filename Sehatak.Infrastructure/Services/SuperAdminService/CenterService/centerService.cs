@@ -128,7 +128,7 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
             {
                 Id = center.Id,
                 Name = center.Name,
-                UniqueUrl = center.UniqueUrl,
+                UniqueUrl = CenterLinks.StaffLogin(center.Id),
                 Status = center.CenterStatus.ToString(),
                 EnabledFeatures = enabledFeatureNames
             };
@@ -223,6 +223,7 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
                 {
                     Id = f.FeatureId,
                     Name = f.Feature.NameOfFeature,
+                    Description = f.Feature.Description,
                     IsEnabled = f.IsEnabled
                 })
                 .ToListAsync();
@@ -255,7 +256,7 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
             {
                 Id = center.Id,
                 Name = center.Name,
-                UniqueUrl = center.UniqueUrl,
+                UniqueUrl = CenterLinks.StaffLogin(center.Id),
                 Phone = center.Phone,
                 Address = center.Address,
                 LogoUrl = center.LogoUrl,
@@ -283,7 +284,7 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
                 {
                     Id = c.Id,
                     Name = c.Name,
-                    UniqueUrl = c.UniqueUrl,
+                    UniqueUrl = CenterLinks.StaffLogin(c.Id),
                     Phone = c.Phone,
                     Address = c.Address,
                     LogoUrl = c.LogoUrl,

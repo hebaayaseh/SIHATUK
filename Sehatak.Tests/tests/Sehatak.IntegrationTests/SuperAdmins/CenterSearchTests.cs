@@ -254,7 +254,7 @@ public class CenterSearchTests(SqlServerFixture fx)
 
         r.Id.ShouldBe(center.Id);
         r.Name.ShouldBe("Al Amal Clinic");
-        r.UniqueUrl.ShouldBe("al-amal");
+        r.UniqueUrl.ShouldBe(CenterLinks.StaffLogin(r.Id));
         r.Phone.ShouldBe("0591234567");
         r.Address.ShouldBe("Hebron");
         r.LogoUrl.ShouldBe("/logos/a.png");
