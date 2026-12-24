@@ -178,7 +178,8 @@ namespace Sehatak.Infrastructure.Services.SuperAdminService.CenterService
             try
             {
                 await _emailService.SendTempPasswordAsync(
-                    request.Email, name: $"{request.FirstName} {request.LastName}", tempPassword, center.Name);
+                  request.Email, name: $"{request.FirstName} {request.LastName}", tempPassword, center.Name,
+                  CenterLinks.StaffLogin(centerId));
             }
             catch
             {

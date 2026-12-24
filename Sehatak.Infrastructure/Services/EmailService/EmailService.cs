@@ -63,18 +63,24 @@ namespace Sehatak.Infrastructure.Services
             await SendAsync(toEmail, subject, body);
         }
 
-        public async Task SendTempPasswordAsync(string toEmail, string name, string tempPassword, string centerName)
+        public async Task SendTempPasswordAsync(string toEmail, string name, string tempPassword, string centerName, string? loginUrl = null)
         {
             name = WebUtility.HtmlEncode(name);
             centerName = WebUtility.HtmlEncode(centerName);
+
+            var linkHtml = string.IsNullOrWhiteSpace(loginUrl)
+                ? string.Empty
+                : $"<p>رابط تسجيل الدخول لمركزك:<br/><a href='{WebUtility.HtmlEncode(loginUrl)}'>{WebUtility.HtmlEncode(loginUrl)}</a></p>";
+
             var body = $@"
-                <div dir='rtl' style='font-family:Arial;padding:20px'>
-                    <h2>مرحباً {name}</h2>
-                    <p>تم إنشاء حسابك بمركز <strong>{centerName}</strong> على منصة SIHATUAK.</p>
-                    <p>كلمة السر المؤقتة الخاصة بك:</p>
-                    <p style='font-size:24px;font-weight:bold;background:#f0f0f0;padding:10px;border-radius:8px'>{tempPassword}</p>
-                    <p style='color:red'>يرجى تغيير كلمة السر فور تسجيل الدخول.</p>
-                </div>";
+        <div dir='rtl' style='font-family:Arial;padding:20px'>
+            <h2>مرحباً {name}</h2>
+            <p>تم إنشاء حسابك بمركز <strong>{centerName}</strong> على منصة SIHATUAK.</p>
+            {linkHtml}
+            <p>كلمة السر المؤقتة الخاصة بك:</p>
+            <p style='font-size:24px;font-weight:bold;background:#f0f0f0;padding:10px;border-radius:8px'>{tempPassword}</p>
+            <p style='color:red'>يرجى تغيير كلمة السر فور تسجيل الدخول.</p>
+        </div>";
 
             await SendAsync(toEmail, "بيانات حسابك - SIHATUAK", body);
         }
