@@ -510,8 +510,7 @@ namespace Sehatak.Infrastructure.Services.AddStaff
 
         public async Task<DoctorAppointmentResponse> GetDoctorAppointmentsForDayAsync(int centerId, int userId, DateOnly? date)
         {
-            if (date != null && date < ClinicClock.Today)
-                throw new BusinessException("Date.Invalid");
+            
 
             date ??= ClinicClock.Today;
 

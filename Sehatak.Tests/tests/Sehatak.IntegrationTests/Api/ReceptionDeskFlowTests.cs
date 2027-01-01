@@ -240,8 +240,6 @@ public class ReceptionDeskFlowTests(SqlServerFixture fx) : FlowTestBase(fx)
         rows.Select(e => e.GetProperty("status").GetString()).ShouldBe(new[] { "Confirmed", "InProgress", "Completed", "NoShow" });
         rows.Select(e => e.GetProperty("hasRecord").GetBoolean()).ShouldBe(new[] { false, true, false, false });
 
-        (await GetAsync($"/DoctorDailyHours/doctor-get-appointments-for-day/{C.Id}?date={Today.AddDays(-3):yyyy-MM-dd}", DoctorToken))
-            .StatusCode.ShouldBe(HttpStatusCode.BadRequest);
         (await GetAsync($"/DoctorDailyHours/doctor-get-appointments-for-day/{C.Id}?date={Today:yyyy-MM-dd}", RecToken))
             .StatusCode.ShouldBe(HttpStatusCode.Forbidden);
     }

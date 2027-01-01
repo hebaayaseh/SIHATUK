@@ -139,10 +139,12 @@ public class DoctorHoursQueryTests(SqlServerFixture fx) : DoctorHoursTestBase(fx
     }
 
     [Fact]
-    public async Task Day_list_Date_Invalid_for_a_past_date()
+    public async Task Day_list_shows_the_appointments_of_a_past_date()
     {
-        await ShouldFailWith("Date.Invalid",
-            () => NewHoursService().GetDoctorAppointmentsForDayAsync(C.Id, Dr.UserId, ClinicClock.Today.AddDays(-1)));
+        var past = ClinicClock.Today.AddDays(-1);
+        // ???? ???? ?????? past ???? ???????? ???? ??????? ???? ?????????? ????????? ???? ???? (????? ??? 100-134)
+        var res = await NewHoursService().GetDoctorAppointmentsForDayAsync(C.Id, Dr.UserId, past);
+        res.appointments.ShouldNotBeNull();
     }
 
     [Fact]
